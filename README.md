@@ -4,6 +4,9 @@ Each kanji as a tree of its parts, in the order you write it: the data build,
 the data, and a small component that draws it (plain JavaScript, plus a React
 wrapper, `<KanjiGlyphGraph />`).
 
+Demo: https://pikapikagems.github.io/kanji-glyph-graph/ (to try it locally:
+`pnpm run build:site`, then serve `site/`).
+
 ## Use it
 
 Install it from GitHub: `pnpm add github:PikaPikaGems/kanji-glyph-graph`.

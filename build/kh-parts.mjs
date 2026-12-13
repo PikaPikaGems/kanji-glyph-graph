@@ -29,7 +29,7 @@
  *    strokes left with nothing needs an override, or a reason in noParts.
  * 9. Each part shows once, in the form drawn in the kanji, then as ours.json
  *    says: a shape with no meaning as katakana (乂 → メ), two dots by where
- *    they sit (冫 on the left, ⺀ stacked elsewhere, 丶 apart).
+ *    they are drawn (冫 a dot and a rising tick, ⺀ two dots, 丶 apart).
  * 10. Parts learners know: no rare piece of 2+ strokes unless khRareParts
  *    lists it (𠂉). A kanji that has one is decided again without it, and
  *    shows no parts if that leaves 2+ bare strokes (派: 氵 丿 亻 ㇏). The
@@ -132,7 +132,7 @@ export const buildKhParts = ({
   const noParts = ours.noParts ?? {};
   const sameStrokes = ours.sameStrokes ?? {};
   const displayAs = ours.displayAs ?? {};
-  const formsByPlace = ours.formsByPlace ?? {};
+  const formsByStrokes = ours.formsByStrokes ?? {};
   const strokeCharValues = new Set(Object.values(strokeChars));
   const rareCharsSeen = new Set([...(ours.rareCharsSeen?.chars ?? "")]);
   const khRareParts = new Set([...(ours.khRareParts?.chars ?? "")]);
@@ -759,25 +759,25 @@ export const buildKhParts = ({
   };
 
   /**
-   * The form a part takes where it sits (formsByPlace in ours.json): two
-   * dots are 冫 as a left side, ⺀ stacked anywhere else, and 丶 when
-   * KanjiVG draws them apart.
+   * The form a part takes by how KanjiVG draws it (formsByStrokes in
+   * ours.json): two dots are 冫 when drawn as a dot and a rising tick (冷 弱),
+   * ⺀ when drawn as two dots (冬 寒), and 丶 when KanjiVG draws them apart.
    */
   const placedForm = (kanji, part) => {
-    const forms = formsByPlace[part];
+    const forms = formsByStrokes[canon(part)];
     const tree = kanjivg[kanji];
     if (forms == null || tree == null) return part;
-    let found = null;
-    const walk = (node, depth) => {
-      if (!Array.isArray(node)) return;
+    let drawn = null;
+    const walk = (node) => {
+      if (!Array.isArray(node) || drawn != null) return;
       if (node[0] !== "" && canon(node[0]) === canon(part)) {
-        const isLeftSide = depth === 1 && node[2] === "left";
-        if (isLeftSide || found == null) found = isLeftSide ? "left" : "inside";
+        drawn = leaves(node).join("");
+        return;
       }
-      node.slice(3).forEach((child) => walk(child, depth + 1));
+      node.slice(3).forEach(walk);
     };
-    walk(tree, 0);
-    return forms[found ?? "apart"] ?? part;
+    tree.slice(3).forEach(walk);
+    return forms[drawn ?? "apart"] ?? part;
   };
 
   const sourceLists = (kanji) => {

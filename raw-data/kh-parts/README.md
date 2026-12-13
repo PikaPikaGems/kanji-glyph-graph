@@ -99,9 +99,9 @@ Kanji Heatmap still shows TopoKanji's parts.
    spell it, one vote per source, with KanjiVG breaking ties (輸 `俞`, 都 `⻏`).
    Two spellings in one list stay two parts (漆 `氵` and `氺`). Then:
    - Strokes show as a stroke shape (`strokeChars`: ㇗ → 𠃊, ㇙ → レ).
-   - `formsByPlace`: the form a part takes where KanjiVG draws it. Two dots
-     are 冫 as a kanji's left side (冷), ⺀ stacked anywhere else (冬 寒), and
-     丶 when KanjiVG draws them apart.
+   - `formsByStrokes`: the form a part takes by how KanjiVG draws it. Two
+     dots are 冫 when drawn as a dot and a rising tick (冷 弱 兆), ⺀ when
+     drawn as two dots (冬 寒), and 丶 when KanjiVG draws them apart.
    - `displayAs`: a shape with no meaning of its own shows as the kana it
      looks like (乂 → メ, 𠂊 → ク, 𠂇 → ナ). Learners already know kana.
 10. **Parts learners know.** KH parts are what learners make mnemonics
@@ -125,7 +125,7 @@ Kanji Heatmap still shows TopoKanji's parts.
   "sameStrokes": { "㇏": "㇔" }, // stroke types the repeat check reads as one
   "strokeKinds": { "horizontal": "㇐㇀" }, // stroke kinds for the order check; the rest are "turning"
   "displayAs": { "乂": "メ" }, // shown as this
-  "formsByPlace": { "冫": { "left": "冫", "inside": "⺀", "apart": "丶" } },
+  "formsByStrokes": { "冫": { "㇔㇀": "冫", "㇔㇔": "⺀", "apart": "丶" } },
   "overrides": { "果": ["田", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "果": "田 and 木 share the middle stroke" },
   "noParts": {

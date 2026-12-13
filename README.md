@@ -4,8 +4,59 @@ Each kanji as a tree of its parts, in the order you write it: the data build,
 the data, and a small component that draws it (plain JavaScript, plus a React
 wrapper, `<KanjiGlyphGraph />`).
 
-Being set up: the data build and the data are here; the component moves here
-next, from a prototype.
+Being set up: the React wrapper comes next.
+
+## Use it
+
+Plain JavaScript, no framework (`<KanjiGlyphGraph />` will take the same
+props):
+
+```js
+import { codeOf, graphFromData, strokesFromSvg } from "kanji-glyph-graph/core";
+import { render } from "kanji-glyph-graph/dom";
+import "kanji-glyph-graph/style.css";
+
+// Your app loads the files: the kanji's data file (from data/) and its
+// KanjiVG SVG.
+const data = await (await fetch(`/glyph-graph/${codeOf(kanji)}.json`)).json();
+const svg = await (await fetch(`/svg/${codeOf(kanji)}.svg`)).text();
+
+const state = { selected: null, open: new Set() };
+const draw = () =>
+  render(element, {
+    graph: graphFromData(kanji, data),
+    strokes: strokesFromSvg(svg),
+    layout: "list",
+    ...state,
+    getKanjiPartLabel: (part) => keywords[part],
+    getSingleStrokeLabel: (type) => strokeNames[type],
+    onChange: (change) => {
+      Object.assign(state, change);
+      draw();
+    },
+  });
+draw();
+```
+
+| Prop                    | What it is                                                                                                                                                                                                                             |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `graph`                 | The kanji's Type I and Type II trees: `graphFromData(kanji, data)`                                                                                                                                                                     |
+| `strokes`               | One SVG path per stroke, in stroke order (KanjiVG): `strokesFromSvg(svg)`                                                                                                                                                              |
+| `layout`                | `"list"`, `"tree"` or `"bubbles"`                                                                                                                                                                                                      |
+| `getKanjiPartLabel`     | A part's character (e.g. 木) → its label ("tree"). Also called for the kanji itself. Your labels; none ship in the package                                                                                                             |
+| `getSingleStrokeLabel`  | A single stroke's type (KanjiVG's code) → its label ("horizontal"). Yours too; none ship                                                                                                                                               |
+| `showPartTypeIconLabel` | Optional: part → the label floating under its badge, e.g. "K R C". `null` shows none. Tapping it calls `onClick`, so your app can open its own popover                                                                                 |
+| `getKanjiPartClassName` | Optional: (part, kanji) → a class for that part, e.g. its sound part. Also called for the kanji itself. The class can set `--gg-tile-border-color` and `--gg-tile-border-width`, or style anything else                                |
+| `show`                  | What to show, each `true` or `false`, all on by default: `partKeyword`, `partCharacter`, `svgStrokeOrder`, `strokeOrderRange`, `wrapIndicator`                                                                                         |
+| `breakdownType`         | `"I"` or `"II"`. Your app draws the tabs                                                                                                                                                                                               |
+| `level`                 | 1–4 or `"all"`. Your app draws the buttons                                                                                                                                                                                             |
+| `selected`              | The tapped part's path (`""` is the kanji); its strokes light up in the kanji                                                                                                                                                          |
+| `open`                  | Optional: a `Set` of the paths of parts opened past `level`                                                                                                                                                                            |
+| `onChange`              | Called with the new `selected` or `open`                                                                                                                                                                                               |
+| `onClick`               | Optional: called on every tap with what was tapped: `path`, `part`, `kind`, `strokes`, `action` (`"select"`, `"unselect"`, `"open"`, `"close"` or `"types"`) and `anchor` (the tapped element)                                         |
+| `labels`                | Optional: `group`, `wraps`, `types`, for other languages                                                                                                                                                                               |
+| `cssVarSizes`           | Not a prop: CSS variables, set in `style` or your CSS: `--gg-root-size` (the kanji), `--gg-part-size`, `--gg-stroke-size`                                                                                                              |
+| `className`             | Optional: a class on the component's outer element. Colours are CSS variables: `--gg-ink`, `--gg-muted`, `--gg-accent`, `--gg-accent-ink`, `--gg-line`, `--gg-dim`, `--gg-well`, `--gg-surface` (all listed at the top of `style.css`) |
 
 ## The data
 

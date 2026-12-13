@@ -1,0 +1,61 @@
+{
+  "strokeNames": {
+    "㇐": "horizontal",
+    "㇑": "vertical",
+    "㇒": "left sweep",
+    "㇓": "long left sweep",
+    "㇔": "drop",
+    "㇏": "right sweep",
+    "㇀": "rising",
+    "㇕": "corner",
+    "㇆": "hooked corner",
+    "㇖": "across hook",
+    "㇇": "across sweep",
+    "㇚": "vertical hook",
+    "㇄": "vertical-turn",
+    "㇗": "vertical-turn",
+    "㇟": "vertical-turn hook",
+    "㇙": "vertical-rise",
+    "㇜": "zigzag",
+    "㇛": "zigzag sweep",
+    "㇁": "curved hook",
+    "㇂": "slanted hook",
+    "㇃": "lying hook",
+    "㇈": "corner hook",
+    "㇋": "triple turn"
+  },
+  "gold": {
+    "田": [
+      "冂",
+      "土"
+    ],
+    "車": [
+      "一",
+      "日",
+      "十"
+    ],
+    "商": [
+      "亠",
+      "丷",
+      "冏"
+    ],
+    "帝": [
+      "亠",
+      "丷",
+      "冖",
+      "巾"
+    ],
+    "国": [
+      "囗",
+      "玉"
+    ],
+    "林": [
+      "木",
+      "木"
+    ],
+    "語": [
+      "言",
+      "吾"
+    ]
+  }
+}

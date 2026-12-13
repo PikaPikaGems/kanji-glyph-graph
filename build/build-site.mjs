@@ -38,7 +38,6 @@ fs.copyFileSync(path.join(ROOT, "style.css"), path.join(SITE, "style.css"));
 const inputs = readRaw("kanji-heatmap", "inputs.json");
 const paths = readRaw("external", "kanjivg-paths.json");
 const scott = readRaw("external", "scott.json");
-const { strokeNames } = readRaw("glyph-graph", "ours.json");
 
 // The kanji in data/, in Kanji Heatmap's order.
 const kanjiList = Object.keys(inputs.kanji).filter((kanji) =>
@@ -104,6 +103,6 @@ const soundParts = Object.fromEntries(
 
 fs.writeFileSync(
   path.join(SITE, "demo.json"),
-  `${JSON.stringify({ kanji: kanjiList, hostOf, keywords, partTypes, soundParts, strokeNames })}\n`
+  `${JSON.stringify({ kanji: kanjiList, hostOf, keywords, partTypes, soundParts, strokeNames: inputs.strokeNames })}\n`
 );
 console.log(`site/: ${kanjiList.length} kanji`);

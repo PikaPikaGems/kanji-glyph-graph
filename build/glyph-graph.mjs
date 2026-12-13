@@ -29,13 +29,10 @@
 import fs from "node:fs";
 import path from "node:path";
 
-/** Reads KanjiVG's stroke drawings and raw-data/glyph-graph/ours.json. */
+/** Reads KanjiVG's stroke drawings. */
 export const readGlyphGraphSources = (rawDir) => ({
   paths: JSON.parse(
     fs.readFileSync(path.join(rawDir, "external", "kanjivg-paths.json"), "utf8")
-  ),
-  graphOurs: JSON.parse(
-    fs.readFileSync(path.join(rawDir, "glyph-graph", "ours.json"), "utf8")
   ),
 });
 
@@ -367,16 +364,9 @@ const permutations = (n) => {
  * @param {string[]} input.kanjiList
  * @param {Record<string, any[]>} input.kanjivg     KanjiVG's part trees
  * @param {Record<string, string[]>} input.paths    KanjiVG's stroke paths
- * @param {object} input.graphOurs                  raw-data/glyph-graph/ours.json
  * @param {object} input.kh                         helpers from buildKhParts
  */
-export const buildGlyphGraph = ({
-  kanjiList,
-  kanjivg,
-  paths,
-  graphOurs,
-  kh,
-}) => {
+export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
   const {
     sourceLists,
     strokes: strokesOf,
@@ -942,7 +932,6 @@ export const buildGlyphGraph = ({
   return {
     graphs,
     problems,
-    strokeNames: graphOurs.strokeNames ?? {},
     canon,
   };
 };

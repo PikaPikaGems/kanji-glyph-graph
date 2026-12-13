@@ -5981,5 +5981,30 @@
     "麺": "面",
     "麻": "麻",
     "齢": "令"
+  },
+  "strokeNames": {
+    "㇐": "horizontal",
+    "㇑": "vertical",
+    "㇒": "left sweep",
+    "㇓": "long left sweep",
+    "㇔": "drop",
+    "㇏": "right sweep",
+    "㇀": "rising",
+    "㇕": "corner",
+    "㇆": "hooked corner",
+    "㇖": "across hook",
+    "㇇": "across sweep",
+    "㇚": "vertical hook",
+    "㇄": "vertical-turn",
+    "㇗": "vertical-turn",
+    "㇟": "vertical-turn hook",
+    "㇙": "vertical-rise",
+    "㇜": "zigzag",
+    "㇛": "zigzag sweep",
+    "㇁": "curved hook",
+    "㇂": "slanted hook",
+    "㇃": "lying hook",
+    "㇈": "corner hook",
+    "㇋": "triple turn"
   }
 }

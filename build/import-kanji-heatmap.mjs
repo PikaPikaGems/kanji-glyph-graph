@@ -11,6 +11,7 @@
  *   aliases         { glyph: the glyph that holds its facts } (氵 → ⺡)
  *   radicalStrokes  { radical: strokes }, the radical drawer's counts
  *   keywords        { glyph: keyword }, aliases already followed
+ *   soundParts      { kanji: its sound part }, for the demo's lime border
  */
 
 import fs from "node:fs";
@@ -39,6 +40,7 @@ const extended = read("raw-data", "kanji-heatmap-data", "kanji_extended.json");
 // What jp-misc-data built from it: aliases, the radical drawer, keywords.
 const radicals = read("output", "public", "json", "v2", "radicals.json");
 const components = read("output", "public", "json", "v2", "components.json");
+const kanjiParts = read("output", "public", "json", "v2", "kanji_parts.json");
 
 const kanji = {};
 for (const char of Object.keys(main)) {
@@ -63,6 +65,11 @@ const keywordOf = (char) => {
   }
   return undefined;
 };
+const soundParts = {};
+for (const [kanji, [, sound]] of Object.entries(kanjiParts)) {
+  if (sound) soundParts[kanji] = sound;
+}
+
 const keywords = {};
 for (const char of new Set([
   ...Object.keys(main),
@@ -92,8 +99,9 @@ fs.writeFileSync(
     section("aliases", radicals.aliases),
     section("radicalStrokes", radicalStrokes),
     section("keywords", keywords),
+    section("soundParts", soundParts),
   ].join(",\n")}\n}\n`
 );
 console.log(
-  `inputs.json: ${Object.keys(kanji).length} kanji, ${Object.keys(radicals.aliases).length} aliases, ${Object.keys(radicalStrokes).length} radicals, ${Object.keys(keywords).length} keywords`
+  `inputs.json: ${Object.keys(kanji).length} kanji, ${Object.keys(radicals.aliases).length} aliases, ${Object.keys(radicalStrokes).length} radicals, ${Object.keys(keywords).length} keywords, ${Object.keys(soundParts).length} sound parts`
 );

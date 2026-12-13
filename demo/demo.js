@@ -263,7 +263,7 @@ const draw = () => {
     selected: state.selected,
     open: state.open,
     show: { ...state.show, types: undefined, sound: undefined },
-    getSingleStrokeLabel: (type) => data.strokeNames[type],
+    getSingleStrokeLabel: (type) => data.keywords[type],
     getKanjiPartLabel: (part) => data.keywords[part],
     showPartTypeIconLabel: state.show.types
       ? (part) =>

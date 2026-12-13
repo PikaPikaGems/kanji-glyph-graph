@@ -60,9 +60,9 @@ ${strokes}
   );
 }
 
-// Every character the page names (the kanji and their named parts), and
-// the first kanji that has each part that is not a kanji (冏 → 商), so the
-// page can show it there.
+// Every character the page names (the kanji, their named parts and stroke
+// types), and the first kanji that has each part that is not a kanji
+// (冏 → 商), so the page can show it there.
 const names = new Set(kanjiList);
 const hostOf = {};
 for (const kanji of kanjiList) {
@@ -72,6 +72,7 @@ for (const kanji of kanjiList) {
   const { typeI, typeII } = graphFromData(kanji, data);
   const walk = (node, inTypeI) => {
     if (node == null) return;
+    if (node.t != null) names.add(node.t);
     if (node.n != null) {
       names.add(node.n);
       if (inTypeI && node.n !== kanji && inputs.kanji[node.n] == null)
@@ -103,6 +104,6 @@ const soundParts = Object.fromEntries(
 
 fs.writeFileSync(
   path.join(SITE, "demo.json"),
-  `${JSON.stringify({ kanji: kanjiList, hostOf, keywords, partTypes, soundParts, strokeNames: inputs.strokeNames })}\n`
+  `${JSON.stringify({ kanji: kanjiList, hostOf, keywords, partTypes, soundParts })}\n`
 );
 console.log(`site/: ${kanjiList.length} kanji`);

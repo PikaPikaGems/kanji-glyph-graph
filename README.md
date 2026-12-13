@@ -4,22 +4,44 @@ Each kanji as a tree of its parts, in the order you write it: the data build,
 the data, and a small component that draws it (plain JavaScript, plus a React
 wrapper, `<KanjiGlyphGraph />`).
 
-Being set up: the React wrapper comes next.
-
 ## Use it
 
-Plain JavaScript, no framework (`<KanjiGlyphGraph />` will take the same
-props):
+Install it from GitHub: `pnpm add github:PikaPikaGems/kanji-glyph-graph`.
+
+Your app loads two files per kanji: its data file (from `data/`) and its
+KanjiVG SVG. The component never fetches anything.
 
 ```js
 import { codeOf, graphFromData, strokesFromSvg } from "kanji-glyph-graph/core";
-import { render } from "kanji-glyph-graph/dom";
-import "kanji-glyph-graph/style.css";
 
-// Your app loads the files: the kanji's data file (from data/) and its
-// KanjiVG SVG.
 const data = await (await fetch(`/glyph-graph/${codeOf(kanji)}.json`)).json();
 const svg = await (await fetch(`/svg/${codeOf(kanji)}.svg`)).text();
+```
+
+React:
+
+```jsx
+import { KanjiGlyphGraph } from "kanji-glyph-graph/react";
+import "kanji-glyph-graph/style.css";
+
+<KanjiGlyphGraph
+  graph={graphFromData(kanji, data)}
+  strokes={strokesFromSvg(svg)}
+  layout="bubbles"
+  getKanjiPartLabel={(part) => keywords[part]}
+  getSingleStrokeLabel={(type) => strokeNames[type]}
+  style={{ "--gg-root-size": "112px" }}
+/>;
+```
+
+Leave out `selected` and `open` and it keeps them itself; pass them, with
+`onChange`, to control them from your app. Types are included.
+
+Plain JavaScript, no framework: the same props.
+
+```js
+import { render } from "kanji-glyph-graph/dom";
+import "kanji-glyph-graph/style.css";
 
 const state = { selected: null, open: new Set() };
 const draw = () =>

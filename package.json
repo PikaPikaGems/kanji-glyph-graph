@@ -4,6 +4,18 @@
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
+  "exports": {
+    "./core": "./core/index.js",
+    "./dom": "./dom/index.js",
+    "./style.css": "./style.css",
+    "./data/*": "./data/*"
+  },
+  "files": [
+    "core",
+    "dom",
+    "style.css",
+    "data"
+  ],
   "scripts": {
     "build:data": "node build/build-data.mjs",
     "import:kanji-heatmap": "node build/import-kanji-heatmap.mjs",

@@ -107,7 +107,8 @@ Kanji Heatmap still shows TopoKanji's parts.
 10. **Parts learners know.** KH parts are what learners make mnemonics
     from, so they stay few and familiar: parts in the main CJK block, kana,
     single strokes (named by their stroke names: ㇆ "hooked corner"), and
-    the rare pieces of 2+ strokes in `khRareParts` (𠂉 𦰩 𠔉). A kanji whose
+    the rare pieces of 2+ strokes in `khRareParts` (𠂉 𦰩 𠔉, and 𠦝: 朝's
+    sound part, shown anyway). A kanji whose
     parts include another rare piece (𠂢 in 派, 𢦏 in 哉) is decided again
     without lists that have one. That list is kept if at most one of its
     parts is a bare stroke (哉 `土 戈 口`, 報 `幸 卩 又`); otherwise the kanji
@@ -131,7 +132,7 @@ Kanji Heatmap still shows TopoKanji's parts.
     "門": "a basic shape: its two halves have no character of their own",
   },
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
-  "khRareParts": { "chars": "𠂉𦰩𠔉" }, // rare pieces that may be KH parts (rule 10)
+  "khRareParts": { "chars": "𠂉𦰩𠔉𠦝" }, // rare pieces that may be KH parts (rule 10)
 }
 ```
 

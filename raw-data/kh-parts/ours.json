@@ -1,0 +1,366 @@
+{
+  "sameParts": {
+    "廾": "艹",
+    "𠆢": "人",
+    "⻗": "雨",
+    "⺼": "月",
+    "肉": "月",
+    "訁": "言",
+    "兑": "兌",
+    "俞": "兪",
+    "录": "彔",
+    "开": "幵",
+    "辵": "辶",
+    "网": "罒",
+    "手": "扌",
+    "水": "氵",
+    "火": "灬",
+    "人": "亻",
+    "玉": "王",
+    "阜": "阝",
+    "⻖": "阝",
+    "⻏": "阝",
+    "邑": "阝",
+    "心": "忄",
+    "刂": "刀",
+    "⺉": "刀",
+    "曰": "日",
+    "龺": "𠦝",
+    "⺤": "爫",
+    "爫": "爪",
+    "乛": "𠃍",
+    "㇗": "𠃊",
+    "㇄": "𠃊",
+    "⺈": "𠂊",
+    "⺌": "小",
+    "匸": "匚"
+  },
+  "strokes": {
+    "辶": 3,
+    "丂": 2,
+    "开": 4,
+    "𠃊": 1,
+    "⺈": 2,
+    "⺀": 2,
+    "丬": 3
+  },
+  "strokeChars": {
+    "㇐": "一",
+    "㇑": "丨",
+    "㇒": "丿",
+    "㇔": "丶",
+    "㇚": "亅",
+    "㇕": "𠃍",
+    "㇄": "𠃊",
+    "㇗": "𠃊",
+    "㇟": "乚",
+    "㇇": "乛",
+    "㇖": "乛",
+    "㇙": "レ"
+  },
+  "overrides": {
+    "果": [
+      "田",
+      "木"
+    ],
+    "重": [
+      "千",
+      "里"
+    ],
+    "制": [
+      "牛",
+      "巾",
+      "刂"
+    ],
+    "我": [
+      "手",
+      "戈"
+    ],
+    "産": [
+      "立",
+      "厂",
+      "生"
+    ],
+    "彦": [
+      "立",
+      "厂",
+      "彡"
+    ],
+    "業": [
+      "业",
+      "羊",
+      "木"
+    ],
+    "身": [
+      "丿",
+      "月"
+    ],
+    "倉": [
+      "人",
+      "戸",
+      "口"
+    ],
+    "無": [
+      "𠂉",
+      "卌",
+      "一",
+      "灬"
+    ],
+    "臣": [
+      "匚",
+      "丨",
+      "彐"
+    ],
+    "飛": [
+      "升",
+      "乙",
+      "丶"
+    ],
+    "非": [
+      "丨",
+      "三"
+    ],
+    "展": [
+      "尸",
+      "廾",
+      "一",
+      "艮"
+    ],
+    "長": [
+      "丨",
+      "二",
+      "艮"
+    ],
+    "辰": [
+      "厂",
+      "二",
+      "艮"
+    ],
+    "畏": [
+      "田",
+      "一",
+      "艮"
+    ],
+    "段": [
+      "丨",
+      "一",
+      "殳"
+    ],
+    "骨": [
+      "冎",
+      "月"
+    ],
+    "垂": [
+      "千",
+      "卄",
+      "土"
+    ],
+    "憲": [
+      "宀",
+      "龶",
+      "罒",
+      "心"
+    ],
+    "遣": [
+      "中",
+      "一",
+      "㠯",
+      "⻌"
+    ],
+    "為": [
+      "丶",
+      "勹",
+      "勹",
+      "灬"
+    ],
+    "鹿": [
+      "广",
+      "西",
+      "比"
+    ],
+    "華": [
+      "艹",
+      "一",
+      "二",
+      "丨"
+    ],
+    "慶": [
+      "广",
+      "西",
+      "冖",
+      "心",
+      "夂"
+    ],
+    "毅": [
+      "立",
+      "豕",
+      "殳"
+    ],
+    "挿": [
+      "扌",
+      "千",
+      "日"
+    ],
+    "甫": [
+      "十",
+      "用",
+      "丶"
+    ],
+    "熙": [
+      "臣",
+      "巳",
+      "灬"
+    ],
+    "菫": [
+      "艹",
+      "一",
+      "口",
+      "王"
+    ],
+    "捷": [
+      "扌",
+      "一",
+      "⺕",
+      "龰"
+    ],
+    "寒": [
+      "宀",
+      "井",
+      "八",
+      "冫"
+    ],
+    "塞": [
+      "宀",
+      "井",
+      "八",
+      "土"
+    ],
+    "頬": [
+      "夫",
+      "丷",
+      "頁"
+    ],
+    "卿": [
+      "卯",
+      "艮"
+    ],
+    "烏": [
+      "丶",
+      "彐",
+      "一",
+      "弓",
+      "灬"
+    ],
+    "以": [
+      "レ",
+      "丶",
+      "人"
+    ],
+    "状": [
+      "丬",
+      "犬"
+    ],
+    "将": [
+      "丬",
+      "⺤",
+      "寸"
+    ],
+    "壮": [
+      "丬",
+      "士"
+    ],
+    "出": [
+      "山",
+      "凵"
+    ],
+    "北": [
+      "丬",
+      "匕"
+    ],
+    "威": [
+      "戌",
+      "女"
+    ],
+    "蔵": [
+      "艹",
+      "戊",
+      "臣"
+    ],
+    "喪": [
+      "十",
+      "口",
+      "口",
+      "衣"
+    ],
+    "眉": [
+      "尸",
+      "丶",
+      "目"
+    ],
+    "酉": [
+      "西",
+      "一"
+    ]
+  },
+  "sameStrokes": {
+    "㇏": "㇔"
+  },
+  "strokeKinds": {
+    "horizontal": "㇐㇀",
+    "left sweep": "㇒㇓",
+    "down or dot": "㇑㇚㇔㇏㇝"
+  },
+  "displayAs": {
+    "乂": "メ",
+    "㐅": "メ",
+    "𠂊": "ク",
+    "⺈": "ク",
+    "𠂇": "ナ"
+  },
+  "formsByPlace": {
+    "冫": {
+      "left": "冫",
+      "inside": "⺀",
+      "apart": "丶"
+    }
+  },
+  "overrideStrokeExceptions": {
+    "果": "田 and 木 share the middle stroke",
+    "重": "千 and 里 share the middle stroke",
+    "制": "牛 and 巾 share the middle stroke",
+    "我": "手 and 戈 share a stroke",
+    "産": "立 and 厂 share a stroke",
+    "彦": "立 and 厂 share a stroke",
+    "業": "业, 羊 and 木 share strokes",
+    "毅": "立 and 豕 share a stroke",
+    "甫": "十 and 用 share the vertical stroke",
+    "垂": "千, 卄 and 土 share strokes",
+    "身": "no part for the middle: 月 joins the rising stroke",
+    "倉": "戸 is drawn with an extra bar",
+    "臣": "no character for the drawn shape; kept today's",
+    "飛": "the two 丿丶 pairs have no character; kept today's",
+    "非": "each side is 丨 and 三, drawn twice",
+    "段": "the left side has no character; kept today's",
+    "骨": "冎 has no stroke count in our data",
+    "鹿": "西 stands for a 4-stroke middle with no character",
+    "慶": "西 and 冖 stand for a 5-stroke middle with no character",
+    "熙": "臣 is drawn with 8 strokes here",
+    "寒": "井 is drawn with three bars here",
+    "塞": "井 is drawn with three bars here",
+    "卿": "艮 is drawn with 7 strokes here",
+    "烏": "no characters for 鳥 without its eye; kept today's",
+    "長": "艮 stands for a 3-stroke bottom with no character",
+    "辰": "艮 stands for a 3-stroke bottom with no character",
+    "畏": "艮 stands for a 3-stroke bottom with no character",
+    "展": "艮 stands for a 3-stroke bottom with no character",
+    "以": "レ is drawn with two strokes here",
+    "喪": "衣 is drawn without its top dot"
+  },
+  "noParts": {
+    "門": "a basic shape: its two halves have no character of their own"
+  },
+  "rareCharsSeen": {
+    "why": "CJK Extension B and later show as a box on many phones. Only these were checked and seen on a phone (2026-12); 𢆉 𠬶 𩾏 𥝢 were not.",
+    "chars": "𠂉𢦏𠃊𠦝𠃍𠬝𦰩𠫓𧘇𠂤𠂢𠔉𦍌𦈢𠃌𠃑𩵋𠄎𠂎𡗗"
+  }
+}

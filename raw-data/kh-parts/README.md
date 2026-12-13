@@ -1,0 +1,134 @@
+# kh-parts
+
+**KH parts**: our own parts breakdown per kanji, picked by
+`build/kh-parts.mjs` from five sources and KanjiVG's drawings.
+`pnpm run build:data` writes:
+
+- `reports/kh-parts.json`: how each kanji was decided, its KH parts and
+  which list they came from, one line per kanji; plus the kanji that still need
+  an override, the overrides that fail the stroke check with no reason given,
+  and the parts no data gives a stroke count.
+- `output/kh-parts-review.html` (not committed): one card per kanji with its
+  KH parts, today's parts, keywords and every source's list, built for a
+  phone. It shows the comments in `review-notes.json` (`{"notes": {"那":
+"…"}}`, one per kanji, from a review pass) and lets the reader flag kanji and
+  copy the list.
+
+Kanji Heatmap still shows TopoKanji's parts.
+
+## Inputs
+
+| File                                        | What we use it for                                                 |
+| ------------------------------------------- | ------------------------------------------------------------------ |
+| `../kanji-heatmap/inputs.json` (`kanji`)    | TopoKanji's list                                                   |
+| `../external/yagays.json`, `scott.json`     | Full lists                                                         |
+| `../external/hlorenzi.json`, `kanjium.json` | [meaning part, sound part] pairs                                   |
+| `../external/kanjivg.json`                  | KanjiVG's part trees: every depth of a kanji, and its stroke types |
+| `../external/unihan-strokes.json`           | Stroke counts for parts nothing else counts                        |
+| `ours.json`                                 | Our choices (below)                                                |
+
+## The rules
+
+1. **Overrides win** (`overrides`). They must pass the stroke check like any
+   other list, or say why not in `overrideStrokeExceptions` (果: 田 and 木
+   share the middle stroke). Until KH parts ship, a failing one is a warning.
+2. **Candidates:** TopoKanji's, yagays' and Scott's lists, hlorenzi's and
+   kanjium's [meaning part, sound part], and every depth of KanjiVG's tree
+   (場: `土 昜`, `土 旦 勿`, `土 日 一 勿`). A KanjiVG piece only counts if it
+   has as many strokes as the character it is named after (研's two "干"
+   halves have 2 strokes each, so they don't). A list that names the kanji
+   itself is skipped, and so is a list with a part a phone may not draw: CJK
+   Extension B or later (𥝢 in 黎, 𮥶 in 観), unless `rareCharsSeen` in
+   ours.json lists it as checked on a phone, or it is shown as another
+   character (𠂇 as ナ). The build warns if a shown part isn't on that list.
+   - A source's part is read as the form KanjiVG draws in that kanji when the
+     source's spelling doesn't fit the strokes drawn there: 辶 in 近 is the
+     3-stroke ⻌, 肉 in 肖 is 月. Spellings that fit are left to the display
+     vote (rule 8).
+3. **Stroke check, exact.** A list's strokes add up to the kanji's.
+   - A part a source names once may count up to 4 times, when the kanji's
+     drawing has the strokes for every copy (雨 `一 巾 丶` is 一 + 巾 + 4 dots).
+     A part of 2+ strokes that KanjiVG names in the kanji repeats only as often
+     as it is named there (卒 has two 人 but one 十). Strokes in `sameStrokes`
+     count as one type here (図's 乂 ends in a dot, 乂 itself in a sweep).
+   - Stroke counts come from `ours.json`, Kanji Heatmap, the radical drawer and
+     KanjiVG. Unihan fills the rest, but it counts the mainland form (戋: 5,
+     drawn with 6 in 残), so a list that only fails on a Unihan count is
+     "unknown" rather than wrong.
+4. **Stroke order.** A list that adds up must also follow the kanji's stroke
+   order (KanjiVG's): the strokes, in writing order, can be dealt out so each
+   part gets strokes written one after another, of its own stroke kinds
+   (`strokeKinds`: horizontal, left sweep, down or dot, else turning). A part
+   KanjiVG names in the kanji may be split around another (囗 in 図).
+   - 年 `午 厂` fails: 年 is written 丿 一 一 丨 一 丨, so 午 and 厂
+     interleave. 左 `十 工` fails: its top is written 一 丿, which is ナ.
+   - The report marks such a list "out of order". Overrides are not checked
+     for order (威 `戌 女`: 女 is written inside 戌).
+5. **Families:** lists that are the same breakdown at different depths
+   (`亲 見`, `立 木 見`). A bigger part only matches smaller pieces when
+   something says it splits that way: its own KanjiVG tree, this kanji's
+   tree, or a source's list for that part. Splitting a part of 4+ strokes
+   into bare strokes doesn't count (it would link everything); a smaller one
+   does (囗 = 丨 𠃍 一). Variant forms count as the same
+   part (`sameParts`, plus the radical aliases).
+6. **The family most sources back wins.** yagays is built from KanjiVG, so the
+   two count as one source.
+7. **The depth within the family:** at most 4 parts and at most one piece of
+   1–2 strokes (no crumbs; two in a kanji under 7 strokes: 九 `丿 乙`), then the fewest single strokes, then every part
+   with a keyword, then the fewest parts. A tie between families goes to the
+   one KanjiVG draws (飾 `𠂉`, not `人`).
+8. **Backed by one source only**, first that applies. No source is preferred:
+   TopoKanji's list competes like the others.
+   1. The best list, by rule 7, that passes the stroke check and the stroke
+      order and has no crumbs ("one source").
+   2. A list 1–2 strokes short, completed with the strokes the drawing has
+      left (直 `十 目 𠃊`). One-part lists are only used here (千 `十 丿`).
+   3. The best list that passes both checks with at most 4 parts, crumbs and
+      all ("one source, with small pieces").
+   - A one-part list or a one-piece KanjiVG cut is never shown (巳 `己`, 才
+     `扌`: lookalikes).
+   4. Two sources naming the same parts, even if the strokes are off (郎 `良 ⻏`:
+      this 良 is drawn with 6 strokes).
+   5. KanjiVG's coarsest cut with 2+ named parts and at most 2 single strokes.
+   6. Otherwise no parts. A kanji with 7+ strokes needs an override, or a
+      reason in `noParts` to show none (門: a basic shape whose halves have
+      no character of their own).
+   - Lists made only of bare strokes (`strokeChars` and the CJK Strokes
+     block) show no parts (口, 二, 川). 乙 is a part, so 九 `丿 乙` shows.
+9. **Display:** each part once, spelled the way most sources in the family
+   spell it, one vote per source, with KanjiVG breaking ties (輸 `俞`, 都 `⻏`).
+   Two spellings in one list stay two parts (漆 `氵` and `氺`). Then:
+   - Strokes show as a stroke shape (`strokeChars`: ㇗ → 𠃊, ㇙ → レ).
+   - `formsByPlace`: the form a part takes where KanjiVG draws it. Two dots
+     are 冫 as a kanji's left side (冷), ⺀ stacked anywhere else (冬 寒), and
+     丶 when KanjiVG draws them apart.
+   - `displayAs`: a shape with no meaning of its own shows as the kana it
+     looks like (乂 → メ, 𠂊 → ク, 𠂇 → ナ). Learners already know kana.
+
+## `ours.json`
+
+```jsonc
+{
+  "sameParts": { "俞": "兪", "⻏": "阝" }, // compared as the same part
+  "strokes": { "辶": 3, "丬": 3 }, // stroke counts other data lacks or gets wrong
+  "strokeChars": { "㇗": "𠃊", "㇙": "レ" }, // KanjiVG stroke type → the character shown
+  "sameStrokes": { "㇏": "㇔" }, // stroke types the repeat check reads as one
+  "strokeKinds": { "horizontal": "㇐㇀" }, // stroke kinds for the order check; the rest are "turning"
+  "displayAs": { "乂": "メ" }, // shown as this
+  "formsByPlace": { "冫": { "left": "冫", "inside": "⺀", "apart": "丶" } },
+  "overrides": { "果": ["田", "木"] }, // the parts to show
+  "overrideStrokeExceptions": { "果": "田 and 木 share the middle stroke" },
+  "noParts": {
+    "門": "a basic shape: its two halves have no character of their own",
+  },
+}
+```
+
+`sameParts` is for comparing only: each part is still shown in its own
+spelling. An override replaces the algorithm for that kanji; use it for parts
+that share a stroke (果 `田 木`) or kanji no source breaks down well.
+
+`辶` counts 3 strokes: Kanji Heatmap counts it that way even where KanjiVG draws
+the two-dot form (遜 13). The keywords for these shapes (メ "katakana me", 丶
+"drop", ⻌ "movement wrap I", 辶 "movement wrap II") are in
+jp-misc-data's `kanji-heatmap-build-2/raw-data/components/ours.json`.

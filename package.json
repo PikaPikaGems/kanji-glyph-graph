@@ -29,6 +29,7 @@
   ],
   "scripts": {
     "build:data": "node build/build-data.mjs",
+    "build:site": "node build/build-site.mjs",
     "import:kanji-heatmap": "node build/import-kanji-heatmap.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

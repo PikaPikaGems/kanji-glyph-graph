@@ -30,6 +30,10 @@
  * 9. Each part shows once, in the form drawn in the kanji, then as ours.json
  *    says: a shape with no meaning as katakana (乂 → メ), two dots by where
  *    they sit (冫 on the left, ⺀ stacked elsewhere, 丶 apart).
+ * 10. Parts learners know: no rare piece of 2+ strokes unless khRareParts
+ *    lists it (𠂉). A kanji that has one is decided again without it, and
+ *    shows no parts if that leaves 2+ bare strokes (派: 氵 丿 亻 ㇏). The
+ *    graph doesn't use this rule.
  */
 
 import fs from "node:fs";
@@ -131,6 +135,7 @@ export const buildKhParts = ({
   const formsByPlace = ours.formsByPlace ?? {};
   const strokeCharValues = new Set(Object.values(strokeChars));
   const rareCharsSeen = new Set([...(ours.rareCharsSeen?.chars ?? "")]);
+  const khRareParts = new Set([...(ours.khRareParts?.chars ?? "")]);
   const seenOnPhones = (char) =>
     [...char].every(
       (c) => c.codePointAt(0) < FIRST_RARE_CHAR || rareCharsSeen.has(c)
@@ -139,6 +144,17 @@ export const buildKhParts = ({
   // one. Checked again on the final parts (problems).
   const rendersEverywhere = (char) =>
     seenOnPhones(displayAs[char] ?? char) || seenOnPhones(canon(char));
+  // KH parts are what learners make mnemonics from: familiar parts, and
+  // single strokes named by their stroke names (㇆ "hooked corner"). A rare
+  // piece of 2+ strokes is one only if khRareParts lists it (𠂉). The graph
+  // does not use this: it names what phones draw.
+  const learnerKnows = (char) =>
+    isSingleStroke(char) ||
+    [...char].every(
+      (c) => c.codePointAt(0) < FIRST_RARE_CHAR || khRareParts.has(c)
+    );
+  const knownPart = (char) =>
+    learnerKnows(displayAs[char] ?? char) || learnerKnows(canon(char));
   // Stroke kind for the stroke-order match: ㇕ in 田 and ㇆ in 冂 are both
   // "turning", so 冂 still fits 田.
   const kindOf = new Map(
@@ -793,7 +809,7 @@ export const buildKhParts = ({
     return lists;
   };
 
-  const decide = (kanji) => {
+  const decide = (kanji, onlyKnownParts = false) => {
     const totalStrokes = strokesOfKanji(kanji);
     if (overrides[kanji] != null) {
       return {
@@ -811,15 +827,16 @@ export const buildKhParts = ({
       return { how: "no parts (ours)", parts: [], from: "ours" };
     }
     const context = { total: totalStrokes, groups: treeGroups(kanji) };
-    // A list with a part a phone may not draw is left out.
+    // A list with a part a phone may not draw is left out, and on the
+    // second try (decideKh) a list with a part learners wouldn't know.
+    const fits = (part) =>
+      rendersEverywhere(part) && (!onlyKnownParts || knownPart(part));
     const allLists = Object.fromEntries(
-      Object.entries(sourceLists(kanji)).filter(([, list]) =>
-        list.every(rendersEverywhere)
-      )
+      Object.entries(sourceLists(kanji)).filter(([, list]) => list.every(fits))
     );
     // A one-piece cut is a lookalike (巳 drawn as 己, 才 as 扌).
     const cuts = kvCuts(kanji).filter(
-      (list) => list.length >= 2 && list.every(rendersEverywhere)
+      (list) => list.length >= 2 && list.every(fits)
     );
     // A one-part list is never shown as it is: it is a lookalike (巳 己) or
     // short (千 十). It can still be completed (千 十 丿).
@@ -1041,6 +1058,24 @@ export const buildKhParts = ({
     return { how: "no parts", parts: [], from: null };
   };
 
+  // A kanji whose parts are all ones learners know keeps them. Otherwise
+  // it is decided again without the others. That list is kept if every part
+  // is one learners know and at most one is a bare stroke; else the kanji
+  // shows no parts (派: 氵 𠂢 would be 氵 丿 亻 ㇏; 衣: 亠 𧘇).
+  const decideKh = (kanji) => {
+    const first = decide(kanji);
+    if (first.parts.every(learnerKnows)) return first;
+    const second = decide(kanji, true);
+    if (
+      second.parts.length > 0 &&
+      second.parts.every(learnerKnows) &&
+      second.parts.filter(isBareStroke).length <= 1
+    ) {
+      return second;
+    }
+    return { how: "no parts (rare pieces)", parts: [], from: null };
+  };
+
   /** ok, out of order, unknown, short, over or one part, for the report. */
   const checkStatus = (kanji, list) => {
     if (list.length < 2) return "one part";
@@ -1055,7 +1090,7 @@ export const buildKhParts = ({
   const kanjiReport = {};
   const needsOverride = [];
   for (const kanji of kanjiList) {
-    const result = decide(kanji);
+    const result = decideKh(kanji);
     partsOf[kanji] = result.parts;
     kanjiReport[kanji] = {
       ...result,

@@ -138,7 +138,13 @@ export const buildKhParts = ({
   const formsByStrokes = ours.formsByStrokes ?? {};
   const formsInKanji = ours.formsInKanji?.forms ?? {};
   const splitPieces = ours.splitPieces?.pieces ?? {};
-  const strokeCharValues = new Set(Object.values(strokeChars));
+  // A stroke's character and the form it shows as (丿 as ノ) are both strokes.
+  const strokeCharValues = new Set(
+    Object.values(strokeChars).flatMap((char) => [
+      char,
+      displayAs[char] ?? char,
+    ])
+  );
   const rareCharsSeen = new Set([...(ours.rareCharsSeen?.chars ?? "")]);
   const khRareParts = new Set([...(ours.khRareParts?.chars ?? "")]);
   const seenOnPhones = (char) =>
@@ -274,8 +280,19 @@ export const buildKhParts = ({
     [...char].length === 1 &&
     (isStrokeCode(char) || strokeCharValues.has(char));
 
+  const shownFrom = Object.fromEntries(
+    Object.entries(displayAs).map(([from, to]) => [to, from])
+  );
+  // A stroke's type by its character, or by the form it shows as (ノ).
   const strokeTypeOf = Object.fromEntries(
-    Object.entries(strokeChars).map(([type, char]) => [char, type])
+    Object.entries(strokeChars).flatMap(([type, char]) =>
+      displayAs[char] != null
+        ? [
+            [char, type],
+            [displayAs[char], type],
+          ]
+        : [[char, type]]
+    )
   );
   /**
    * Stroke types drawn in a glyph ({ ㇐: 2, ㇑: 1 }), or null. `loose` reads
@@ -283,6 +300,13 @@ export const buildKhParts = ({
    */
   const typesOf = (char, loose = false) => {
     if ([...char].length !== 1) return null;
+    // A part shown as kana (丿 as ノ) has the strokes of the character it
+    // stands for: KanjiVG's kana have no stroke types.
+    const source = shownFrom[char];
+    if (source != null) {
+      const types = typesOf(source, loose);
+      if (types != null) return types;
+    }
     const tree = treeOf(char);
     const types =
       tree != null
@@ -1229,7 +1253,10 @@ export const buildKhParts = ({
     let result = parts;
     for (const [types, shape] of strokePairs) {
       const [first, second] = [...types];
-      const [a, b] = [strokeChar(first), strokeChar(second)];
+      // The parts are already in the form they show as (丿 as ノ).
+      const [a, b] = [first, second].map(
+        (type) => displayAs[strokeChar(type)] ?? strokeChar(type)
+      );
       if (!result.includes(a) || !result.includes(b)) continue;
       const others = new Set(result.filter((part) => part !== a && part !== b));
       const strokes = tree
@@ -1307,7 +1334,10 @@ export const buildKhParts = ({
           problems.push(
             `kh-parts: formsInKanji lists ${kanji}, not a kanji with parts`
           );
-        } else if (!partsOf[kanji].includes(formIn(kanji, part))) {
+          continue;
+        }
+        const form = formIn(kanji, part);
+        if (!partsOf[kanji].includes(displayAs[form] ?? form)) {
           problems.push(
             `kh-parts: formsInKanji lists ${kanji}, which has no ${part}`
           );

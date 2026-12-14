@@ -99,7 +99,9 @@ Kanji Heatmap still shows TopoKanji's parts.
    spell it, one vote per source, with KanjiVG breaking ties (輸 `俞`, 都 `⻏`).
    Two spellings in one list stay two parts (漆 `氵` and `氺`). Then:
    - Strokes show as a stroke shape (`strokeChars`: ㇗ → 𠃊, ㇙ → レ,
-     ㇓ → 丿).
+     ㇓ → 丿, ㇜ → く, ㇞ → ㇉). Each must be a character phones draw: the
+     newer half of the CJK Strokes block (U+31D0 on) is missing from many
+     fonts.
    - `formsByStrokes`: the form a part takes by how KanjiVG draws it. Two
      dots are 冫 when drawn as a dot and a rising tick (冷 弱 兆), ⺀ when
      drawn as two dots (冬 寒), and 丶 when KanjiVG draws them apart.
@@ -108,7 +110,9 @@ Kanji Heatmap still shows TopoKanji's parts.
      It also holds the user's same-shape calls: 龹 → 𠔉 (券 巻 拳 騰 勝 藤
      share these strokes, and 𠔉 is what they look like in Japanese fonts),
      卄 → 艹 (垂), 𠃌 → ㇆ (幻: the same stroke as in 鳥 馬), ⺦ → 丬 (寝:
-     the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't).
+     the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't), 丿 → ノ
+     and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A part shown as kana
+     keeps the strokes of the character it stands for.
 10. **Parts learners know.** KH parts are what learners make mnemonics
     from, so they stay few and familiar: parts in the main CJK block, kana,
     single strokes (named by their stroke names: ㇆ "hooked corner"), and
@@ -124,11 +128,12 @@ Kanji Heatmap still shows TopoKanji's parts.
       that makes 5+ parts (喩 叡 極 葛 燦 黎).
 11. **Last, our choices on the picked list:**
     - `formsInKanji`: the form a part takes in the kanji listed. 人 drawn
-      as a roof (金 会 全) shows as 𠆢 "person roof".
+      as a roof (金 会 全) shows as 𠆢 "person roof". 勹 whose second
+      stroke is ク's (色 角 危) shows as ク.
     - `splitPieces`: pieces we show as smaller parts learners know
       (亼 → 𠆢 一, so 合 is `𠆢 一 口`). Each part still shows once. The
-      middle of 鹿 慶 薦 is コ with two 丨 through it, as Unicode's own
-      description of these kanji has it (⿻コ⿰丨丨).
+      middle of 鹿 慶 薦 is `𠃍 丨 一`: its strokes are written corner, two
+      verticals, bottom line, so コ's two strokes are not in a row.
     - `strokePairs`: two loose single strokes written one right after the
       other show as the part they make together. A drop then a left sweep
       side by side is 丷 (立 半 米 平 幸 商 南 帝 益 金 釜). A stroke is
@@ -141,14 +146,15 @@ Kanji Heatmap still shows TopoKanji's parts.
     part's strokes there: a part of the graph with that name, a single
     stroke of that type, a part of the graph with the same strokes under
     another name (右's 丆 is ナ), or strokes in a row drawn the way the part
-    is drawn elsewhere. The parts must cover every stroke (two may share up
+    is drawn elsewhere. A name counts only with the part's stroke count
+    (KanjiVG names 5 of 粛's strokes 米). The parts must cover every stroke (two may share up
     to two: 哉's 土 and 戈 share the long 一). Overrides are written in this
     order too. The report lists what the graph can't prove:
     - `orderNotProved`: a part the graph doesn't have (西 `囗 兀`: the graph
       cuts 西 as 一 冂 儿 一). These keep KanjiVG's order and need a look.
     - `orderByStrokeKinds`: placed only by stroke kinds (良 `丶 艮`).
     - `orderPartsLeaveStrokesOut`: every part found, but they leave strokes
-      out (楽 has no 丿; 車's 二 is strokes 1 and 6). The order is only
+      out (亀's 电). The order is only
       checked, never changed, and the parts need a look.
 
 ## `ours.json`

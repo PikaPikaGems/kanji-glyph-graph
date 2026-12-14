@@ -57,9 +57,16 @@
     "㇇": "乛",
     "㇖": "乛",
     "㇙": "レ",
-    "㇓": "丿"
+    "㇓": "丿",
+    "㇜": "く",
+    "㇞": "㇉"
   },
   "overrides": {
+    "楽": ["白", "冫", "丿", "丶", "木"],
+    "車": ["一", "日", "十"],
+    "粛": ["⺕", "米", "丿", "丨"],
+    "龍": ["立", "月", "一", "㇉", "一", "乚", "三"],
+    "懐": ["忄", "十", "罒", "衣"],
     "冬": ["夂", "冫"],
     "傘": ["𠆢", "人", "十"],
     "傷": ["亻", "𠂉", "旦", "勿"],
@@ -115,10 +122,7 @@
       "羊",
       "木"
     ],
-    "身": [
-      "丿",
-      "月"
-    ],
+    "身": ["丿", "月", "㇀", "丿"],
     "倉": [
       "人",
       "戸",
@@ -179,20 +183,15 @@
       "㠯",
       "⻌"
     ],
-    "為": [
-      "丶",
-      "勹",
-      "勹",
-      "灬"
-    ],
-    "鹿": ["广", "コ", "丨", "比"],
+    "為": ["丶", "勹", "𠃍", "𠃍", "灬"],
+    "鹿": ["广", "𠃍", "丨", "丨", "一", "比"],
     "華": [
       "艹",
       "一",
       "二",
       "丨"
     ],
-    "慶": ["广", "コ", "丨", "乛", "心", "夂"],
+    "慶": ["广", "𠃍", "丨", "丨", "一", "乛", "心", "夂"],
     "毅": [
       "立",
       "豕",
@@ -315,7 +314,9 @@
     "龹": "𠔉",
     "卄": "艹",
     "𠃌": "㇆",
-    "⺦": "丬"
+    "⺦": "丬",
+    "丿": "ノ",
+    "⺕": "ヨ"
   },
   "formsByStrokes": {
     "冫": {
@@ -325,13 +326,14 @@
     }
   },
   "formsInKanji": {
-    "why": "人 drawn as a roof shows as 𠆢 \"person roof\" (user, 2026-12-14). 傘 has an override: its roof is 𠆢, the four small ones are 人.",
+    "why": "人 drawn as a roof shows as 𠆢 \"person roof\" (user, 2026-12-14). 傘 has an override: its roof is 𠆢, the four small ones are 人. 勹 shows as ク (𠂊) where its second stroke is ク's, not 勹's hooked corner (user, 2026-12-14).",
     "forms": {
-      "人": { "𠆢": "金食会茶全倉余介舎企珍診幹谷" }
+      "人": { "𠆢": "金食会茶全倉余介舎企珍診幹谷" },
+      "勹": { "𠂊": "色角象危免衡欠" }
     }
   },
   "splitPieces": {
-    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is コ with two 丨 through it (Unicode IDS ⿻コ⿰丨丨), so 廌 uses コ 丨 (user, 2026-12-14).",
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14).",
     "pieces": {
       "亼": ["𠆢", "一"],
       "关": ["丷", "天"],
@@ -411,7 +413,7 @@
       "曷": ["日", "勹", "人", "𠃊"],
       "亍": ["二", "亅"],
       "雍": ["亠", "乡", "隹"],
-      "廌": ["广", "コ", "丨", "一", "㇉", "灬"],
+      "廌": ["广", "𠃍", "丨", "一", "㇉", "灬"],
       "睿": ["卜", "冖", "一", "人", "八", "目"],
       "兪": ["入", "一", "月", "巜"],
       "夅": ["夂", "㐄"]
@@ -429,8 +431,6 @@
     "丞": "了 and 水 share the hook",
     "卸": "午 and 止 share the vertical",
     "巨": "its 匚 is written in 3 strokes, around コ",
-    "鹿": "two 丨 go through コ; 丨 shows once",
-    "慶": "two 丨 go through コ; 丨 shows once",
     "爾": "爻 is there twice; shows once",
     "兼": "two 丨 go through ⺕; 丨 shows once",
     "産": "立 and 厂 share a stroke",
@@ -439,7 +439,6 @@
     "毅": "立 and 豕 share a stroke",
     "甫": "十 and 用 share the vertical stroke",
     "垂": "千, 卄 and 土 share strokes",
-    "身": "no part for the middle: 月 joins the rising stroke",
     "倉": "戸 is drawn with an extra bar",
     "飛": "丿 and 丶 are there twice; each shows once",
     "非": "each side is 丨 and 三, drawn twice",

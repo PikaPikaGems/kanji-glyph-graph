@@ -129,8 +129,15 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
     const named = [...graphParts(graphs[kanji]), ...kanjivgParts(kanji)];
     const same = level === 3 ? kind : loose;
     return parts.map((part) => {
+      // A name counts only with the part's stroke count: KanjiVG names 5 of
+      // 粛's strokes 米 (its long vertical is in 聿).
       const sets = named
-        .filter(([name]) => name !== 0 && key(name) === key(part))
+        .filter(
+          ([name, set]) =>
+            name !== 0 &&
+            key(name) === key(part) &&
+            (strokes(part) == null || set.length === strokes(part))
+        )
         .map(([, set]) => set);
       const pair = pairOf[key(part)];
       types.forEach((type, i) => {

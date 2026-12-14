@@ -337,7 +337,7 @@
     }
   },
   "splitPieces": {
-    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on.",
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts).",
     "pieces": {
       "亼": ["𠆢", "一"],
       "关": ["丷", "天"],
@@ -415,7 +415,11 @@
       "粲": ["卜", "夕", "又", "米"],
       "亟": ["二", "㇉", "口", "又"],
       "曷": ["日", "勹", "人", "𠃊"],
-      "亍": ["二", "亅"]
+      "亍": ["二", "亅"],
+      "雍": ["亠", "乡", "隹"],
+      "廌": ["广", "𠃍", "丨", "一", "㇉", "灬"],
+      "睿": ["卜", "冖", "一", "人", "八", "目"],
+      "兪": ["入", "一", "月", "巜"]
     }
   },
   "overrideStrokeExceptions": {

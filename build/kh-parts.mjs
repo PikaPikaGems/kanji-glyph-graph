@@ -34,6 +34,9 @@
  *    lists it (𠂉). A kanji that has one is decided again without it, and
  *    shows no parts if that leaves 2+ bare strokes (派: 氵 丿 亻 ㇏). The
  *    graph doesn't use this rule.
+ * 11. Last, from ours.json: a part's form in the kanji it lists (人 drawn as
+ *    a roof in 金 shows as 𠆢), then the pieces we split for learners
+ *    (亼 → 𠆢 一). Each part still shows once.
  */
 
 import fs from "node:fs";
@@ -133,6 +136,8 @@ export const buildKhParts = ({
   const sameStrokes = ours.sameStrokes ?? {};
   const displayAs = ours.displayAs ?? {};
   const formsByStrokes = ours.formsByStrokes ?? {};
+  const formsInKanji = ours.formsInKanji?.forms ?? {};
+  const splitPieces = ours.splitPieces?.pieces ?? {};
   const strokeCharValues = new Set(Object.values(strokeChars));
   const rareCharsSeen = new Set([...(ours.rareCharsSeen?.chars ?? "")]);
   const khRareParts = new Set([...(ours.khRareParts?.chars ?? "")]);
@@ -1086,11 +1091,29 @@ export const buildKhParts = ({
       : "ok";
   };
 
+  // Last, on the picked list: the form a part takes in the kanji ours.json
+  // lists (人 drawn as a roof in 金 is 𠆢), then the pieces we split for
+  // learners (亼 → 𠆢 一). Each part still shows once.
+  const formIn = (kanji, part) => {
+    const form = Object.entries(formsInKanji[part] ?? {}).find(([, list]) =>
+      [...list].includes(kanji)
+    );
+    return form?.[0] ?? part;
+  };
+  const finish = (kanji, parts) =>
+    unique(
+      parts
+        .map((part) => formIn(kanji, part))
+        .flatMap((part) => splitPieces[part] ?? [part])
+        .map((part) => displayAs[part] ?? part)
+    );
+
   const partsOf = {};
   const kanjiReport = {};
   const needsOverride = [];
   for (const kanji of kanjiList) {
-    const result = decideKh(kanji);
+    const decided = decideKh(kanji);
+    const result = { ...decided, parts: finish(kanji, decided.parts) };
     partsOf[kanji] = result.parts;
     kanjiReport[kanji] = {
       ...result,
@@ -1113,6 +1136,23 @@ export const buildKhParts = ({
       problems.push(
         `kh-parts: ${kanji} shows ${unseen.join(" ")}, not in rareCharsSeen`
       );
+    }
+  }
+
+  // A kanji listed in formsInKanji must still have that part.
+  for (const [part, forms] of Object.entries(formsInKanji)) {
+    for (const list of Object.values(forms)) {
+      for (const kanji of list) {
+        if (!(kanjiReport[kanji]?.parts ?? []).length) {
+          problems.push(
+            `kh-parts: formsInKanji lists ${kanji}, not a kanji with parts`
+          );
+        } else if (!partsOf[kanji].includes(formIn(kanji, part))) {
+          problems.push(
+            `kh-parts: formsInKanji lists ${kanji}, which has no ${part}`
+          );
+        }
+      }
     }
   }
 

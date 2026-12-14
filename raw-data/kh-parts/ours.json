@@ -60,6 +60,7 @@
   },
   "overrides": {
     "冬": ["夂", "冫"],
+    "傘": ["𠆢", "人", "十"],
     "果": [
       "田",
       "木"
@@ -325,6 +326,29 @@
       "apart": "丶"
     }
   },
+  "formsInKanji": {
+    "why": "人 drawn as a roof shows as 𠆢 \"person roof\" (user, 2026-12-14). 傘 has an override: its roof is 𠆢, the four small ones are 人.",
+    "forms": {
+      "人": { "𠆢": "金食会茶全倉余介舎企珍診幹谷" }
+    }
+  },
+  "splitPieces": {
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援.",
+    "pieces": {
+      "亼": ["𠆢", "一"],
+      "关": ["丷", "天"],
+      "卆": ["九", "十"],
+      "戊": ["丿", "戈"],
+      "蒦": ["艹", "隹", "又"],
+      "厷": ["ナ", "厶"],
+      "并": ["丷", "开"],
+      "㐬": ["亠", "厶", "川"],
+      "䍃": ["⺤", "缶"],
+      "爰": ["⺤", "一", "友"],
+      "壴": ["士", "豆"],
+      "戠": ["音", "戈"]
+    }
+  },
   "overrideStrokeExceptions": {
     "果": "田 and 木 share the middle stroke",
     "重": "千 and 里 share the middle stroke",
@@ -361,11 +385,11 @@
     "門": "a basic shape: its two halves have no character of their own"
   },
   "rareCharsSeen": {
-    "why": "CJK Extension B and later show as a box on many phones. Only these were checked and seen on a phone (2026-12); 𢆉 𠬶 𩾏 𥝢 were not.",
-    "chars": "𠂉𢦏𠃊𠦝𠃍𠬝𦰩𠫓𧘇𠂤𠂢𠔉𦍌𦈢𠃌𠃑𩵋𠄎𠂎𡗗"
+    "why": "CJK Extension B and later show as a box on many phones. Only these were checked and seen on a phone (2026-12); 𢆉 𠬶 𩾏 𥝢 were not. 𠆢 (person roof, added 2026-12-14) is a Japanese radical that Japanese system fonts have; not checked on a phone yet.",
+    "chars": "𠂉𢦏𠃊𠦝𠃍𠬝𦰩𠫓𧘇𠂤𠂢𠔉𦍌𦈢𠃌𠃑𩵋𠄎𠂎𡗗𠆢"
   },
   "khRareParts": {
     "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. A kanji that needs another rare piece shows no parts. The graph does not use this list.",
-    "chars": "𠂉𦰩𠔉𠦝"
+    "chars": "𠂉𦰩𠔉𠦝𠆢"
   }
 }

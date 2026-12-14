@@ -61,6 +61,7 @@
   "overrides": {
     "冬": ["夂", "冫"],
     "傘": ["𠆢", "人", "十"],
+    "傷": ["亻", "𠂉", "旦", "勿"],
     "果": [
       "田",
       "木"
@@ -317,7 +318,9 @@
     "㐅": "メ",
     "𠂊": "ク",
     "⺈": "ク",
-    "𠂇": "ナ"
+    "𠂇": "ナ",
+    "龹": "𠔉",
+    "卄": "艹"
   },
   "formsByStrokes": {
     "冫": {
@@ -333,7 +336,7 @@
     }
   },
   "splitPieces": {
-    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on.",
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on.",
     "pieces": {
       "亼": ["𠆢", "一"],
       "关": ["丷", "天"],
@@ -366,7 +369,7 @@
       "尓": ["𠂉", "小"],
       "夸": ["大", "二", "㇉"],
       "彭": ["士", "豆", "彡"],
-      "駦": ["龹", "馬"],
+      "駦": ["𠔉", "馬"],
       "亚": ["一", "业"],
       "忝": ["夭", "⺗"],
       "愈": ["俞", "心"],
@@ -380,7 +383,27 @@
       "咢": ["口", "二", "㇉"],
       "尗": ["上", "小"],
       "孛": ["十", "冖", "子"],
-      "夾": ["大", "人"]
+      "夾": ["大", "人"],
+      "劵": ["𠔉", "力"],
+      "滕": ["月", "𠔉", "氺"],
+      "刖": ["月", "刂"],
+      "叧": ["口", "刀"],
+      "罙": ["冖", "儿", "木"],
+      "兴": ["⺍", "一", "八"],
+      "㒸": ["丷", "豕"],
+      "攸": ["亻", "丨", "攵"],
+      "亐": ["二", "㇉"],
+      "臤": ["臣", "又"],
+      "显": ["日", "业"],
+      "尌": ["士", "豆", "寸"],
+      "厉": ["厂", "万"],
+      "迶": ["有", "⻌"],
+      "甶": ["丿", "田"],
+      "卂": ["乙", "十"],
+      "戋": ["二", "戈"],
+      "肀": ["⺕", "丨"],
+      "烝": ["丞", "灬"],
+      "丅": ["一", "丨"]
     }
   },
   "overrideStrokeExceptions": {

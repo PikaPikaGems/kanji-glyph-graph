@@ -104,6 +104,9 @@ Kanji Heatmap still shows TopoKanji's parts.
      drawn as two dots (冬 寒), and 丶 when KanjiVG draws them apart.
    - `displayAs`: a shape with no meaning of its own shows as the kana it
      looks like (乂 → メ, 𠂊 → ク, 𠂇 → ナ). Learners already know kana.
+     It also holds the user's same-shape calls: 龹 → 𠔉 (券 巻 拳 騰 勝 藤
+     share these strokes, and 𠔉 is what they look like in Japanese fonts),
+     卄 → 艹 (垂).
 10. **Parts learners know.** KH parts are what learners make mnemonics
     from, so they stay few and familiar: parts in the main CJK block, kana,
     single strokes (named by their stroke names: ㇆ "hooked corner"), and

@@ -119,6 +119,9 @@ Kanji Heatmap still shows TopoKanji's parts.
     parts is a bare stroke (哉 `土 戈 口`, 報 `幸 卩 又`); otherwise the kanji
     shows no parts (衣). The graph doesn't use this rule: it names every
     part a phone draws (`rareCharsSeen`).
+    - No new piece unless other kanji reuse it (user, 2026-12-14): a
+      piece used in only one kanji is shown as its smaller parts, even when
+      that makes 5+ parts (喩 叡 極 葛 燦 黎).
 11. **Last, our choices on the picked list:**
     - `formsInKanji`: the form a part takes in the kanji listed. 人 drawn
       as a roof (金 会 全) shows as 𠆢 "person roof".

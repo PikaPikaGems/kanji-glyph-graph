@@ -106,7 +106,8 @@ Kanji Heatmap still shows TopoKanji's parts.
      looks like (乂 → メ, 𠂊 → ク, 𠂇 → ナ). Learners already know kana.
      It also holds the user's same-shape calls: 龹 → 𠔉 (券 巻 拳 騰 勝 藤
      share these strokes, and 𠔉 is what they look like in Japanese fonts),
-     卄 → 艹 (垂).
+     卄 → 艹 (垂), 𠃌 → ㇆ (幻: the same stroke as in 鳥 馬), ⺦ → 丬 (寝:
+     the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't).
 10. **Parts learners know.** KH parts are what learners make mnemonics
     from, so they stay few and familiar: parts in the main CJK block, kana,
     single strokes (named by their stroke names: ㇆ "hooked corner"), and

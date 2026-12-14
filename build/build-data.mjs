@@ -35,6 +35,7 @@ import { fileURLToPath } from "node:url";
 import { buildKhParts, readKhPartsSources } from "./kh-parts.mjs";
 import { renderKhPartsReview } from "./kh-parts-review.mjs";
 import { buildGlyphGraph, readGlyphGraphSources } from "./glyph-graph.mjs";
+import { makeWritingOrder } from "./kh-order.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RAW_DIR = path.join(ROOT, "raw-data");
@@ -86,33 +87,6 @@ if (failingOverrides.length > 0) {
   );
 }
 
-// One line per kanji, so a change to the rules shows as a readable diff:
-// "場": ["agreement", ["土", "旦", "勿"], "kv"].
-{
-  const { kanji: perKanji, ...head } = khParts.report;
-  const lines = Object.entries(perKanji).map(
-    ([kanji, { how, parts, from }]) =>
-      `    ${JSON.stringify(kanji)}: ${JSON.stringify([how, parts, from])}`
-  );
-  const headJson = JSON.stringify(head, null, 2).slice(0, -2);
-  fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
-  fs.writeFileSync(
-    REPORT_PATH,
-    `${headJson},\n  "kanji": {\n${lines.join(",\n")}\n  }\n}\n`
-  );
-}
-fs.mkdirSync(path.dirname(REVIEW_PATH), { recursive: true });
-fs.writeFileSync(
-  REVIEW_PATH,
-  renderKhPartsReview({
-    report: khParts.report,
-    todayOf: topoKanjiOf,
-    strokesOf: strokesOfKanji,
-    keywordOf,
-    notes: readRaw("kh-parts", "review-notes.json").notes,
-  })
-);
-
 // ---------------------------------------------------------------------------
 // Glyph graph
 // ---------------------------------------------------------------------------
@@ -157,12 +131,14 @@ const otherCount = [];
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const written = new Set();
+const dataFiles = {};
 for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const file = fileOf(kanji);
   written.add(file);
+  dataFiles[kanji] = compact(kanji, graph);
   fs.writeFileSync(
     path.join(DATA_DIR, file),
-    `${JSON.stringify(compact(kanji, graph))}\n`
+    `${JSON.stringify(dataFiles[kanji])}\n`
   );
 }
 // A kanji no longer built loses its file.
@@ -177,6 +153,69 @@ if (otherCount.length > 0) {
     `glyph-graph: ${otherCount.length} kanji drawn with another stroke count than Kanji Heatmap's: ${otherCount.join(" ")}`
   );
 }
+
+// ---------------------------------------------------------------------------
+// KH parts in writing order, proved on the graph (build/kh-order.mjs)
+// ---------------------------------------------------------------------------
+
+{
+  const writingOrder = makeWritingOrder({
+    graphs: dataFiles,
+    kanjivg: khSources.kanjivg,
+    ours: khSources.ours,
+    canon: khParts.helpers.canon,
+    strokes: khParts.helpers.strokes,
+  });
+  const notProved = [];
+  const byStrokeKinds = [];
+  const partial = [];
+  for (const [kanji, entry] of Object.entries(khParts.report.kanji)) {
+    if (entry.parts.length < 2) continue;
+    const found = writingOrder(kanji, entry.parts);
+    if (found == null) {
+      notProved.push(kanji);
+      continue;
+    }
+    if (found.sure === "kinds") byStrokeKinds.push(kanji);
+    if (found.sure === "partial") partial.push(kanji);
+    entry.parts = found.parts;
+  }
+  Object.assign(khParts.report, {
+    orderNotProved: notProved,
+    orderByStrokeKinds: byStrokeKinds,
+    orderPartsLeaveStrokesOut: partial,
+  });
+  console.log(
+    `KH parts order: ${notProved.length} kanji the graph can't place, ${byStrokeKinds.length} placed by stroke kinds, ${partial.length} whose parts leave strokes out`
+  );
+}
+
+// One line per kanji, so a change to the rules shows as a readable diff:
+// "場": ["agreement", ["土", "旦", "勿"], "kv"].
+{
+  const { kanji: perKanji, ...head } = khParts.report;
+  const lines = Object.entries(perKanji).map(
+    ([kanji, { how, parts, from }]) =>
+      `    ${JSON.stringify(kanji)}: ${JSON.stringify([how, parts, from])}`
+  );
+  const headJson = JSON.stringify(head, null, 2).slice(0, -2);
+  fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
+  fs.writeFileSync(
+    REPORT_PATH,
+    `${headJson},\n  "kanji": {\n${lines.join(",\n")}\n  }\n}\n`
+  );
+}
+fs.mkdirSync(path.dirname(REVIEW_PATH), { recursive: true });
+fs.writeFileSync(
+  REVIEW_PATH,
+  renderKhPartsReview({
+    report: khParts.report,
+    todayOf: topoKanjiOf,
+    strokesOf: strokesOfKanji,
+    keywordOf,
+    notes: readRaw("kh-parts", "review-notes.json").notes,
+  })
+);
 
 // ---------------------------------------------------------------------------
 // Checks

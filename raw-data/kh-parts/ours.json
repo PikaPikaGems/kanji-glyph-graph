@@ -130,16 +130,8 @@
       "一",
       "灬"
     ],
-    "臣": [
-      "匚",
-      "丨",
-      "彐"
-    ],
-    "飛": [
-      "升",
-      "乙",
-      "丶"
-    ],
+    "臣": ["丨", "一", "𠃍", "工"],
+    "飛": ["乙", "丿", "丶", "升"],
     "非": [
       "丨",
       "三"
@@ -165,11 +157,7 @@
       "一",
       "艮"
     ],
-    "段": [
-      "丨",
-      "一",
-      "殳"
-    ],
+    "段": ["丿", "丨", "三", "殳"],
     "骨": [
       "冎",
       "月"
@@ -258,13 +246,7 @@
       "卯",
       "艮"
     ],
-    "烏": [
-      "丶",
-      "彐",
-      "一",
-      "弓",
-      "灬"
-    ],
+    "烏": ["丿", "口", "一", "㇆", "灬"],
     "以": [
       "レ",
       "丶",
@@ -459,16 +441,13 @@
     "垂": "千, 卄 and 土 share strokes",
     "身": "no part for the middle: 月 joins the rising stroke",
     "倉": "戸 is drawn with an extra bar",
-    "臣": "no character for the drawn shape; kept today's",
-    "飛": "the two 丿丶 pairs have no character; kept today's",
+    "飛": "丿 and 丶 are there twice; each shows once",
     "非": "each side is 丨 and 三, drawn twice",
-    "段": "the left side has no character; kept today's",
     "骨": "冎 has no stroke count in our data",
     "熙": "臣 is drawn with 8 strokes here",
     "寒": "井 is drawn with three bars here",
     "塞": "井 is drawn with three bars here",
     "卿": "艮 is drawn with 7 strokes here",
-    "烏": "no characters for 鳥 without its eye; kept today's",
     "長": "艮 stands for a 3-stroke bottom with no character",
     "辰": "艮 stands for a 3-stroke bottom with no character",
     "畏": "艮 stands for a 3-stroke bottom with no character",

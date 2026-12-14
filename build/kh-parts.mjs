@@ -583,13 +583,18 @@ export const buildKhParts = ({
    * A kanji's strokes in writing order (their kinds: ours.json's
    * strokeKinds), and the strokes each element KanjiVG names there covers. An
    * element split around another (囗 in 図) covers both pieces.
+   * `byStrokes` (for the writing order only): an element's pieces go
+   * together until they add up to its strokes (川 in 州 is three pieces),
+   * not two by two.
    */
-  const strokeLayout = (kanji) => {
-    if (layoutCache.has(kanji)) return layoutCache.get(kanji);
+  const strokeLayout = (kanji, byStrokes = false) => {
+    const key = `${kanji} ${byStrokes}`;
+    if (layoutCache.has(key)) return layoutCache.get(key);
     const tree = kanjivg[kanji];
     let layout = null;
     if (tree != null) {
       const types = [];
+      const drawn = [];
       const named = new Map();
       const pieces = new Map();
       const addNamed = (char, strokeSet) => {
@@ -599,6 +604,7 @@ export const buildKhParts = ({
       const walk = (node) => {
         if (!Array.isArray(node)) {
           types.push(strokeKind(node));
+          drawn.push(node);
           return [types.length - 1];
         }
         const covered = node.slice(3).flatMap(walk);
@@ -612,17 +618,34 @@ export const buildKhParts = ({
       };
       tree.slice(3).forEach(walk);
       // KanjiVG numbers an element's pieces; ours come in drawing order, so
-      // each two in a row are one element.
+      // each two in a row are one element (or, byStrokes, as many as add up
+      // to its strokes).
       for (const [char, list] of pieces) {
-        for (let i = 0; i < list.length; i += 2) {
-          addNamed(char, [...list[i], ...(list[i + 1] ?? [])]);
+        const size = byStrokes ? strokes(char) : null;
+        let group = [];
+        let count = 0;
+        for (const piece of list) {
+          group.push(...piece);
+          count += 1;
+          if (size == null ? count === 2 : group.length >= size) {
+            addNamed(char, group);
+            group = [];
+            count = 0;
+          }
         }
+        if (group.length > 0) addNamed(char, group);
       }
-      layout = { types, named };
+      layout = { types, drawn, named };
     }
-    layoutCache.set(kanji, layout);
+    layoutCache.set(key, layout);
     return layout;
   };
+
+  /** Whether a drawn stroke is this single-stroke part (㇔ is 丶, ㇏ too). */
+  const isStroke = (type, part) =>
+    type === part ||
+    strokeChar(type) === part ||
+    strokeChar(sameStrokes[type] ?? type) === part;
 
   /**
    * "ok" when the kanji's strokes, in writing order, can be dealt out to the
@@ -630,10 +653,12 @@ export const buildKhParts = ({
    * another, of its own stroke kinds — or an element KanjiVG names there,
    * which may be split (囗 in 図). 年 午 厂 fails: 年 is written
    * 丿 一 一 丨 一 丨, so 午 and 厂 interleave. "unknown" without a KanjiVG
-   * drawing or a stroke count, else "out of order".
+   * drawing or a stroke count, else "out of order". Given a Map, `firsts`
+   * gets the stroke each part is first written at. `strict`: a part of 2+
+   * strokes that KanjiVG names in the kanji only goes where it names it.
    */
-  const orderFit = (kanji, list) => {
-    const layout = strokeLayout(kanji);
+  const orderFit = (kanji, list, firsts = null, strict = false) => {
+    const layout = strokeLayout(kanji, firsts != null);
     if (layout == null || list.some((part) => strokes(part) == null)) {
       return "unknown";
     }
@@ -643,11 +668,13 @@ export const buildKhParts = ({
       return "unknown";
     }
     const covered = Array(n).fill(false);
+    const chosen = [];
     const runFits = (part, start, length) => {
       if (start + length > n) return false;
       for (let i = start; i < start + length; i += 1) {
         if (covered[i]) return false;
       }
+      if (strict && length === 1) return isStroke(layout.drawn[start], part);
       const types = typesOf(part);
       if (types == null) return true;
       const kinds = new Map();
@@ -660,33 +687,115 @@ export const buildKhParts = ({
     const search = () => {
       const first = covered.indexOf(false);
       if (first === -1) return total(remaining) === 0;
+      // A part of 2+ strokes KanjiVG names here first, then runs of the
+      // right stroke kinds (両: 冂 is strokes 2–3, though 山's kinds fit them
+      // too).
+      const namedHere = (part) =>
+        strokes(part) > 1 &&
+        (layout.named.get(canon(part)) ?? []).some(
+          (set) => set.length === strokes(part)
+        );
+      const tries = [];
       for (const [part, left] of remaining) {
-        if (left === 0) continue;
-        const length = strokes(part);
-        const options = [];
-        if (runFits(part, first, length)) {
-          options.push(Array.from({ length }, (_, i) => first + i));
-        }
+        if (left === 0 || strokes(part) < 2) continue;
         for (const set of layout.named.get(canon(part)) ?? []) {
           if (
-            set.length === length &&
+            set.length === strokes(part) &&
             Math.min(...set) === first &&
             set.every((i) => !covered[i])
           ) {
-            options.push(set);
+            tries.push([part, set]);
           }
         }
-        for (const set of options) {
-          set.forEach((i) => (covered[i] = true));
-          remaining.set(part, left - 1);
-          if (search()) return true;
-          remaining.set(part, left);
-          set.forEach((i) => (covered[i] = false));
+      }
+      for (const [part, left] of remaining) {
+        if (left === 0 || (strict && namedHere(part))) continue;
+        const length = strokes(part);
+        if (runFits(part, first, length)) {
+          tries.push([part, Array.from({ length }, (_, i) => first + i)]);
         }
+      }
+      for (const [part, set] of tries) {
+        const left = remaining.get(part);
+        if (left === 0 || set.some((i) => covered[i])) continue;
+        set.forEach((i) => (covered[i] = true));
+        remaining.set(part, left - 1);
+        chosen.push([part, first]);
+        if (search()) return true;
+        chosen.pop();
+        remaining.set(part, left);
+        set.forEach((i) => (covered[i] = false));
       }
       return false;
     };
-    return search() ? "ok" : "out of order";
+    if (!search()) return "out of order";
+    for (const [part, at] of chosen) {
+      if (firsts != null && !firsts.has(part)) firsts.set(part, at);
+    }
+    return "ok";
+  };
+
+  /**
+   * The list in writing order: each part where it is first written (週:
+   * 周 ⻌, since ⻌ is written last), or null when the stroke check can't
+   * place it.
+   */
+  const inWritingOrder = (kanji, list) => {
+    if (list.length < 2) return list;
+    const result = strokeCheck(kanji, list, strokesOfKanji(kanji));
+    let firsts = null;
+    if (result.status === "ok") {
+      for (const strict of [true, false]) {
+        const found = new Map();
+        if (orderFit(kanji, result.list, found, strict) === "ok") {
+          firsts = found;
+          break;
+        }
+      }
+    }
+    firsts ??= locate(kanji, list);
+    if (firsts == null) return null;
+    const at = (part) => firsts.get(part) ?? Infinity;
+    return [...list].sort((a, b) => at(a) - at(b));
+  };
+
+  /**
+   * Where each part is first written, from the strokes KanjiVG names for it
+   * and the single strokes left over, for a list the stroke check can't
+   * deal out (乗 千 木 一 丨: 千 and 木 share a stroke). Null when a part
+   * can't be found.
+   */
+  const locate = (kanji, list) => {
+    const tree = kanjivg[kanji];
+    const layout = strokeLayout(kanji, true);
+    if (tree == null || layout == null) return null;
+    const drawn = [];
+    const walk = (node) => {
+      if (Array.isArray(node)) node.slice(3).forEach(walk);
+      else drawn.push(node);
+    };
+    tree.slice(3).forEach(walk);
+    const claimed = new Set();
+    const firsts = new Map();
+    const single = (part) => strokes(part) === 1;
+    for (const part of list.filter((part) => !single(part))) {
+      const free = (layout.named.get(canon(part)) ?? [])
+        .filter((set) => set.some((i) => !claimed.has(i)))
+        .map((set) => [Math.min(...set), set])
+        .sort((a, b) => a[0] - b[0]);
+      if (free.length === 0) return null;
+      free[0][1].forEach((i) => claimed.add(i));
+      firsts.set(part, free[0][0]);
+    }
+    for (const part of list.filter(single)) {
+      const at = drawn.findIndex(
+        (type, i) => !claimed.has(i) && isStroke(type, part)
+      );
+      if (at === -1) return null;
+      claimed.add(at);
+      firsts.set(part, at);
+    }
+    return firsts;
   };
 
   // -------------------------------------------------------------------------
@@ -1158,7 +1267,13 @@ export const buildKhParts = ({
   const needsOverride = [];
   for (const kanji of kanjiList) {
     const decided = decideKh(kanji);
-    const result = { ...decided, parts: finish(kanji, decided.parts) };
+    // A first guess from KanjiVG; build/kh-order.mjs then proves the order
+    // on the glyph graph.
+    const ordered = inWritingOrder(kanji, decided.parts);
+    const result = {
+      ...decided,
+      parts: finish(kanji, ordered ?? decided.parts),
+    };
     partsOf[kanji] = result.parts;
     kanjiReport[kanji] = {
       ...result,

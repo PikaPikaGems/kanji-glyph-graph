@@ -135,6 +135,21 @@ Kanji Heatmap still shows TopoKanji's parts.
       loose when no element KanjiVG names around it is one of the kanji's
       other parts. A left sweep then a drop stays two strokes: stacked in
       率 塁 渋 摂 兆, far apart in 亦 赤.
+12. **Writing order, proved on the glyph graph** (user, 2026-12-14). Parts
+    show in the order they are first written (週 `周 ⻌`, 米 `丷 木`). The
+    graph has every stroke's number, so `build/kh-order.mjs` finds each
+    part's strokes there: a part of the graph with that name, a single
+    stroke of that type, a part of the graph with the same strokes under
+    another name (右's 丆 is ナ), or strokes in a row drawn the way the part
+    is drawn elsewhere. The parts must cover every stroke (two may share up
+    to two: 哉's 土 and 戈 share the long 一). Overrides are written in this
+    order too. The report lists what the graph can't prove:
+    - `orderNotProved`: a part the graph doesn't have (西 `囗 兀`: the graph
+      cuts 西 as 一 冂 儿 一). These keep KanjiVG's order and need a look.
+    - `orderByStrokeKinds`: placed only by stroke kinds (良 `丶 艮`).
+    - `orderPartsLeaveStrokesOut`: every part found, but they leave strokes
+      out (楽 has no 丿; 車's 二 is strokes 1 and 6). The order is only
+      checked, never changed, and the parts need a look.
 
 ## `ours.json`
 

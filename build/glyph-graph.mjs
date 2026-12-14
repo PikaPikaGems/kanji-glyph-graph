@@ -10,8 +10,9 @@
  *
  * At each node, the candidate splits come from:
  *   - KanjiVG's own groups (in this kanji, or in the part's own drawing)
- *   - the sources' lists: TopoKanji, yagays, Scott, hlorenzi, kanjium
  *   - the gap filler: cuts the strokes into runs that look like known parts
+ * The outside part lists (TopoKanji, yagays, Scott, hlorenzi, kanjium) are
+ * not used: they are often wrong, and the graph is built to replace them.
  * A split must give each child strokes written in a row (or a KanjiVG wrap,
  * in A) and match each named child's stroke count. The best one, in order:
  *   1. cuts the fewest pairs of crossing strokes (田: 冂 土 cuts none, 巾 二
@@ -22,8 +23,11 @@
  *   5. uses the most common parts
  *
  * "Looks like a part" compares the strokes with the part's own KanjiVG
- * drawing: the same number of strokes, of the same kinds, crossing the same
- * way, each stroke in about the same place within the group.
+ * drawing: the same number of strokes, of the same types (or types
+ * raw-data/glyph-graph/ours.json "sameStrokes" counts as the same: a corner
+ * with or without its hook), crossing the same way, each stroke in about the
+ * same place within the group. A name KanjiVG gives a group is kept only when
+ * its strokes are the part's strokes the same way.
  */
 
 import fs from "node:fs";
@@ -321,17 +325,8 @@ const sameSides = (a, b, c, d) =>
 // The graph
 // ---------------------------------------------------------------------------
 
-const SOURCE_LABELS = {
-  kv: "KanjiVG",
-  tk: "TopoKanji",
-  ya: "yagays",
-  sc: "Scott",
-  hl: "hlorenzi",
-  ka: "kanjium",
-  fill: "shape match",
-};
-const SOURCE_ORDER = ["kv", "tk", "ya", "sc", "hl", "ka", "fill"];
-const MAX_PERMUTED_PARTS = 6;
+const SOURCE_LABELS = { kv: "KanjiVG", fill: "shape match" };
+const SOURCE_ORDER = ["kv", "fill"];
 // Cutting between crossing strokes is worse than between touching ones
 // (Wubi: 能散不连, 能连不交).
 const CROSS_COST = 1.5;
@@ -348,27 +343,24 @@ const linkCost = (g, key) => {
 };
 const MAX_MAPPED_STROKES = 8;
 
-const permutations = (n) => {
-  if (n === 0) return [[]];
-  const out = [];
-  for (const rest of permutations(n - 1)) {
-    for (let k = 0; k <= rest.length; k++) {
-      out.push([...rest.slice(0, k), n - 1, ...rest.slice(k)]);
-    }
-  }
-  return out;
-};
-
 /**
  * @param {object} input
  * @param {string[]} input.kanjiList
  * @param {Record<string, any[]>} input.kanjivg     KanjiVG's part trees
  * @param {Record<string, string[]>} input.paths    KanjiVG's stroke paths
  * @param {object} input.kh                         helpers from buildKhParts
+ * @param {object} input.ours  raw-data/glyph-graph/ours.json
+ * @param {(char: string) => string | undefined} input.keywordOf  our names
  */
-export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
+export const buildGlyphGraph = ({
+  kanjiList,
+  kanjivg,
+  paths,
+  kh,
+  ours,
+  keywordOf,
+}) => {
   const {
-    sourceLists,
     strokes: strokesOf,
     canon,
     rendersEverywhere,
@@ -376,6 +368,10 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
     displayAs,
   } = kh;
   const kindOf = (type) => strokeKind(type);
+  // Stroke types that count as the same in a part (ours.json "sameStrokes").
+  const sameAs = ours.sameStrokes?.pairs ?? {};
+  const typeKey = (type) => sameAs[type] ?? type;
+  const sameType = (a, b) => typeKey(a) === typeKey(b);
 
   // A glyph's strokes (type, kind, geometry) and its crossing pairs.
   const glyphCache = new Map();
@@ -443,6 +439,7 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
   const shapeOfStrokes = (strokes, cross, touch) => ({
     n: strokes.length,
     kinds: strokes.map((s) => s.kind),
+    types: strokes.map((s) => s.type),
     boxes: relativeBoxes(strokes),
     lengths: relativeLengths(strokes),
     cross,
@@ -462,13 +459,10 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
   const isPartName = (name) =>
     name != null && [...name].length === 1 && rendersEverywhere(name);
 
-  // How many kanji use each part, by any source or KanjiVG.
+  // How many kanji use each part, by KanjiVG's groups.
   const usage = new Map();
   for (const kanji of kanjiList) {
     const names = new Set();
-    for (const list of Object.values(sourceLists(kanji))) {
-      list.forEach((part) => names.add(part));
-    }
     const walk = (node) => {
       if (!node.kids) return;
       if (node.el != null && node.el !== kanji) names.add(node.el);
@@ -480,6 +474,9 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
 
   // A part KanjiVG has no drawing of (丷 䒑 𠂉) takes its shape from its
   // first whole instance in any KanjiVG character, the app's kanji first.
+  // Every way KanjiVG draws each part is counted too (林's left 木 ends in a
+  // dot, 冖 in 帝 ends in a hook).
+  const drawingCounts = new Map();
   const inList = new Set(kanjiList);
   for (const char of [
     ...kanjiList,
@@ -489,6 +486,12 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
     if (g == null) continue;
     const walk = (node) => {
       if (!node.kids) return;
+      if (node.el != null && node.el !== char && !node.part) {
+        const drawing = node.strokes.map((i) => g.strokes[i].type).join("");
+        if (!drawingCounts.has(node.el)) drawingCounts.set(node.el, new Map());
+        const counts = drawingCounts.get(node.el);
+        counts.set(drawing, (counts.get(drawing) ?? 0) + 1);
+      }
       if (
         node.el != null &&
         node.el !== char &&
@@ -515,16 +518,60 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
     walk(annotate(kanjivg[char], { next: 0 }));
   }
 
-  // The parts the gap filler may use, most used first, by stroke kinds.
-  const kindsKey = (kinds) => `${kinds.length}:${[...kinds].sort().join(",")}`;
+  /**
+   * The stroke types a part may be drawn with: its own drawing, and each
+   * drawing KanjiVG uses for it in 2+ characters (only its most common one
+   * when it has no drawing of its own). In writing order.
+   */
+  const drawingsCache = new Map();
+  const drawingsOf = (part) => {
+    if (drawingsCache.has(part)) return drawingsCache.get(part);
+    const found = new Set();
+    const own = glyph(part);
+    if (own != null) found.add(own.strokes.map((s) => s.type).join(""));
+    const counts = [...(drawingCounts.get(part) ?? new Map())].sort(
+      (a, b) => b[1] - a[1]
+    );
+    counts.forEach(([drawing, count], k) => {
+      if (count >= 2 || (own == null && k === 0)) found.add(drawing);
+    });
+    const drawings = [...found].map((drawing) => [...drawing]);
+    drawingsCache.set(part, drawings);
+    return drawings;
+  };
+  /** Do these stroke types, in order, draw the part? */
+  const drawsPart = (part, types) =>
+    drawingsOf(part).some(
+      (drawing) =>
+        drawing.length === types.length &&
+        drawing.every((type, k) => sameType(type, types[k]))
+    );
+
+  // The parts the gap filler may use, most used first, by stroke types: parts
+  // we have named (Kanji Heatmap's keywords) or KanjiVG uses in 2+ kanji.
+  // A named part KanjiVG never groups (the roof 𠆢 in 食) still counts.
+  const typesKey = (types) =>
+    `${types.length}:${types.map(typeKey).sort().join(",")}`;
   const inventory = new Map();
-  for (const [part, count] of [...usage].sort((a, b) => b[1] - a[1])) {
-    if (count < 2 || !isPartName(part)) continue;
+  const known = new Set([
+    ...usage.keys(),
+    ...drawingCounts.keys(),
+    ...Object.keys(kanjivg).filter((char) => keywordOf(char) != null),
+  ]);
+  const byUse = [...known].map((part) => [part, usage.get(part) ?? 0]);
+  for (const [part, count] of byUse.sort((a, b) => b[1] - a[1])) {
+    if ((count < 2 && keywordOf(part) == null) || !isPartName(part)) continue;
     const shape = shapeOf(part);
     if (shape == null || shape.n < 2 || strokesOf(part) !== shape.n) continue;
-    const key = kindsKey(shape.kinds);
-    if (!inventory.has(key)) inventory.set(key, []);
-    inventory.get(key).push(part);
+    const keys = new Set(
+      drawingsOf(part)
+        .filter((drawing) => drawing.length === shape.n)
+        .map(typesKey)
+    );
+    for (const key of keys) {
+      if (!inventory.has(key)) inventory.set(key, []);
+      inventory.get(key).push(part);
+    }
   }
 
   /** Do these strokes of the kanji look like the part's drawing? */
@@ -532,6 +579,13 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
     const shape = shapeOf(part);
     if (shape == null || shape.n !== run.length) return false;
     const strokes = run.map((i) => g.strokes[i]);
+    if (
+      !drawsPart(
+        part,
+        strokes.map((s) => s.type)
+      )
+    )
+      return false;
     const boxes = relativeBoxes(strokes);
     const lengths = relativeLengths(strokes);
     const n = run.length;
@@ -571,7 +625,7 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
   /** The most used known part these strokes look like, or null. */
   const partFor = (g, run) => {
     if (run.length < 2) return null;
-    const key = kindsKey(run.map((i) => g.strokes[i].kind));
+    const key = typesKey(run.map((i) => g.strokes[i].type));
     return (
       (inventory.get(key) ?? []).find((part) => looksLike(g, run, part)) ?? null
     );
@@ -605,8 +659,11 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
       }
       return cut;
     };
-    const named = (name, count) =>
-      isPartName(name) && strokesOf(name) === count ? name : null;
+    // A name KanjiVG gives a group: KanjiVG is what the graph is built on,
+    // so its names need only the right stroke count (its hook and dot types
+    // vary between kanji: 乎's last stroke in 呼).
+    const named = (name, strokes) =>
+      isPartName(name) && strokesOf(name) === strokes.length ? name : null;
 
     /** KanjiVG's split of a node: its groups and loose strokes. */
     const kvSplit = (kvNode) => {
@@ -630,7 +687,7 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
           const strokes = [...first.strokes, ...second.strokes];
           kids.push({
             strokes,
-            name: named(kid.el, strokes.length),
+            name: named(kid.el, strokes),
             wrap: true,
             pieces: [first, second],
           });
@@ -640,71 +697,12 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
         } else {
           kids.push({
             strokes: kid.strokes,
-            name: named(kid.el, kid.strokes.length),
+            name: named(kid.el, kid.strokes),
             kv: kid,
           });
         }
       }
       return kids;
-    };
-
-    /** A source's list dealt out over the strokes, in writing order. */
-    const dealt = (strokes, list) => {
-      const counts = list.map(strokesOf);
-      if (counts.some((n) => n == null)) return null;
-      const total = counts.reduce((a, b) => a + b, 0);
-      let parts = list;
-      if (total < strokes.length) {
-        // A part a source names once may be there twice or more (林 木).
-        const extra = strokes.length - total;
-        const repeat = list.find(
-          (part) =>
-            extra % strokesOf(part) === 0 && extra / strokesOf(part) <= 3
-        );
-        if (repeat == null) return null;
-        parts = [...list, ...Array(extra / strokesOf(repeat)).fill(repeat)];
-      } else if (total > strokes.length) {
-        return null;
-      }
-      if (parts.length > MAX_PERMUTED_PARTS || parts.length < 2) return null;
-      let best = null;
-      const seen = new Set();
-      for (const order of permutations(parts.length)) {
-        const ordered = order.map((k) => parts[k]);
-        const signature = ordered.join(" ");
-        if (seen.has(signature)) continue;
-        seen.add(signature);
-        let at = 0;
-        let fits = 0;
-        let ok = true;
-        const kids = [];
-        for (const part of ordered) {
-          const run = strokes.slice(at, at + strokesOf(part));
-          at += run.length;
-          const shape = shapeOf(part);
-          if (
-            shape != null &&
-            kindsKey(shape.kinds) !==
-              kindsKey(run.map((i) => g.strokes[i].kind))
-          ) {
-            ok = false;
-            break;
-          }
-          // A part of 2+ strokes must look like its drawing.
-          if (run.length > 1 && !looksLike(g, run, part)) {
-            ok = false;
-            break;
-          }
-          fits++;
-          kids.push(
-            run.length === 1
-              ? { strokes: run }
-              : { strokes: run, name: isPartName(part) ? part : null }
-          );
-        }
-        if (ok && (best == null || fits > best.fits)) best = { kids, fits };
-      }
-      return best?.kids ?? null;
     };
 
     /** The gap filler: runs that look like known parts, or single strokes. */
@@ -717,7 +715,11 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
         for (let a = 0; a < b; a++) {
           if (best[a] == null || (a === 0 && b === n)) continue;
           const run = strokes.slice(a, b);
-          const name = run.length === 1 ? null : partFor(g, run);
+          // A run KanjiVG groups keeps KanjiVG's name (売's 士, not 土).
+          const name =
+            run.length === 1
+              ? null
+              : (named(kvGroups.get(setKey(run))?.el, run) ?? partFor(g, run));
           if (run.length > 1 && name == null) continue;
           let inside = 0;
           for (let x = 0; x < run.length; x++) {
@@ -788,17 +790,13 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
         if (
           own != null &&
           own.strokes.length === strokes.length &&
-          own.strokes.every((s, k) => s.kind === g.strokes[strokes[k]].kind)
+          own.strokes.every((s, k) =>
+            sameType(s.type, g.strokes[strokes[k]].type)
+          )
         ) {
           addKv(
             kvSplit(annotate(kanjivg[name], { next: 0 }, (i) => strokes[i]))
           );
-        }
-      }
-      if (name != null) {
-        const lists = sourceLists(name);
-        for (const source of ["tk", "ya", "sc", "hl", "ka"]) {
-          if (lists[source] != null) add(dealt(strokes, lists[source]), source);
         }
       }
       add(filled(strokes), "fill");
@@ -900,7 +898,7 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh }) => {
             continue;
           }
           const name = kvGroups.get(setKey(piece))?.el ?? partFor(g, piece);
-          const built = cutWraps(build(piece, named(name, piece.length), null));
+          const built = cutWraps(build(piece, named(name, piece), null));
           if (built.n != null) kids.push(built);
           else kids.push(...built.k);
         }

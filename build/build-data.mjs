@@ -97,6 +97,8 @@ const glyphGraph = buildGlyphGraph({
   kanjivg: khSources.kanjivg,
   ...readGlyphGraphSources(RAW_DIR),
   kh: khParts.helpers,
+  ours: graphOurs,
+  keywordOf,
 });
 glyphGraph.problems.forEach((problem) => console.warn(problem));
 

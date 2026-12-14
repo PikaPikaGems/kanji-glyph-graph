@@ -1,4 +1,12 @@
 {
+  "sameStrokes": {
+    "why": "Stroke types that count as the same when checking a part's strokes. A corner with or without its hook (冂 in 田 口 日, user's gold set 田 冂 土). A vertical with or without its hook is not the same: it would make 工 read as 丁 一 and 生 as 扌. A part on the left of another changes its last stroke: a sweep becomes a dot (木 in 林 様, 乗 in 剰) and a bottom line becomes a rising stroke (且 in 助, 土 in 地, 王 in 理).",
+    "pairs": {
+      "㇆": "㇕",
+      "㇏": "㇔",
+      "㇀": "㇐"
+    }
+  },
   "gold": {
     "田": [
       "冂",

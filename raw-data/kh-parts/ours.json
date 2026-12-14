@@ -333,7 +333,7 @@
     }
   },
   "splitPieces": {
-    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援.",
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on.",
     "pieces": {
       "亼": ["𠆢", "一"],
       "关": ["丷", "天"],
@@ -346,7 +346,41 @@
       "䍃": ["⺤", "缶"],
       "爰": ["⺤", "一", "友"],
       "壴": ["士", "豆"],
-      "戠": ["音", "戈"]
+      "戠": ["音", "戈"],
+      "尹": ["⺕", "丿"],
+      "夬": ["𠃍", "大"],
+      "巷": ["共", "己"],
+      "洛": ["氵", "各"],
+      "劦": ["力"],
+      "埶": ["土", "儿", "丸"],
+      "匀": ["勹", "冫"],
+      "䏍": ["厶", "月"],
+      "朮": ["木", "丶"],
+      "乎": ["丿", "丷", "丁"],
+      "乇": ["丿", "七"],
+      "于": ["二", "亅"],
+      "昏": ["氏", "日"],
+      "戉": ["レ", "戈"],
+      "朿": ["木", "冂"],
+      "絜": ["龶", "刀", "糸"],
+      "尓": ["𠂉", "小"],
+      "夸": ["大", "二", "㇉"],
+      "彭": ["士", "豆", "彡"],
+      "駦": ["龹", "馬"],
+      "亚": ["一", "业"],
+      "忝": ["夭", "⺗"],
+      "愈": ["俞", "心"],
+      "乕": ["厂", "二", "巾"],
+      "屏": ["尸", "丷", "开"],
+      "戎": ["戈", "十"],
+      "卉": ["十", "廾"],
+      "稟": ["亠", "回", "禾"],
+      "巠": ["一", "巛", "工"],
+      "奄": ["大", "电"],
+      "咢": ["口", "二", "㇉"],
+      "尗": ["上", "小"],
+      "孛": ["十", "冖", "子"],
+      "夾": ["大", "人"]
     }
   },
   "overrideStrokeExceptions": {
@@ -382,7 +416,8 @@
     "喪": "衣 is drawn without its top dot"
   },
   "noParts": {
-    "門": "a basic shape: its two halves have no character of their own"
+    "門": "a basic shape: its two halves have no character of their own",
+    "羽": "a basic shape like 竹: its halves (习) are used nowhere else, and ㇆ 冫 tells a learner nothing (Round 2, 2026-12-14)"
   },
   "rareCharsSeen": {
     "why": "CJK Extension B and later show as a box on many phones. Only these were checked and seen on a phone (2026-12); 𢆉 𠬶 𩾏 𥝢 were not. 𠆢 (person roof, added 2026-12-14) is a Japanese radical that Japanese system fonts have; not checked on a phone yet.",

@@ -56,13 +56,28 @@
     "㇟": "乚",
     "㇇": "乛",
     "㇖": "乛",
-    "㇙": "レ"
+    "㇙": "レ",
+    "㇓": "丿"
   },
   "overrides": {
     "冬": ["夂", "冫"],
     "傘": ["𠆢", "人", "十"],
     "傷": ["亻", "𠂉", "旦", "勿"],
     "弟": ["丷", "弔", "丿"],
+    "成": ["丿", "㇆", "戈"],
+    "缶": ["午", "凵"],
+    "丞": ["了", "水", "一"],
+    "巨": ["匚", "コ"],
+    "追": ["丿", "㠯", "⻌"],
+    "師": ["丿", "㠯", "一", "巾"],
+    "帥": ["丿", "㠯", "巾"],
+    "阜": ["丿", "㠯", "十"],
+    "脈": ["月", "𠂢"],
+    "派": ["氵", "𠂢"],
+    "戴": ["十", "戈", "異"],
+    "善": ["羊", "䒑", "口"],
+    "卸": ["午", "止", "卩"],
+    "黎": ["禾", "勹", "丿", "人", "氺"],
     "果": [
       "田",
       "木"
@@ -177,24 +192,14 @@
       "勹",
       "灬"
     ],
-    "鹿": [
-      "广",
-      "西",
-      "比"
-    ],
+    "鹿": ["广", "コ", "丨", "比"],
     "華": [
       "艹",
       "一",
       "二",
       "丨"
     ],
-    "慶": [
-      "广",
-      "西",
-      "冖",
-      "心",
-      "夂"
-    ],
+    "慶": ["广", "コ", "丨", "乛", "心", "夂"],
     "毅": [
       "立",
       "豕",
@@ -339,7 +344,7 @@
     }
   },
   "splitPieces": {
-    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts).",
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is コ with two 丨 through it (Unicode IDS ⿻コ⿰丨丨), so 廌 uses コ 丨 (user, 2026-12-14).",
     "pieces": {
       "亼": ["𠆢", "一"],
       "关": ["丷", "天"],
@@ -419,16 +424,26 @@
       "曷": ["日", "勹", "人", "𠃊"],
       "亍": ["二", "亅"],
       "雍": ["亠", "乡", "隹"],
-      "廌": ["广", "𠃍", "丨", "一", "㇉", "灬"],
+      "廌": ["广", "コ", "丨", "一", "㇉", "灬"],
       "睿": ["卜", "冖", "一", "人", "八", "目"],
-      "兪": ["入", "一", "月", "巜"]
+      "兪": ["入", "一", "月", "巜"],
+      "夅": ["夂", "㐄"]
     }
+  },
+  "strokePairs": {
+    "why": "Two loose single strokes written one right after the other show as the part they make together (user, 2026-12-14): a drop then a left sweep side by side is 丷 (立 半 米 平 幸 商 南 帝 益 金 釜). A left sweep then a drop is left alone: stacked in 率 塁 渋 摂 兆, far apart in 亦 赤.",
+    "pairs": { "㇔㇒": "丷" }
   },
   "overrideStrokeExceptions": {
     "果": "田 and 木 share the middle stroke",
     "重": "千 and 里 share the middle stroke",
     "制": "牛 and 巾 share the middle stroke",
     "我": "手 and 戈 share a stroke",
+    "丞": "了 and 水 share the hook",
+    "卸": "午 and 止 share the vertical",
+    "巨": "its 匚 is written in 3 strokes, around コ",
+    "鹿": "two 丨 go through コ; 丨 shows once",
+    "慶": "two 丨 go through コ; 丨 shows once",
     "産": "立 and 厂 share a stroke",
     "彦": "立 and 厂 share a stroke",
     "業": "业, 羊 and 木 share strokes",
@@ -442,8 +457,6 @@
     "非": "each side is 丨 and 三, drawn twice",
     "段": "the left side has no character; kept today's",
     "骨": "冎 has no stroke count in our data",
-    "鹿": "西 stands for a 4-stroke middle with no character",
-    "慶": "西 and 冖 stand for a 5-stroke middle with no character",
     "熙": "臣 is drawn with 8 strokes here",
     "寒": "井 is drawn with three bars here",
     "塞": "井 is drawn with three bars here",
@@ -465,7 +478,7 @@
     "chars": "𠂉𢦏𠃊𠦝𠃍𠬝𦰩𠫓𧘇𠂤𠂢𠔉𦍌𦈢𠃌𠃑𩵋𠄎𠂎𡗗𠆢"
   },
   "khRareParts": {
-    "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. A kanji that needs another rare piece shows no parts. The graph does not use this list.",
-    "chars": "𠂉𦰩𠔉𠦝𠆢"
+    "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. A kanji that needs another rare piece shows no parts. The graph does not use this list.",
+    "chars": "𠂉𦰩𠔉𠦝𠆢𠂢"
   }
 }

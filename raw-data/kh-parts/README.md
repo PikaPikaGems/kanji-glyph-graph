@@ -98,7 +98,8 @@ Kanji Heatmap still shows TopoKanji's parts.
 9. **Display:** each part once, spelled the way most sources in the family
    spell it, one vote per source, with KanjiVG breaking ties (輸 `俞`, 都 `⻏`).
    Two spellings in one list stay two parts (漆 `氵` and `氺`). Then:
-   - Strokes show as a stroke shape (`strokeChars`: ㇗ → 𠃊, ㇙ → レ).
+   - Strokes show as a stroke shape (`strokeChars`: ㇗ → 𠃊, ㇙ → レ,
+     ㇓ → 丿).
    - `formsByStrokes`: the form a part takes by how KanjiVG draws it. Two
      dots are 冫 when drawn as a dot and a rising tick (冷 弱 兆), ⺀ when
      drawn as two dots (冬 寒), and 丶 when KanjiVG draws them apart.
@@ -111,18 +112,26 @@ Kanji Heatmap still shows TopoKanji's parts.
 10. **Parts learners know.** KH parts are what learners make mnemonics
     from, so they stay few and familiar: parts in the main CJK block, kana,
     single strokes (named by their stroke names: ㇆ "hooked corner"), and
-    the rare pieces of 2+ strokes in `khRareParts` (𠂉 𦰩 𠔉 𠆢, and 𠦝: 朝's
-    sound part, shown anyway). A kanji whose
-    parts include another rare piece (𠂢 in 派, 𢦏 in 哉) is decided again
+    the rare pieces of 2+ strokes in `khRareParts` (𠂉 𦰩 𠔉 𠆢, 𠦝: 朝's
+    sound part, and 𠂢: the right of 派 脈, shown anyway). A kanji whose
+    parts include another rare piece (𢦏 in 哉) is decided again
     without lists that have one. That list is kept if at most one of its
     parts is a bare stroke (哉 `土 戈 口`, 報 `幸 卩 又`); otherwise the kanji
-    shows no parts (派, 衣). The graph doesn't use this rule: it names every
+    shows no parts (衣). The graph doesn't use this rule: it names every
     part a phone draws (`rareCharsSeen`).
 11. **Last, our choices on the picked list:**
     - `formsInKanji`: the form a part takes in the kanji listed. 人 drawn
       as a roof (金 会 全) shows as 𠆢 "person roof".
     - `splitPieces`: pieces we show as smaller parts learners know
-      (亼 → 𠆢 一, so 合 is `𠆢 一 口`). Each part still shows once.
+      (亼 → 𠆢 一, so 合 is `𠆢 一 口`). Each part still shows once. The
+      middle of 鹿 慶 薦 is コ with two 丨 through it, as Unicode's own
+      description of these kanji has it (⿻コ⿰丨丨).
+    - `strokePairs`: two loose single strokes written one right after the
+      other show as the part they make together. A drop then a left sweep
+      side by side is 丷 (立 半 米 平 幸 商 南 帝 益 金 釜). A stroke is
+      loose when no element KanjiVG names around it is one of the kanji's
+      other parts. A left sweep then a drop stays two strokes: stacked in
+      率 塁 渋 摂 兆, far apart in 亦 赤.
 
 ## `ours.json`
 
@@ -137,13 +146,14 @@ Kanji Heatmap still shows TopoKanji's parts.
   "formsByStrokes": { "冫": { "㇔㇀": "冫", "㇔㇔": "⺀", "apart": "丶" } },
   "formsInKanji": { "forms": { "人": { "𠆢": "金食会…" } } }, // rule 11
   "splitPieces": { "pieces": { "亼": ["𠆢", "一"] } }, // rule 11
+  "strokePairs": { "pairs": { "㇔㇒": "丷" } }, // rule 11
   "overrides": { "果": ["田", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "果": "田 and 木 share the middle stroke" },
   "noParts": {
     "門": "a basic shape: its two halves have no character of their own",
   },
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
-  "khRareParts": { "chars": "𠂉𦰩𠔉𠦝" }, // rare pieces that may be KH parts (rule 10)
+  "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 10)
 }
 ```
 

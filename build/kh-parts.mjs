@@ -1100,12 +1100,57 @@ export const buildKhParts = ({
     );
     return form?.[0] ?? part;
   };
+  // Two loose single strokes written one right after the other show as the
+  // part they make together (ours.json strokePairs: 丶 then 丿 is 丷 in 立).
+  // A stroke is loose when no element KanjiVG names around it is one of the
+  // kanji's other parts.
+  const strokePairs = Object.entries(ours.strokePairs?.pairs ?? {});
+  const strokesWithChain = (node, chain, out) => {
+    if (!Array.isArray(node)) {
+      out.push({ type: node, chain });
+      return out;
+    }
+    const next = node[0] ? [...chain, node[0]] : chain;
+    for (const child of node.slice(3)) strokesWithChain(child, next, out);
+    return out;
+  };
+  const joinPairs = (kanji, parts) => {
+    const tree = kanjivg[kanji];
+    if (tree == null) return parts;
+    let result = parts;
+    for (const [types, shape] of strokePairs) {
+      const [first, second] = [...types];
+      const [a, b] = [strokeChar(first), strokeChar(second)];
+      if (!result.includes(a) || !result.includes(b)) continue;
+      const others = new Set(result.filter((part) => part !== a && part !== b));
+      const strokes = tree
+        .slice(3)
+        .flatMap((child) => strokesWithChain(child, [], []));
+      const loose = (stroke) => !stroke.chain.some((el) => others.has(el));
+      const paired = strokes.some(
+        (stroke, i) =>
+          stroke.type === first &&
+          strokes[i + 1]?.type === second &&
+          loose(stroke) &&
+          loose(strokes[i + 1])
+      );
+      if (paired) {
+        result = result
+          .map((part) => (part === a ? shape : part))
+          .filter((part) => part !== b);
+      }
+    }
+    return result;
+  };
   const finish = (kanji, parts) =>
     unique(
-      parts
-        .map((part) => formIn(kanji, part))
-        .flatMap((part) => splitPieces[part] ?? [part])
-        .map((part) => displayAs[part] ?? part)
+      joinPairs(
+        kanji,
+        parts
+          .map((part) => formIn(kanji, part))
+          .flatMap((part) => splitPieces[part] ?? [part])
+          .map((part) => displayAs[part] ?? part)
+      )
     );
 
   const partsOf = {};

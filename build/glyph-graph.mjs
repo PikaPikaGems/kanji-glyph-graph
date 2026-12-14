@@ -23,11 +23,13 @@
  *   5. uses the most common parts
  *
  * "Looks like a part" compares the strokes with the part's own KanjiVG
- * drawing: the same number of strokes, of the same types (or types
- * raw-data/glyph-graph/ours.json "sameStrokes" counts as the same: a corner
- * with or without its hook), crossing the same way, each stroke in about the
- * same place within the group. A name KanjiVG gives a group is kept only when
- * its strokes are the part's strokes the same way.
+ * drawing (or another way it is written: raw-data/glyph-graph/ours.json
+ * "moreDrawings", 了 in 子): the same number of strokes, of the same types
+ * (or types ours.json "sameStrokes" counts as the same: a corner with or
+ * without its hook), crossing the same way, each stroke in about the same
+ * place within the group. A dot ours.json "floatingDots" lists (亠's) must
+ * touch nothing at its top. A name KanjiVG gives a group is kept when it has
+ * the part's stroke count.
  */
 
 import fs from "node:fs";
@@ -436,6 +438,13 @@ export const buildGlyphGraph = ({
   };
 
   // ---- Part shapes: a part's own drawing, else its first whole instance --
+  /** Is this end of a stroke (0 its start, 1 its end) on one of `others`? */
+  const endOnAny = (stroke, end, others) => {
+    const point = end === 0 ? stroke.points[0] : stroke.points.at(-1);
+    return others.some((other) => nearest(point, other).dist <= TOUCH);
+  };
+  // Dots that touch nothing at their start (ours.json "floatingDots").
+  const floatingDots = ours.floatingDots?.parts ?? {};
   const shapeOfStrokes = (strokes, cross, touch) => ({
     n: strokes.length,
     kinds: strokes.map((s) => s.kind),
@@ -593,8 +602,23 @@ export const buildGlyphGraph = ({
     const n = run.length;
     const used = new Array(n).fill(false);
     const map = [];
+    // A floating dot (亠's first stroke) starts on no other stroke of the
+    // kanji and crosses none: a vertical hanging from 工's or 罒's top line,
+    // or through 土's, is not 亠's dot.
+    const outside = [...g.strokes.keys()].filter((i) => !run.includes(i));
+    const dotsFloat = () =>
+      (floatingDots[part] ?? []).every((j) => {
+        const r = map[j];
+        return (
+          !endOnAny(
+            strokes[r],
+            0,
+            outside.map((i) => g.strokes[i])
+          ) && !outside.some((i) => g.cross.has(pairKey(run[r], i)))
+        );
+      });
     const assign = (j) => {
-      if (j === n) return true;
+      if (j === n) return dotsFloat();
       const options = n > MAX_MAPPED_STROKES ? [j] : [...Array(n).keys()];
       for (const r of options) {
         if (used[r] || strokes[r].kind !== shape.kinds[j]) continue;

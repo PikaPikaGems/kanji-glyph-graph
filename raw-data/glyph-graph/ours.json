@@ -18,6 +18,10 @@
       ]
     }
   },
+  "floatingDots": {
+    "why": "A part's first stroke that is a dot touching nothing at its top, by stroke number from 0. KanjiVG draws 亠's dot as a short vertical, so without this a vertical hanging from a line looked like 亠: inside 工 (左 差 空), 罒 (置 買 夢), 皿 (益 盛 監), 巴 (色) and others. A dot in the kanji that starts on another stroke, or crosses one (the vertical of 土 in 墜 蓋), is not this part's dot.",
+    "parts": { "亠": [0] }
+  },
   "gold": {
     "田": [
       "冂",

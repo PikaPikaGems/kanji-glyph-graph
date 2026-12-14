@@ -519,9 +519,10 @@ export const buildGlyphGraph = ({
   }
 
   /**
-   * The stroke types a part may be drawn with: its own drawing, and each
-   * drawing KanjiVG uses for it in 2+ characters (only its most common one
-   * when it has no drawing of its own). In writing order.
+   * The stroke types a part may be drawn with: its own drawing, the ones in
+   * ours.json "moreDrawings", and each drawing KanjiVG uses for it in 2+
+   * characters (only its most common one when it has no drawing of its own).
+   * In writing order.
    */
   const drawingsCache = new Map();
   const drawingsOf = (part) => {
@@ -529,6 +530,7 @@ export const buildGlyphGraph = ({
     const found = new Set();
     const own = glyph(part);
     if (own != null) found.add(own.strokes.map((s) => s.type).join(""));
+    (ours.moreDrawings?.parts?.[part] ?? []).forEach((d) => found.add(d));
     const counts = [...(drawingCounts.get(part) ?? new Map())].sort(
       (a, b) => b[1] - a[1]
     );

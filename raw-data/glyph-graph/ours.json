@@ -7,6 +7,17 @@
       "㇀": "㇐"
     }
   },
+  "moreDrawings": {
+    "why": "Ways a part is written that KanjiVG has no drawing for, as stroke types in writing order. 了 in 子: KanjiVG types 子's first stroke as a horizontal hook and 了's as a horizontal sweep, but the two paths are the same shape (子 字 学 好…). ナ written ノ first (右 有 布 希): KanjiVG only draws it 一 first (友 左).",
+    "parts": {
+      "了": [
+        "㇖㇁"
+      ],
+      "𠂇": [
+        "㇒㇐"
+      ]
+    }
+  },
   "gold": {
     "田": [
       "冂",

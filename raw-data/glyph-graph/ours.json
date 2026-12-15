@@ -26,6 +26,10 @@
     "why": "A part's first stroke that is a dot touching nothing at its top, by stroke number from 0. KanjiVG draws 亠's dot as a short vertical, so without this a vertical hanging from a line looked like 亠: inside 工 (左 差 空), 罒 (置 買 夢), 皿 (益 盛 監), 巴 (色) and others. A dot in the kanji that starts on another stroke, or crosses one (the vertical of 土 in 墜 蓋), is not this part's dot.",
     "parts": { "亠": [0] }
   },
+  "nestedWraps": {
+    "why": "Groups where a part is written around another and KanjiVG draws one of its pieces inside a sibling group. Version A joins the pieces into one wrap and splits the sibling where the piece cuts it; version B keeps KanjiVG's sibling whole. 重: 千 (strokes 1, 2, 7) around 日, then 二; version B 丿 一 里 (user, 2026-12-15: a wrap like 東; the same code gives wraps in 37 other kanji, not reviewed).",
+    "groups": ["重"]
+  },
   "gold": {
     "田": [
       "冂",

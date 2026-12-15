@@ -30,6 +30,11 @@
  * place within the group. A dot ours.json "floatingDots" lists (亠's) must
  * touch nothing at its top. A name KanjiVG gives a group is kept when it has
  * the part's stroke count.
+ *
+ * A part written around another is one wrap in version A (東: 木 around 日)
+ * and its pieces in version B. KanjiVG marks the pieces; when one piece is
+ * drawn inside a sibling group, only the groups ours.json "nestedWraps"
+ * lists join them (重: 千 around 日, then 二; version B 丿 一 里).
  */
 
 import fs from "node:fs";
@@ -438,6 +443,9 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
   };
   // Dots that touch nothing at their start (ours.json "floatingDots").
   const floatingDots = ours.floatingDots?.parts ?? {};
+  // Groups whose wrap has a piece inside a sibling group (ours.json
+  // "nestedWraps").
+  const nestedWraps = new Set(ours.nestedWraps?.groups ?? []);
   const shapeOfStrokes = (strokes, cross, touch) => ({
     n: strokes.length,
     kinds: strokes.map((s) => s.kind),
@@ -699,6 +707,29 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
           pieces.set(kid.el, [...(pieces.get(kid.el) ?? []), kid]);
         }
       });
+      // A lone piece whose other piece KanjiVG drew inside a sibling group
+      // (ours.json "nestedWraps": 重's 千, its vertical inside 里).
+      const hosts = new Map();
+      const hosted = new Map();
+      const findPiece = (group, el) => {
+        for (const kid of group.kids ?? []) {
+          if (kid.kids && kid.part && kid.el === el) return kid;
+          const deeper = kid.kids && !kid.part ? findPiece(kid, el) : null;
+          if (deeper) return deeper;
+        }
+        return null;
+      };
+      for (const [el, list] of pieces) {
+        if (list.length !== 1 || !nestedWraps.has(node.el)) continue;
+        for (const host of node.kids) {
+          if (!host.kids || host.part) continue;
+          const inner = findPiece(host, el);
+          if (inner == null) continue;
+          hosts.set(list[0], { inner, host });
+          hosted.set(host, inner);
+          break;
+        }
+      }
       const kids = [];
       for (const kid of node.kids) {
         if (!kid.kids) {
@@ -714,9 +745,58 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
             wrap: true,
             pieces: [first, second],
           });
+        } else if (kid.part && hosts.has(kid)) {
+          // The other piece is drawn inside a sibling group (重: 千's 丿一,
+          // and its vertical inside 里): one wrap, and the group's other
+          // strokes split where the piece cuts them (日 and 二).
+          const { inner, host } = hosts.get(kid);
+          const strokes = [...kid.strokes, ...inner.strokes];
+          kids.push({
+            strokes,
+            name: named(kid.el, strokes),
+            wrap: true,
+            pieces: [kid, inner],
+            host,
+          });
         } else if (kid.part) {
-          // A piece on its own (千's 丿一 in 重, the rest is inside 里).
+          // A piece on its own: the rest of the part is not in this group.
           kids.push({ strokes: kid.strokes, name: partFor(g, kid.strokes) });
+        } else if (hosted.has(kid)) {
+          const inner = new Set(hosted.get(kid).strokes);
+          const runs = [];
+          let previous = null;
+          for (const s of kid.strokes) {
+            if (inner.has(s)) {
+              previous = null;
+              continue;
+            }
+            if (previous == null) runs.push((previous = []));
+            previous.push(s);
+          }
+          // A run keeps the name the group's own split gives it (日 in 薫's
+          // squeezed 重); a run with no name is loose strokes, as KanjiVG
+          // draws them (動's last two).
+          const whole = build(kid.strokes, named(kid.el, kid.strokes), kid);
+          const nameIn = (node, key) =>
+            setKey(node.s) === key
+              ? node.n
+              : (node.k ?? []).reduce(
+                  (found, child) => found ?? nameIn(child, key),
+                  null
+                );
+          for (const run of runs) {
+            const name =
+              run.length === 1
+                ? null
+                : (named(kvGroups.get(setKey(run))?.el, run) ??
+                  partFor(g, run) ??
+                  nameIn(whole, setKey(run)));
+            if (run.length > 1 && name == null) {
+              run.forEach((s) => kids.push({ strokes: [s] }));
+            } else {
+              kids.push({ strokes: run, name });
+            }
+          }
         } else {
           kids.push({
             strokes: kid.strokes,
@@ -898,6 +978,7 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
             kid.wrap
           );
           if (kid.wrap) child.pieces = kid.pieces.map((p) => p.strokes);
+          if (kid.host) child.host = kid.host;
           return child;
         }),
       };
@@ -909,13 +990,26 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
     // as its own smaller pieces.
     const cutWraps = (node) => {
       if (node.k == null) return node;
+      // A wrap with a piece inside a KanjiVG group (重's 里): in version B
+      // that group is whole again, around the piece.
+      const hostStrokes = new Set(
+        node.k.flatMap((kid) => (kid.w && kid.host ? kid.host.strokes : []))
+      );
+      const inHost = (strokes) => strokes.every((s) => hostStrokes.has(s));
       const kids = [];
       for (const kid of node.k) {
         if (!kid.w) {
-          kids.push(cutWraps(kid));
+          if (!inHost(kid.s)) kids.push(cutWraps(kid));
           continue;
         }
+        if (kid.host) {
+          const host = kid.host;
+          kids.push(
+            cutWraps(build(host.strokes, named(host.el, host.strokes), host))
+          );
+        }
         for (const piece of kid.pieces) {
+          if (inHost(piece)) continue;
           if (piece.length === 1) {
             kids.push(build(piece, null, null));
             continue;
@@ -927,12 +1021,12 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
         }
       }
       kids.sort((a, b) => a.s[0] - b.s[0]);
-      const { pieces, ...rest } = node;
+      const { pieces, host, ...rest } = node;
       return { ...rest, k: kids };
     };
     const strip = (node) => {
       if (node.k == null) return node;
-      const { pieces, ...rest } = node;
+      const { pieces, host, ...rest } = node;
       return { ...rest, k: node.k.map(strip) };
     };
     const hasWrap = (node) =>

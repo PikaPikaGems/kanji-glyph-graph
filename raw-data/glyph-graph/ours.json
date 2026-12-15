@@ -27,7 +27,7 @@
     "parts": { "亠": [0] }
   },
   "nestedWraps": {
-    "why": "Groups where a part is written around another and KanjiVG draws one of its pieces inside a sibling group. Version A joins the pieces into one wrap and splits the sibling where the piece cuts it; version B keeps KanjiVG's sibling whole. 重: 千 (strokes 1, 2, 7) around 日, then 二; version B 丿 一 里 (user, 2026-12-15: a wrap like 東; the same code gives wraps in 37 other kanji, not reviewed).",
+    "why": "Groups where a part is written around another and KanjiVG draws one of its pieces inside a sibling group. Version A joins the pieces into one wrap and splits the sibling where the piece cuts it; version B keeps KanjiVG's sibling whole. 重: 千 (strokes 1, 2, 7) around 日, then 二; version B 丿 一 里 (user, 2026-12-15: a wrap like 東; other kanji with nested pieces, 37 with a narrower rule and 125 with none, are not reviewed: issue #11).",
     "groups": ["重"]
   },
   "gold": {

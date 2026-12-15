@@ -86,8 +86,7 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
      keeps the strokes of the character it stands for.
    - A `*` after a character is that character with a stroke left out, for
      a shape that has no character of its own: `𧘇*` is 𧘇 without its left
-     sweep, the "kick" (WaniKani's name) at the bottom of 長 辰 畏 展 喪
-     (user, 2026-12-15). It is listed in `known-parts.json` and its stroke
+     sweep, the bottom of 長 辰 畏 展 喪 (user, 2026-12-15). It is listed in `known-parts.json` and its stroke
      count is in `strokes`.
 6. **Parts learners know.** KH parts are what learners make mnemonics
    from, so they stay few and familiar: parts in the main CJK block, kana,

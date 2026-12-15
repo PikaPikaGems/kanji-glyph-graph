@@ -390,7 +390,7 @@
     "chars": "𠂉𢦏𠃊𠦝𠃍𠬝𦰩𠫓𧘇𠂤𠂢𠔉𦍌𦈢𠃌𠃑𩵋𠄎𠂎𡗗𠆢"
   },
   "khRareParts": {
-    "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. 𧘇 only as 𧘇*, the kick: 𧘇 without its left sweep, WaniKani's \"Kick\" (長 辰 畏 展 喪, user, 2026-12-15). A kanji that needs another rare piece shows no parts. The graph does not use this list.",
+    "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. 𧘇 only as 𧘇*: 𧘇 without its left sweep, the bottom of 長 辰 畏 展 喪 (user, 2026-12-15). A kanji that needs another rare piece shows no parts. The graph does not use this list.",
     "chars": "𠂉𦰩𠔉𠦝𠆢𠂢𧘇"
   }
 }

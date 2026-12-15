@@ -84,11 +84,17 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
      the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't), 丿 → ノ
      and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A part shown as kana
      keeps the strokes of the character it stands for.
+   - A `*` after a character is that character with a stroke left out, for
+     a shape that has no character of its own: `𧘇*` is 𧘇 without its left
+     sweep, the "kick" (WaniKani's name) at the bottom of 長 辰 畏 展 喪
+     (user, 2026-12-15). It is listed in `known-parts.json` and its stroke
+     count is in `strokes`.
 6. **Parts learners know.** KH parts are what learners make mnemonics
    from, so they stay few and familiar: parts in the main CJK block, kana,
    single strokes (named by their stroke names: ㇆ "hooked corner"), and
    the rare pieces of 2+ strokes in `khRareParts` (𠂉 𦰩 𠔉 𠆢, 𠦝: 朝's
-   sound part, and 𠂢: the right of 派 脈, shown anyway). A kanji whose
+   sound part, 𠂢: the right of 派 脈, shown anyway, and 𧘇 only as
+   `𧘇*`, below). A kanji whose
    parts include another rare piece (𢦏 in 哉) is decided again
    without cuts that have one. That cut is kept if at most one of its
    parts is a bare stroke (哉 `土 戈 口`, 報 `幸 卩 又`); otherwise the kanji
@@ -175,6 +181,12 @@ take it out of this file. A kanji is never in both this file and
 - `牙` 5 and `舛` 7: their count inside a kanji. KanjiVG draws 牙 alone with 4
   strokes but with 5 in 芽 雅 邪 冴, and 舛 alone with 6 but with 7 in 傑 舜
   舞 隣 麟.
+- `粦` 13, `㐄` 4, `丩` 3, `堇` 10: KanjiVG has no drawing of these alone, so
+  without an entry their count is Unihan's (12, 3, 2, 11: the mainland
+  forms). These are their counts inside the kanji, as KanjiVG draws them:
+  粦 in 隣 麟, 㐄 in 降, 丩 in 叫 糾, 堇 in 勤 謹. 僅 (堇 with 11) and 収 (丩
+  with 2) draw them otherwise (issue #8).
+- `𧘇*` 3: 𧘇 (4) without its left sweep.
 
 The keywords for these shapes (メ "katakana me", 丶 "drop", ⻌ "movement wrap
 I", 辶 "movement wrap II") are in jp-misc-data's

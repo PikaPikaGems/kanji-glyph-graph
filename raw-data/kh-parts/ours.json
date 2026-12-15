@@ -8,7 +8,12 @@
     "𠃊": 1,
     "⺈": 2,
     "⺀": 2,
-    "丬": 3
+    "丬": 3,
+    "粦": 13,
+    "㐄": 4,
+    "丩": 3,
+    "堇": 10,
+    "𧘇*": 3
   },
   "strokeChars": {
     "㇐": "一",
@@ -59,10 +64,7 @@
       "田",
       "木"
     ],
-    "重": [
-      "千",
-      "里"
-    ],
+    "重": ["千", "日", "二"],
     "制": [
       "牛",
       "巾",
@@ -105,27 +107,10 @@
       "丨",
       "三"
     ],
-    "展": [
-      "尸",
-      "廾",
-      "一",
-      "艮"
-    ],
-    "長": [
-      "丨",
-      "二",
-      "艮"
-    ],
-    "辰": [
-      "厂",
-      "二",
-      "艮"
-    ],
-    "畏": [
-      "田",
-      "一",
-      "艮"
-    ],
+    "展": ["尸", "廾", "一", "𧘇*"],
+    "長": ["丨", "三", "一", "𧘇*"],
+    "辰": ["厂", "二", "𧘇*"],
+    "畏": ["田", "一", "𧘇*"],
     "段": ["丿", "丨", "三", "殳"],
     "骨": [
       "冎",
@@ -190,18 +175,8 @@
       "⺕",
       "龰"
     ],
-    "寒": [
-      "宀",
-      "井",
-      "八",
-      "冫"
-    ],
-    "塞": [
-      "宀",
-      "井",
-      "八",
-      "土"
-    ],
+    "寒": ["宀", "井", "一", "八", "冫"],
+    "塞": ["宀", "井", "一", "八", "土"],
     "頬": [
       "夫",
       "丷",
@@ -247,12 +222,7 @@
       "戊",
       "臣"
     ],
-    "喪": [
-      "十",
-      "口",
-      "口",
-      "衣"
-    ],
+    "喪": ["十", "口", "口", "一", "𧘇*"],
     "眉": [
       "尸",
       "丶",
@@ -392,7 +362,6 @@
   },
   "overrideStrokeExceptions": {
     "果": "田 and 木 share the middle stroke",
-    "重": "千 and 里 share the middle stroke",
     "制": "牛 and 巾 share the middle stroke",
     "我": "手 and 戈 share a stroke",
     "丞": "了 and 水 share the hook",
@@ -409,15 +378,8 @@
     "非": "each side is 丨 and 三, drawn twice",
     "骨": "冎 has no stroke count in our data",
     "熙": "臣 is drawn with 8 strokes here",
-    "寒": "井 is drawn with three bars here",
-    "塞": "井 is drawn with three bars here",
     "卿": "艮 is drawn with 7 strokes here",
-    "長": "艮 stands for a 3-stroke bottom with no character",
-    "辰": "艮 stands for a 3-stroke bottom with no character",
-    "畏": "艮 stands for a 3-stroke bottom with no character",
-    "展": "艮 stands for a 3-stroke bottom with no character",
-    "以": "レ is drawn with two strokes here",
-    "喪": "衣 is drawn without its top dot"
+    "以": "レ is drawn with two strokes here"
   },
   "noParts": {
     "門": "a basic shape: its two halves have no character of their own",
@@ -428,7 +390,7 @@
     "chars": "𠂉𢦏𠃊𠦝𠃍𠬝𦰩𠫓𧘇𠂤𠂢𠔉𦍌𦈢𠃌𠃑𩵋𠄎𠂎𡗗𠆢"
   },
   "khRareParts": {
-    "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. A kanji that needs another rare piece shows no parts. The graph does not use this list.",
-    "chars": "𠂉𦰩𠔉𠦝𠆢𠂢"
+    "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. 𧘇 only as 𧘇*, the kick: 𧘇 without its left sweep, WaniKani's \"Kick\" (長 辰 畏 展 喪, user, 2026-12-15). A kanji that needs another rare piece shows no parts. The graph does not use this list.",
+    "chars": "𠂉𦰩𠔉𠦝𠆢𠂢𧘇"
   }
 }

@@ -12,7 +12,7 @@ Demo: https://pikapikagems.github.io/kanji-glyph-graph/ (to try it locally:
 Install it from GitHub: `pnpm add github:PikaPikaGems/kanji-glyph-graph`.
 
 Your app loads two files per kanji: its data file (from `data/`) and its
-KanjiVG SVG. The component never fetches anything.
+KanjiVG SVG (from `kanjivg-svg/`). The component never fetches anything.
 
 ```js
 import { codeOf, graphFromData, strokesFromSvg } from "kanji-glyph-graph/core";
@@ -88,10 +88,19 @@ draw();
 - `data/<code>.json`: one kanji per file, named by its code point in 5 hex
   digits (国 → `056fd.json`). The format is at the top of
   `build/build-data.mjs`.
-- `pnpm run build:data` rebuilds it from `raw-data/`.
-- `pnpm run import:kanji-heatmap path/to/jp-misc-data` refreshes
-  `raw-data/kanji-heatmap/` (the kanji, keywords and aliases) from Kanji
-  Heatmap's data.
+- `kanjivg-svg/<code>.svg`: each kanji's KanjiVG SVG, unchanged (KanjiVG
+  commit `9b39713`, CC BY-SA 3.0, see `kanjivg-svg/README.md`).
+- `stroke-counts.json`: `{ kanji: strokes }`, the stroke count of KanjiVG's
+  drawing, the one the SVG shows.
+- `reports/kh-parts.json`: KH parts, our parts breakdown per kanji (see
+  `raw-data/kh-parts/README.md`).
+- `pnpm run build:data` rebuilds them from `raw-data/`. The build reads only
+  KanjiVG, Unihan, the Kanji Heatmap Data release's kanji list and our own
+  files; it never reads Kanji Heatmap's names. `build/import-kanjivg.mjs` and
+  `build/import-unihan-strokes.mjs` refresh the outside data (see
+  `raw-data/external/README.md`).
+- The demo page's English names, radical and component lists and sound parts
+  are an example in `demo-data/` (see its README).
 
 ## License
 
@@ -99,8 +108,9 @@ draw();
 
 The data is adapted from these sources (parts chosen, checked against the
 strokes and combined into trees), with credit to each. KH parts are picked
-from KanjiVG; the parts lists below took part in the reviewed KH parts kept in
-`raw-data/kh-parts/kept-parts.json`:
+from KanjiVG; the parts lists below (no longer in this repo) took part in the
+reviewed KH parts kept in `raw-data/kh-parts/kept-parts.json`, and Scott
+Oglesby's list gives the demo's "C" badge:
 
 - [KanjiVG](https://kanjivg.tagaini.net/) by Ulrich Apel: stroke order,
   drawings and parts. CC BY-SA 3.0.
@@ -116,3 +126,6 @@ from KanjiVG; the parts lists below took part in the reviewed KH parts kept in
   and sound parts per kanji. Used with the author's permission.
 - [Unihan](https://www.unicode.org/charts/unihan.html): stroke counts. Unicode
   License v3.
+- [Kanji Heatmap Data](https://github.com/PikaPikaGems/kanji-heatmap-data) by
+  PikaPikaGems: the kanji list, and the demo's example names and sound
+  parts.

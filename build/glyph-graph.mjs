@@ -352,22 +352,15 @@ const MAX_MAPPED_STROKES = 8;
  * @param {Record<string, string[]>} input.paths    KanjiVG's stroke paths
  * @param {object} input.kh                         helpers from buildKhParts
  * @param {object} input.ours  raw-data/glyph-graph/ours.json
- * @param {(char: string) => string | undefined} input.keywordOf  our names
  */
-export const buildGlyphGraph = ({
-  kanjiList,
-  kanjivg,
-  paths,
-  kh,
-  ours,
-  keywordOf,
-}) => {
+export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
   const {
     strokes: strokesOf,
     canon,
     rendersEverywhere,
     strokeKind,
     displayAs,
+    isNamed,
   } = kh;
   const kindOf = (type) => strokeKind(type);
   // Stroke types that count as the same in a part (ours.json "sameStrokes").
@@ -482,10 +475,12 @@ export const buildGlyphGraph = ({
   }
 
   // A part KanjiVG has no drawing of (丷 䒑 𠂉) takes its shape from its
-  // first whole instance in any KanjiVG character, the app's kanji first.
+  // first whole instance in any KanjiVG character, the app's kanji first,
+  // or from the kanji ours.json "shapeFrom" names for it (𠔉 from 券).
   // Every way KanjiVG draws each part is counted too (林's left 木 ends in a
   // dot, 冖 in 帝 ends in a hook).
   const drawingCounts = new Map();
+  const shapeFrom = ours.shapeFrom?.parts ?? {};
   const inList = new Set(kanjiList);
   for (const char of [
     ...kanjiList,
@@ -507,6 +502,7 @@ export const buildGlyphGraph = ({
         !node.part &&
         kanjivg[node.el] == null &&
         !instanceShapes.has(node.el) &&
+        (shapeFrom[node.el] ?? char) === char &&
         strokesOf(node.el) === node.strokes.length
       ) {
         const strokes = node.strokes.map((i) => g.strokes[i]);
@@ -559,7 +555,8 @@ export const buildGlyphGraph = ({
     );
 
   // The parts the gap filler may use, most used first, by stroke types: parts
-  // we have named (Kanji Heatmap's keywords) or KanjiVG uses in 2+ kanji.
+  // Kanji Heatmap names (a kanji, or raw-data/kh-parts/known-parts.json) or
+  // KanjiVG uses in 2+ kanji.
   // A named part KanjiVG never groups (the roof 𠆢 in 食) still counts.
   const typesKey = (types) =>
     `${types.length}:${types.map(typeKey).sort().join(",")}`;
@@ -567,11 +564,11 @@ export const buildGlyphGraph = ({
   const known = new Set([
     ...usage.keys(),
     ...drawingCounts.keys(),
-    ...Object.keys(kanjivg).filter((char) => keywordOf(char) != null),
+    ...Object.keys(kanjivg).filter(isNamed),
   ]);
   const byUse = [...known].map((part) => [part, usage.get(part) ?? 0]);
   for (const [part, count] of byUse.sort((a, b) => b[1] - a[1])) {
-    if ((count < 2 && keywordOf(part) == null) || !isPartName(part)) continue;
+    if ((count < 2 && !isNamed(part)) || !isPartName(part)) continue;
     const shape = shapeOf(part);
     if (shape == null || shape.n < 2 || strokesOf(part) !== shape.n) continue;
     const keys = new Set(

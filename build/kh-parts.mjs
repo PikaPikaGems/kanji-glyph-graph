@@ -1,49 +1,40 @@
 /**
- * KH parts: our own parts breakdown per kanji, picked from five sources and
- * KanjiVG's drawings. The reference card and the game popovers show it.
+ * KH parts: our own parts breakdown per kanji, picked from KanjiVG's
+ * drawings. The reference card and the game popovers show it.
  *
- *   TopoKanji (raw-data/kanji-heatmap)         ─┐
- *   yagays, Scott, hlorenzi, kanjium           ├─▶ buildKhParts → { partsOf, report, problems }
- *   KanjiVG part trees                          │
- *   raw-data/kh-parts/ours.json                ─┘
+ *   KanjiVG part trees                         ─┐
+ *   raw-data/kh-parts/ours.json, kept-parts    ├─▶ buildKhParts → { partsOf, report, problems }
+ *   raw-data/kh-parts/known-parts, aliases     ─┘
  *
  * The rules, in order (details in raw-data/kh-parts/README.md):
  *
- * 1. An override in ours.json wins. It must pass the stroke check too, or
- *    ours.json says why it can't (parts that share a stroke).
- * 2. Candidates: TopoKanji's, yagays' and Scott's lists, hlorenzi's and
- *    kanjium's [meaning part, sound part], and every depth of KanjiVG's tree.
- * 3. A list must add up to the kanji's strokes exactly. A part a source names
- *    once may count up to 4 times, when the drawing shows those strokes.
- * 4. It must follow the stroke order: each part's strokes are written one
- *    after another (or KanjiVG names it there, split around another part).
- * 5. Lists that are the same breakdown at different depths form a family.
- * 6. The family most sources back wins; yagays and KanjiVG are one source.
- * 7. Within it: at most 4 parts and at most one small piece (no crumbs; two
- *    under 7 strokes), then
- *    the fewest single strokes, then every part with a keyword, then the
- *    fewest parts.
- * 8. Backed by one source only (no source preferred): the best clean list, a
- *    list completed with 1–2 missing strokes, the best list with crumbs,
- *    sources naming the same parts, KanjiVG's coarsest cut. A kanji with 7+
- *    strokes left with nothing needs an override, or a reason in noParts.
- * 9. Each part shows once, in the form drawn in the kanji, then as ours.json
- *    says: a shape with no meaning as katakana (乂 → メ), two dots by where
- *    they are drawn (冫 a dot and a rising tick, ⺀ two dots, 丶 apart).
- * 10. Parts learners know: no rare piece of 2+ strokes unless khRareParts
- *    lists it (𠂉). A kanji that has one is decided again without it, and
- *    shows no parts if that leaves 2+ bare strokes (派: 氵 丿 亻 ㇏). The
- *    graph doesn't use this rule.
- * 11. Last, from ours.json: a part's form in the kanji it lists (人 drawn as
- *    a roof in 金 shows as 𠆢), then the pieces we split for learners
- *    (亼 → 𠆢 一). Each part still shows once.
+ * 1. An override or kept parts win. An override must pass the stroke check,
+ *    or ours.json says why it can't.
+ * 2. Candidates: every depth of KanjiVG's tree, a part drawn in two pieces
+ *    around another joined into one.
+ * 3. Stroke check, for overrides: the parts add up to the kanji's strokes.
+ *    Stroke counts are KanjiVG's (and ours.json's), Unihan for the rest.
+ * 4. The best cut: at most 4 parts and at most one small piece, then the
+ *    fewest single strokes, then every part known, then the fewest parts.
+ * 5. Each part shows once, in the form drawn in the kanji, then as ours.json
+ *    says (乂 → メ, two dots by where they are drawn).
+ * 6. Parts learners know: no rare piece of 2+ strokes unless khRareParts
+ *    lists it (𠂉). A kanji that has one is decided again without it.
+ * 7. Last, from ours.json: a part's form in the kanji it lists (人 drawn as
+ *    a roof in 金 shows as 𠆢), then the pieces we split for learners.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 
-/** Reads raw-data/kh-parts/ours.json and KanjiVG's part trees. */
+/** Reads raw-data/kh-parts/ and KanjiVG's part trees. */
 export const readKhPartsSources = (rawDir) => ({
+  aliases: JSON.parse(
+    fs.readFileSync(path.join(rawDir, "kh-parts", "aliases.json"), "utf8")
+  ).aliases,
+  knownParts: JSON.parse(
+    fs.readFileSync(path.join(rawDir, "kh-parts", "known-parts.json"), "utf8")
+  ).parts,
   ours: JSON.parse(
     fs.readFileSync(path.join(rawDir, "kh-parts", "ours.json"), "utf8")
   ),
@@ -100,10 +91,9 @@ const FIRST_RARE_CHAR = 0x20000;
 /**
  * @param {object} input
  * @param {string[]} input.kanjiList
- * @param {(kanji: string) => number} input.strokesOfKanji
- * @param {Record<string, string>} input.aliases
- * @param {Record<string, number>} input.radicalStrokes
- * @param {(char: string) => string | undefined} input.keywordOf
+ * @param {(kanji: string) => number} input.strokesOfKanji  KanjiVG's count
+ * @param {Record<string, string>} input.aliases  raw-data/kh-parts/aliases.json
+ * @param {string[]} input.knownParts  raw-data/kh-parts/known-parts.json
  * @param {object} input.ours     raw-data/kh-parts/ours.json
  * @param {object} input.kanjivg  raw-data/external/kanjivg.json
  * @param {Record<string, string[]>} input.keptParts  raw-data/kh-parts/kept-parts.json
@@ -113,8 +103,7 @@ export const buildKhParts = ({
   kanjiList,
   strokesOfKanji,
   aliases,
-  radicalStrokes,
-  keywordOf,
+  knownParts,
   ours,
   kanjivg,
   keptParts = {},
@@ -122,6 +111,9 @@ export const buildKhParts = ({
 }) => {
   const problems = [];
   const isKanji = new Set(kanjiList);
+  // A part Kanji Heatmap names: a kanji, or one in known-parts.json.
+  const knownSet = new Set(knownParts);
+  const isNamed = (char) => isKanji.has(char) || knownSet.has(char);
   const strokeFixes = ours.strokes ?? {};
   const strokeChars = ours.strokeChars ?? {};
   const overrides = ours.overrides ?? {};
@@ -218,7 +210,7 @@ export const buildKhParts = ({
 
   /**
    * A glyph's stroke count from data that counts the Japanese form: ours,
-   * Kanji Heatmap, the radical drawer, KanjiVG. null when none has it.
+   * then KanjiVG's drawing. null when neither has it.
    */
   const sureCache = new Map();
   const sureStrokes = (char) => {
@@ -236,8 +228,6 @@ export const buildKhParts = ({
       seen.add(current);
       if (strokeFixes[current] != null) result = strokeFixes[current];
       else if (isKanji.has(current)) result = strokesOfKanji(current);
-      else if (radicalStrokes[current] != null)
-        result = radicalStrokes[current];
       else if (kanjivg[current] != null) result = nodeStrokes(kanjivg[current]);
       current = aliases[current];
     }
@@ -736,13 +726,13 @@ export const buildKhParts = ({
     );
   };
   const singleStrokes = (list) => unique(list).filter(isSingleStroke).length;
-  const allKeywords = (list) =>
-    list.every((part) => isSingleStroke(part) || keywordOf(part) != null);
+  const allNamed = (list) =>
+    list.every((part) => isSingleStroke(part) || isNamed(part));
   /** Higher is better, compared left to right. */
   const preference = (list, totalStrokes) => [
     shapeOk(list, totalStrokes) ? 1 : 0,
     -singleStrokes(list),
-    allKeywords(list) ? 1 : 0,
+    allNamed(list) ? 1 : 0,
     -new Set(list.map(canon)).size,
   ];
   const compare = (a, b) => {
@@ -1056,6 +1046,7 @@ export const buildKhParts = ({
     rendersEverywhere,
     strokeKind,
     displayAs,
+    isNamed,
   };
   return { partsOf, report, problems, helpers };
 };

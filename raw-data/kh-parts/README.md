@@ -18,13 +18,16 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
 
 ## Inputs
 
-| File                              | What we use it for                                                                     |
-| --------------------------------- | -------------------------------------------------------------------------------------- |
-| `../external/kanjivg.json`        | KanjiVG's part trees: every depth of a kanji, and its stroke types                     |
-| `../external/unihan-strokes.json` | Stroke counts for parts nothing else counts                                            |
-| `../kanji-heatmap/inputs.json`    | The kanji and their stroke counts, radical forms, radical stroke counts and part names |
-| `ours.json`                       | Our choices (below)                                                                    |
-| `kept-parts.json`                 | Reviewed KH parts KanjiVG alone doesn't give (below)                                   |
+| File                              | What we use it for                                                 |
+| --------------------------------- | ------------------------------------------------------------------ |
+| `../external/kanjivg.json`        | KanjiVG's part trees: every depth of a kanji, and its stroke types |
+| `../external/unihan-strokes.json` | Stroke counts for parts nothing else counts                        |
+| `../external/filtered_kanji.json` | The kanji (the Kanji Heatmap Data release's list)                  |
+| `../external/kanjivg-paths.json`  | A kanji's stroke count: its KanjiVG drawing's                      |
+| `known-parts.json`                | The parts Kanji Heatmap names, besides the kanji (below)           |
+| `aliases.json`                    | The same part at another code point (below)                        |
+| `ours.json`                       | Our choices (below)                                                |
+| `kept-parts.json`                 | Reviewed KH parts KanjiVG alone doesn't give (below)               |
 
 ## The rules
 
@@ -45,13 +48,14 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
 3. **Stroke check, for overrides.** An override's strokes add up to the
    kanji's. A part named once may count up to 4 times, when the kanji's
    drawing has the strokes for every copy (雨 `一 巾 丶` is 一 + 巾 + 4
-   dots). Stroke counts come from `ours.json`, Kanji Heatmap, the radical
-   drawer and KanjiVG. Unihan fills the rest, but it counts the mainland
+   dots). Stroke counts come from `ours.json` and KanjiVG (a kanji's count is
+   its KanjiVG drawing's, user 2026-12-15). Unihan fills the rest, but it counts the mainland
    form (戋: 5, drawn with 6 in 残), so an override that only fails on a
    Unihan count is "unknown" rather than wrong.
 4. **The best cut:** at most 4 parts and at most one piece of 1–2 strokes
    (no crumbs; two in a kanji under 7 strokes: 九 `丿 乙`), then the fewest
-   single strokes, then every part with a keyword, then the fewest parts.
+   single strokes, then every part known (a kanji or in `known-parts.json`),
+   then the fewest parts.
    First that applies:
    1. The best cut with no crumbs ("KanjiVG").
    2. The best cut with at most 4 parts, crumbs and all ("KanjiVG, with
@@ -128,7 +132,7 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
 
 ```jsonc
 {
-  "strokes": { "辶": 3, "丬": 3 }, // stroke counts other data lacks or gets wrong
+  "strokes": { "辶": 4, "牙": 5 }, // stroke counts KanjiVG lacks or draws otherwise
   "strokeChars": { "㇗": "𠃊", "㇙": "レ" }, // KanjiVG stroke type → the character shown
   "sameStrokes": { "㇏": "㇔" }, // stroke types the repeat check reads as one
   "strokeKinds": { "horizontal": "㇐㇀" }, // stroke kinds for the order check; the rest are "turning"
@@ -156,7 +160,7 @@ share a stroke (果 `田 木`) or kanji KanjiVG doesn't break down well.
 { "parts": { "三": ["一", "二"], "表": [] } }
 ```
 
-The KH parts of 196 kanji as they were reviewed (Rounds 1–3, 2026-12) when
+The KH parts of the kanji (192 now) as they were reviewed (Rounds 1–3, 2026-12) when
 the outside lists still took part, for the kanji KanjiVG's cuts alone give
 other parts (user, 2026-12-15: worst case, keep them). Each shows exactly as
 listed, in that form and order; `[]` is no parts. When the rules give the
@@ -164,7 +168,26 @@ same parts by themselves, the report lists the kanji in `keptSameAsRules`:
 take it out of this file. A kanji is never in both this file and
 `overrides` or `noParts`.
 
-`辶` counts 3 strokes: Kanji Heatmap counts it that way even where KanjiVG draws
-the two-dot form (遜 13). The keywords for these shapes (メ "katakana me", 丶
-"drop", ⻌ "movement wrap I", 辶 "movement wrap II") are in
-jp-misc-data's `kanji-heatmap-build-2/raw-data/components/ours.json`.
+`strokes` (user, 2026-12-15, with the switch to KanjiVG's counts):
+
+- `辶` 4: the two-dot form, as KanjiVG draws it in 遜 遡 逢 這 辻 (`⻌` is the
+  one-dot form, 3).
+- `牙` 5 and `舛` 7: their count inside a kanji. KanjiVG draws 牙 alone with 4
+  strokes but with 5 in 芽 雅 邪 冴, and 舛 alone with 6 but with 7 in 傑 舜
+  舞 隣 麟.
+
+The keywords for these shapes (メ "katakana me", 丶 "drop", ⻌ "movement wrap
+I", 辶 "movement wrap II") are in jp-misc-data's
+`kanji-heatmap-build-2/raw-data/components/ours.json`.
+
+## `known-parts.json` and `aliases.json`
+
+Both are copied from Kanji Heatmap's data (2026-12-15), characters only: the
+names stay in jp-misc-data.
+
+- `known-parts.json`: the parts Kanji Heatmap names that are not one of the
+  kanji. KH parts prefer cuts whose parts are all known (rule 4), and the
+  glyph graph may name a known part even when KanjiVG uses it in only one
+  kanji. When Kanji Heatmap names a new part, add it here.
+- `aliases.json`: `{ part: the part it is read as }` (氵 → ⺡, 𠂊 → ク), for
+  comparing parts and finding a part's drawing or stroke count.

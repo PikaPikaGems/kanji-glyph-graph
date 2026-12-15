@@ -9,8 +9,14 @@
  *
  *   data/<code>.json           one kanji's graph, <code> its 5-digit hex
  *                              code point (国 → 056fd.json)
+ *   stroke-counts.json         each kanji's stroke count: KanjiVG's drawing
  *   reports/kh-parts.json      KH parts per kanji, one line each
  *   output/kh-parts-review.html  the review page (not committed)
+ *
+ * The kanji are the Kanji Heatmap Data release's list
+ * (raw-data/external/filtered_kanji.json). Only the review page reads part
+ * names, from the demo's example file (demo-data/user-example-inputs.json):
+ * no data file depends on them.
  *
  * A data file is { t, a, b? }:
  *
@@ -40,15 +46,22 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RAW_DIR = path.join(ROOT, "raw-data");
 const DATA_DIR = path.join(ROOT, "data");
 const REPORT_PATH = path.join(ROOT, "reports", "kh-parts.json");
+const COUNTS_PATH = path.join(ROOT, "stroke-counts.json");
 const REVIEW_PATH = path.join(ROOT, "output", "kh-parts-review.html");
+const EXAMPLE_INPUTS_PATH = path.join(
+  ROOT,
+  "demo-data",
+  "user-example-inputs.json"
+);
 
 const readRaw = (...parts) =>
   JSON.parse(fs.readFileSync(path.join(RAW_DIR, ...parts), "utf8"));
 
-const inputs = readRaw("kanji-heatmap", "inputs.json");
-const kanjiList = Object.keys(inputs.kanji);
-const strokesOfKanji = (kanji) => inputs.kanji[kanji][0];
-const keywordOf = (char) => inputs.keywords[char];
+const kanjiList = readRaw("external", "filtered_kanji.json");
+const graphSources = readGlyphGraphSources(RAW_DIR);
+// The stroke count is KanjiVG's: the drawing the app shows (user,
+// 2026-12-15). Every kanji in the list has a KanjiVG drawing.
+const strokesOfKanji = (kanji) => graphSources.paths[kanji].length;
 
 const problems = [];
 
@@ -60,9 +73,6 @@ const khSources = readKhPartsSources(RAW_DIR);
 const khParts = buildKhParts({
   kanjiList,
   strokesOfKanji,
-  aliases: inputs.aliases,
-  radicalStrokes: inputs.radicalStrokes,
-  keywordOf,
   ...khSources,
 });
 problems.push(...khParts.problems);
@@ -86,10 +96,9 @@ const graphOurs = readRaw("glyph-graph", "ours.json");
 const glyphGraph = buildGlyphGraph({
   kanjiList,
   kanjivg: khSources.kanjivg,
-  ...readGlyphGraphSources(RAW_DIR),
+  ...graphSources,
   kh: khParts.helpers,
   ours: graphOurs,
-  keywordOf,
 });
 glyphGraph.problems.forEach((problem) => console.warn(problem));
 
@@ -105,10 +114,12 @@ const compact = (kanji, { a, b }) => {
     else node.k.forEach(walk);
   };
   walk(a);
-  if ([...types.join("")].length !== types.length) {
+  if (
+    [...types.join("")].length !== types.length ||
+    types.length !== strokesOfKanji(kanji)
+  ) {
     problems.push(`glyph-graph: ${kanji} is missing a stroke or its type`);
   }
-  if (types.length !== strokesOfKanji(kanji)) otherCount.push(kanji);
   const encode = (node) =>
     node.k == null
       ? node.s[0]
@@ -117,10 +128,6 @@ const compact = (kanji, { a, b }) => {
   if (b != null && !same(a, b)) out.b = encode(b);
   return out;
 };
-
-// Kanji KanjiVG draws with another stroke count than Kanji Heatmap's (辻:
-// 辶 in 3 strokes, not 4). The graph follows KanjiVG's drawing.
-const otherCount = [];
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const written = new Set();
@@ -141,11 +148,14 @@ for (const file of fs.readdirSync(DATA_DIR)) {
   }
 }
 console.log(`data/: ${written.size} kanji`);
-if (otherCount.length > 0) {
-  console.warn(
-    `glyph-graph: ${otherCount.length} kanji drawn with another stroke count than Kanji Heatmap's: ${otherCount.join(" ")}`
-  );
-}
+
+// { kanji: strokes }, in the list's order, one line per kanji.
+fs.writeFileSync(
+  COUNTS_PATH,
+  `{\n${kanjiList
+    .map((kanji) => `  ${JSON.stringify(kanji)}: ${strokesOfKanji(kanji)}`)
+    .join(",\n")}\n}\n`
+);
 
 // ---------------------------------------------------------------------------
 // KH parts in writing order, proved on the graph (build/kh-order.mjs)
@@ -198,16 +208,20 @@ if (otherCount.length > 0) {
     `${headJson},\n  "kanji": {\n${lines.join(",\n")}\n  }\n}\n`
   );
 }
-fs.mkdirSync(path.dirname(REVIEW_PATH), { recursive: true });
-fs.writeFileSync(
-  REVIEW_PATH,
-  renderKhPartsReview({
-    report: khParts.report,
-    strokesOf: strokesOfKanji,
-    keywordOf,
-    notes: readRaw("kh-parts", "review-notes.json").notes,
-  })
-);
+
+{
+  const { keywords } = JSON.parse(fs.readFileSync(EXAMPLE_INPUTS_PATH, "utf8"));
+  fs.mkdirSync(path.dirname(REVIEW_PATH), { recursive: true });
+  fs.writeFileSync(
+    REVIEW_PATH,
+    renderKhPartsReview({
+      report: khParts.report,
+      strokesOf: strokesOfKanji,
+      keywordOf: (char) => keywords[char],
+      notes: readRaw("kh-parts", "review-notes.json").notes,
+    })
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Checks

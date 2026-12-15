@@ -1,7 +1,8 @@
 /**
- * Copies Unihan's total stroke counts (kTotalStrokes) for the parts our
- * structure sources name, so build/kh-parts.mjs can check lists that use
- * parts with no KanjiVG drawing (䒑, 亍, 壴). Run it only when updating Unihan:
+ * Copies Unihan's total stroke counts (kTotalStrokes) for the parts our data
+ * names and the elements of KanjiVG's trees, so build/kh-parts.mjs can check
+ * parts with no KanjiVG drawing (䒑, 亍, 壴). Run it only when updating Unihan
+ * (after build/import-kanjivg.mjs):
  *
  *   git clone --depth 1 --filter=blob:none --sparse https://github.com/unicode-org/unicodetools
  *   cd unicodetools && git sparse-checkout set --no-cone /unicodetools/data/ucd/dev/Unihan/kTotalStrokes.txt
@@ -14,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ourChars } from "./our-chars.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RAW_DIR = path.join(ROOT, "raw-data");
@@ -45,27 +47,24 @@ for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
   }
 }
 
-// Every part a source names, and every element of a KanjiVG tree.
-const wanted = new Set();
-const addChars = (value) => {
-  if (typeof value === "string") {
-    for (const ch of value) wanted.add(ch);
-  } else if (value != null && typeof value === "object") {
-    Object.values(value).forEach(addChars);
-  }
-};
-const inputs = readRaw("kanji-heatmap/inputs.json");
-for (const [, topoKanji] of Object.values(inputs.kanji)) addChars(topoKanji);
-for (const name of ["hlorenzi", "kanjium", "scott", "yagays", "kanjivg"]) {
-  addChars(readRaw(`external/${name}.json`));
+// Every character our data names, and every element of a KanjiVG tree.
+const wanted = ourChars(RAW_DIR);
+const elementsOf = (node) =>
+  node
+    .slice(3)
+    .filter(Array.isArray)
+    .flatMap((child) => [child[0], ...elementsOf(child)]);
+for (const node of Object.values(readRaw("external/kanjivg.json"))) {
+  for (const element of elementsOf(node))
+    if (element !== "") wanted.add(element);
 }
-const kanji = new Set(Object.keys(inputs.kanji));
+const kanji = new Set(readRaw("external/filtered_kanji.json"));
 
 const out = {};
 for (const char of [...wanted].sort(
   (a, b) => a.codePointAt(0) - b.codePointAt(0)
 )) {
-  // Kanji take their stroke count from Kanji Heatmap's data.
+  // Kanji take their stroke count from KanjiVG's drawing.
   if (kanji.has(char) || !strokesOf.has(char)) continue;
   out[char] = strokesOf.get(char);
 }

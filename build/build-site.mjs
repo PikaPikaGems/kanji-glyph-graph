@@ -13,6 +13,9 @@
  *   data/<code>.json                the data, as built
  *   svg/<code>.svg                  each kanji's strokes, from KanjiVG
  *   demo.json                       the page's own labels and lists (below)
+ *
+ * The labels come from demo-data/user-example-inputs.json, an example of
+ * what an app passes in (see demo-data/README.md).
  */
 
 import fs from "node:fs";
@@ -35,14 +38,19 @@ for (const dir of ["core", "dom", "data"]) {
 }
 fs.copyFileSync(path.join(ROOT, "style.css"), path.join(SITE, "style.css"));
 
-const inputs = readRaw("kanji-heatmap", "inputs.json");
+const example = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, "demo-data", "user-example-inputs.json"),
+    "utf8"
+  )
+);
 const paths = readRaw("external", "kanjivg-paths.json");
-const scott = readRaw("external", "scott.json");
 
-// The kanji in data/, in Kanji Heatmap's order.
-const kanjiList = Object.keys(inputs.kanji).filter((kanji) =>
+// The kanji in data/, in the Kanji Heatmap Data release's order.
+const kanjiList = readRaw("external", "filtered_kanji.json").filter((kanji) =>
   fs.existsSync(path.join(ROOT, "data", `${codeOf(kanji)}.json`))
 );
+const isKanji = new Set(kanjiList);
 
 // Only the strokes are kept from KanjiVG's file, with its credit.
 for (const kanji of kanjiList) {
@@ -75,7 +83,7 @@ for (const kanji of kanjiList) {
     if (node.t != null) names.add(node.t);
     if (node.n != null) {
       names.add(node.n);
-      if (inTypeI && node.n !== kanji && inputs.kanji[node.n] == null)
+      if (inTypeI && node.n !== kanji && !isKanji.has(node.n))
         hostOf[node.n] ??= kanji;
     }
     node.k?.forEach((kid) => walk(kid, inTypeI));
@@ -84,22 +92,23 @@ for (const kanji of kanjiList) {
   walk(typeII, false);
 }
 
-// "krc": a kanji, a radical in Kanji Heatmap's drawer, a component in Scott
-// Oglesby's lists. The page shows them as "K R C" under a part's badge.
-const scottParts = new Set(Object.values(scott).flat());
+// "krc": a kanji, a radical, a component (the example's lists). The page
+// shows them as "K R C" under a part's badge.
+const radicals = new Set(example.radicals);
+const components = new Set(example.components);
 const keywords = {};
 const partTypes = {};
 for (const name of names) {
-  if (inputs.keywords[name]) keywords[name] = inputs.keywords[name];
-  const types = `${inputs.kanji[name] ? "k" : ""}${
-    inputs.radicalStrokes[name] != null ? "r" : ""
-  }${scottParts.has(name) ? "c" : ""}`;
+  if (example.keywords[name]) keywords[name] = example.keywords[name];
+  const types = `${isKanji.has(name) ? "k" : ""}${
+    radicals.has(name) ? "r" : ""
+  }${components.has(name) ? "c" : ""}`;
   if (types) partTypes[name] = types;
 }
 const soundParts = Object.fromEntries(
   kanjiList
-    .filter((kanji) => inputs.soundParts[kanji])
-    .map((kanji) => [kanji, inputs.soundParts[kanji]])
+    .filter((kanji) => example.soundParts[kanji])
+    .map((kanji) => [kanji, example.soundParts[kanji]])
 );
 
 fs.writeFileSync(

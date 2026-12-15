@@ -20,19 +20,25 @@
  *
  *   { char: [path, ...] }
  *
- * Only the characters the app can show are kept: every kanji, every part a
- * source names, and every element inside their trees. KanjiVG is CC BY-SA 3.0
- * (see raw-data/external/README.md).
+ * Only the characters our data names are kept (build/our-chars.mjs: the
+ * kanji, the known parts, the characters in raw-data/kh-parts/ and the
+ * graph's ours.json), and every element inside their trees.
+ *
+ * It also copies each kanji's SVG file, unchanged, to kanjivg-svg/, which the
+ * package ships for apps to show stroke order. KanjiVG is CC BY-SA 3.0 (see
+ * raw-data/external/README.md and kanjivg-svg/README.md).
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { ourChars } from "./our-chars.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RAW_DIR = path.join(ROOT, "raw-data");
 const OUT = path.join(RAW_DIR, "external", "kanjivg.json");
 const PATHS_OUT = path.join(RAW_DIR, "external", "kanjivg-paths.json");
+const SVG_OUT = path.join(ROOT, "kanjivg-svg");
 
 const kanjivgDir = process.argv[2];
 if (kanjivgDir == null) {
@@ -96,21 +102,10 @@ const parse = (char) => {
   return { node, paths };
 };
 
-// Every kanji and every part a source names, then every element in their
-// trees, until nothing new turns up.
-const { kanji } = readRaw("kanji-heatmap/inputs.json");
-const queue = new Set(Object.keys(kanji));
-const addChars = (value) => {
-  if (typeof value === "string") {
-    for (const ch of value) queue.add(ch);
-  } else if (value != null && typeof value === "object") {
-    Object.values(value).forEach(addChars);
-  }
-};
-for (const [, topoKanji] of Object.values(kanji)) addChars(topoKanji);
-for (const name of ["hlorenzi", "kanjium", "scott", "yagays"]) {
-  addChars(readRaw(`external/${name}.json`));
-}
+// Every character our data names, then every element in their trees, until
+// nothing new turns up.
+const kanjiList = readRaw("external/filtered_kanji.json");
+const queue = ourChars(RAW_DIR);
 
 const out = {};
 const pathsOut = {};
@@ -141,3 +136,20 @@ const write = (file, data) => {
 };
 write(OUT, out);
 write(PATHS_OUT, pathsOut);
+
+// The kanji's SVG files as KanjiVG has them; a kanji no longer listed loses
+// its file.
+fs.mkdirSync(SVG_OUT, { recursive: true });
+const svgFiles = new Set(kanjiList.map((char) => path.basename(fileOf(char))));
+for (const file of svgFiles) {
+  fs.copyFileSync(
+    path.join(kanjivgDir, "kanji", file),
+    path.join(SVG_OUT, file)
+  );
+}
+for (const file of fs.readdirSync(SVG_OUT)) {
+  if (file.endsWith(".svg") && !svgFiles.has(file)) {
+    fs.rmSync(path.join(SVG_OUT, file));
+  }
+}
+console.log(`kanjivg-svg/: ${svgFiles.size} SVG files`);

@@ -18,19 +18,24 @@
       "default": "./react/index.js"
     },
     "./style.css": "./style.css",
-    "./data/*": "./data/*"
+    "./data/*": "./data/*",
+    "./kanjivg-svg/*": "./kanjivg-svg/*",
+    "./stroke-counts.json": "./stroke-counts.json",
+    "./reports/kh-parts.json": "./reports/kh-parts.json"
   },
   "files": [
     "core",
     "dom",
     "react",
     "style.css",
-    "data"
+    "data",
+    "kanjivg-svg",
+    "stroke-counts.json",
+    "reports/kh-parts.json"
   ],
   "scripts": {
     "build:data": "node build/build-data.mjs",
     "build:site": "node build/build-site.mjs",
-    "import:kanji-heatmap": "node build/import-kanji-heatmap.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

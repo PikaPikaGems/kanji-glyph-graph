@@ -198,6 +198,8 @@ take it out of this file. A kanji is never in both this file and
 - `戈*` 3: 戈 (4) without its bar (我).
 - `臣*` 8: 臣 (7) drawn with 8 strokes (熙). No other kanji draws 臣 this
   way: the 14 others that have 臣 draw it with 7.
+- `冎` 6: its count in 骨 (10 strokes, less 月's 4). KanjiVG has no drawing
+  of it alone, and Unihan's 5 is the mainland form.
 
 The keywords for these shapes (メ "katakana me", 丶 "drop", ⻌ "movement wrap
 I", 辶 "movement wrap II") are in jp-misc-data's

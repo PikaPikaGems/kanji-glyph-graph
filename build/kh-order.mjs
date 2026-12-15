@@ -52,11 +52,20 @@ const graphParts = ({ a, b }) => {
  * @param {(char: string) => number | null} input.strokes  a part's strokes
  */
 export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
-  const shownAs = Object.fromEntries(
-    Object.entries(ours.displayAs ?? {}).map(([from, to]) => [to, from])
-  );
-  /** A part's canon, through the form it is shown as (ナ → 𠂇). */
-  const key = (char) => canon(shownAs[char] ?? char);
+  const displayAs = ours.displayAs ?? {};
+  /** The characters shown as each form (ク: 𠂊 and ⺈). */
+  const shownFrom = {};
+  for (const [from, to] of Object.entries(displayAs)) {
+    (shownFrom[to] ??= []).push(from);
+  }
+  /**
+   * A part's canon, through the form it is shown as: characters shown the
+   * same way are one part here (ナ is 𠂇; 𠂊 and ⺈ are both ク).
+   */
+  const key = (char) => {
+    const from = shownFrom[displayAs[char] ?? char];
+    return canon(from?.[0] ?? char);
+  };
   const sameStrokes = ours.sameStrokes ?? {};
   const kindOf = {};
   for (const [kind, types] of Object.entries(ours.strokeKinds ?? {})) {
@@ -99,7 +108,7 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
   /** Every way the part is drawn: KanjiVG's, its graph file's, the graph's. */
   const drawingsOf = (part) => {
     const found = new Set(drawnInGraph.get(key(part)) ?? []);
-    for (const char of new Set([part, shownAs[part], key(part)])) {
+    for (const char of new Set([part, ...(shownFrom[part] ?? []), key(part)])) {
       if (char == null) continue;
       if (kanjivg[char] != null) found.add(leaves(kanjivg[char]).join(""));
       if (graphs[char] != null) found.add(graphs[char].t);

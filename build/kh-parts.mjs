@@ -47,6 +47,9 @@ export const readKhPartsSources = (rawDir) => ({
   ours: JSON.parse(
     fs.readFileSync(path.join(rawDir, "kh-parts", "ours.json"), "utf8")
   ),
+  keptParts: JSON.parse(
+    fs.readFileSync(path.join(rawDir, "kh-parts", "kept-parts.json"), "utf8")
+  ).parts,
   kanjivg: JSON.parse(
     fs.readFileSync(path.join(rawDir, "external", "kanjivg.json"), "utf8")
   ),
@@ -68,14 +71,6 @@ const counter = (list) => {
   return out;
 };
 const total = (count) => [...count.values()].reduce((a, b) => a + b, 0);
-const minus = (a, b) => {
-  const out = new Map();
-  for (const [key, n] of a) {
-    const left = n - (b.get(key) ?? 0);
-    if (left > 0) out.set(key, left);
-  }
-  return out;
-};
 const contains = (a, b) => [...b].every(([key, n]) => (a.get(key) ?? 0) >= n);
 const countKey = (count) =>
   [...count]
@@ -94,6 +89,8 @@ const MAX_REPEAT = 4;
 const MAX_PARTS = 4;
 const MAX_CUT_PIECES = 6;
 const MAX_CUTS = 300;
+/** Marks a piece of a part KanjiVG draws split around another. */
+const PIECE = "\u0001";
 const OVERRIDE_FROM_STROKES = 7;
 
 // CJK Extension B and later (U+20000 and up: 𥝢 in 黎, 𮥶 in 観) show as a
@@ -104,30 +101,27 @@ const FIRST_RARE_CHAR = 0x20000;
  * @param {object} input
  * @param {string[]} input.kanjiList
  * @param {(kanji: string) => number} input.strokesOfKanji
- * @param {(kanji: string) => string[]} input.topoKanjiOf  TopoKanji's list
- * @param {Record<string, object>} input.structureSources  { hl, ka, sc, ya }
  * @param {Record<string, string>} input.aliases
  * @param {Record<string, number>} input.radicalStrokes
  * @param {(char: string) => string | undefined} input.keywordOf
  * @param {object} input.ours     raw-data/kh-parts/ours.json
  * @param {object} input.kanjivg  raw-data/external/kanjivg.json
+ * @param {Record<string, string[]>} input.keptParts  raw-data/kh-parts/kept-parts.json
  * @param {Record<string, number>} input.unihanStrokes  Unihan kTotalStrokes
  */
 export const buildKhParts = ({
   kanjiList,
   strokesOfKanji,
-  topoKanjiOf,
-  structureSources,
   aliases,
   radicalStrokes,
   keywordOf,
   ours,
   kanjivg,
+  keptParts = {},
   unihanStrokes,
 }) => {
   const problems = [];
   const isKanji = new Set(kanjiList);
-  const sameParts = ours.sameParts ?? {};
   const strokeFixes = ours.strokes ?? {};
   const strokeChars = ours.strokeChars ?? {};
   const overrides = ours.overrides ?? {};
@@ -188,7 +182,7 @@ export const buildKhParts = ({
     let result = null;
     while (!path_.includes(current)) {
       path_.push(current);
-      const next = sameParts[current] ?? aliases[current];
+      const next = aliases[current];
       if (next == null) {
         result = current;
         break;
@@ -202,8 +196,6 @@ export const buildKhParts = ({
     canonCache.set(char, result);
     return result;
   };
-  const canonCount = (list) => counter(list.map(canon));
-  const setKey = (list) => unique(list.map(canon)).sort().join(" ");
 
   /** KanjiVG's tree for a glyph, following aliases (⺡ → 氵). */
   const treeOf = (char) => {
@@ -325,13 +317,17 @@ export const buildKhParts = ({
   // KanjiVG cuts: a tree read at every depth (場: 土 昜, 土 旦 勿, …)
   // -------------------------------------------------------------------------
 
-  /** [[name, strokes], …] for each way to read `node` as pieces. */
+  /**
+   * [[name, strokes], …] for each way to read `node` as pieces. A piece of a
+   * part KanjiVG draws split around another (囗 in 国: 丨 𠃍 first, 一 last)
+   * is read as PIECE + its name; `joinPieces` puts the pieces back together.
+   */
   const cutsOf = (node, top) => {
     if (!Array.isArray(node)) return [[[strokeChar(node), 1]]];
     const [element, isPiece, , ...children] = node;
     const options = [];
-    if (!top && element !== "" && !isPiece) {
-      options.push([[element, nodeStrokes(node)]]);
+    if (!top && element !== "") {
+      options.push([[(isPiece ? PIECE : "") + element, nodeStrokes(node)]]);
     }
     const perChild = children.map((child) => cutsOf(child, false));
     if (perChild.length === 0) return options;
@@ -351,6 +347,32 @@ export const buildKhParts = ({
     return options;
   };
 
+  /**
+   * A cut with its split pieces joined into one part (国: 囗 玉), placed where
+   * the first piece is. Null when a part's pieces don't add up to the whole
+   * part (only one of 囗's pieces is in this cut).
+   */
+  const joinPieces = (cut) => {
+    const out = [];
+    const at = new Map();
+    for (const [name, n] of cut) {
+      if (!name.startsWith(PIECE)) {
+        out.push([name, n]);
+        continue;
+      }
+      const element = name.slice(PIECE.length);
+      if (at.has(element)) out[at.get(element)][1] += n;
+      else {
+        at.set(element, out.length);
+        out.push([element, n]);
+      }
+    }
+    for (const [element, index] of at) {
+      if (out[index][1] !== sureStrokes(element)) return null;
+    }
+    return out;
+  };
+
   const kvCutsCache = new Map();
   /**
    * Every depth of a glyph's KanjiVG tree as a list of parts. A piece only
@@ -363,7 +385,9 @@ export const buildKhParts = ({
     const out = [];
     if (tree != null) {
       const seen = new Set();
-      for (const cut of cutsOf(tree, true)) {
+      for (const pieces of cutsOf(tree, true)) {
+        const cut = joinPieces(pieces);
+        if (cut == null) continue;
         if (
           cut.some(
             ([name, n]) => sureStrokes(name) != null && sureStrokes(name) !== n
@@ -381,102 +405,6 @@ export const buildKhParts = ({
     kvCutsCache.set(char, out);
     return out;
   };
-
-  /**
-   * A part of 4+ strokes broken into bare strokes is not a breakdown: it
-   * would link every list to every other. A small part's strokes are (囗 is
-   * 丨 𠃍 一, so 廾 囗 禾 and 艹 丨 𠃍 禾 一 are one breakdown of 菌).
-   */
-  const isStrokeSplit = (list, partStrokes) =>
-    list.every(isSingleStroke) && (partStrokes == null || partStrokes > 3);
-
-  /** Pieces groups of a kanji's tree break into, by their stroke count. */
-  const treeGroups = (kanji) => {
-    const out = new Map();
-    const walk = (node, top) => {
-      if (!Array.isArray(node)) return;
-      if (!top) {
-        for (const cut of cutsOf(node, true)) {
-          const names = cut.map(([name]) => name);
-          const n = nodeStrokes(node);
-          if (names.length > 1 && !names.every(isSingleStroke)) {
-            if (!out.has(n)) out.set(n, new Map());
-            const count = canonCount(names);
-            out.get(n).set(countKey(count), count);
-          }
-        }
-      }
-      for (const child of node.slice(3)) walk(child, false);
-    };
-    const tree = kanjivg[kanji];
-    if (tree != null) walk(tree, true);
-    return out;
-  };
-
-  // -------------------------------------------------------------------------
-  // Families: the same breakdown at different depths (亲 見 = 立 木 見)
-  // -------------------------------------------------------------------------
-
-  const listsOf = (char) => {
-    const lists = [];
-    if (isKanji.has(char)) lists.push(topoKanjiOf(char));
-    lists.push(structureSources.ya[char], structureSources.sc[char]);
-    return lists.filter(
-      (list) => Array.isArray(list) && list.length > 0 && !list.includes(char)
-    );
-  };
-
-  const decompsCache = new Map();
-  /** Ways a part breaks into smaller parts: its tree, and sources' lists. */
-  const decomps = (part) => {
-    if ([...part].length !== 1) return [];
-    if (decompsCache.has(part)) return decompsCache.get(part);
-    const out = new Map();
-    for (const list of [...kvCuts(part), ...listsOf(part)]) {
-      if (isStrokeSplit(list, strokes(part))) continue;
-      const count = canonCount(list);
-      out.set(countKey(count), count);
-    }
-    const result = [...out.values()];
-    decompsCache.set(part, result);
-    return result;
-  };
-
-  /** fine is coarse with some of its parts broken into smaller ones. */
-  const refines = (fine, coarse, context) => {
-    const f = canonCount(fine);
-    const c = canonCount(coarse);
-    const fineLeft = minus(f, c);
-    const coarseLeft = minus(c, f);
-    if (total(coarseLeft) === 0 || total(fineLeft) === 0) return false;
-    if (total(fineLeft) <= total(coarseLeft)) return false;
-    const parts = [...coarseLeft].flatMap(([key, n]) => Array(n).fill(key));
-    const go = (index, rest) => {
-      if (index === parts.length) return total(rest) === 0;
-      const original =
-        coarse.find((x) => canon(x) === parts[index]) ?? parts[index];
-      let n = strokes(original);
-      if (n == null) {
-        const others = coarse.filter((x) => x !== original).map(strokes);
-        if (!others.includes(null)) {
-          n = context.total - others.reduce((a, b) => a + b, 0);
-        }
-      }
-      const options = [
-        ...decomps(parts[index]),
-        ...decomps(original),
-        ...(context.groups.get(n ?? -1)?.values() ?? []),
-      ];
-      for (const option of options) {
-        if (contains(rest, option) && go(index + 1, minus(rest, option)))
-          return true;
-      }
-      return false;
-    };
-    return go(0, fineLeft);
-  };
-  const compatible = (a, b, context) =>
-    setKey(a) === setKey(b) || refines(a, b, context) || refines(b, a, context);
 
   // -------------------------------------------------------------------------
   // The stroke check
@@ -565,37 +493,6 @@ export const buildKhParts = ({
       for (let t = 0; t < times; t += 1) counted.push(parts[i]);
     });
     return { status: "ok", list: counted };
-  };
-
-  /**
-   * A list 1–2 strokes short, completed with the strokes the drawing has
-   * left over (牛 二 丨 → 二 丨 丿).
-   */
-  const complete = (kanji, lists, totalStrokes) => {
-    const drawn = typesOf(kanji);
-    if (drawn == null) return null;
-    for (const list of [...lists].sort((a, b) => a.length - b.length)) {
-      const counts = list.map(strokes);
-      if (counts.includes(null)) continue;
-      const missing = totalStrokes - counts.reduce((a, b) => a + b, 0);
-      if (missing < 1 || missing > 2) continue;
-      const partTypes = list.map((part) => typesOf(part));
-      if (partTypes.includes(null)) continue;
-      let rest = drawn;
-      for (const types of partTypes) {
-        if (!contains(rest, types)) {
-          rest = null;
-          break;
-        }
-        rest = minus(rest, types);
-      }
-      if (rest == null || total(rest) !== missing) continue;
-      return [
-        ...list,
-        ...[...rest].flatMap(([type, n]) => Array(n).fill(strokeChar(type))),
-      ];
-    }
-    return null;
   };
 
   // -------------------------------------------------------------------------
@@ -826,16 +723,6 @@ export const buildKhParts = ({
   // Picking
   // -------------------------------------------------------------------------
 
-  // yagays is built from KanjiVG, so the two count as one source.
-  const SOURCE_GROUP = {
-    tk: "tk",
-    ya: "kvg",
-    kv: "kvg",
-    sc: "sc",
-    hl: "hl",
-    ka: "ka",
-  };
-
   /**
    * At most 4 parts and one small piece (no crumbs). A kanji under 7 strokes
    * may have two (九 丿 乙, 及 丿 又): it has little else to be made of.
@@ -869,33 +756,6 @@ export const buildKhParts = ({
       compare(score(item), score(best)) > 0 ? item : best
     );
 
-  /** Every element KanjiVG names in a kanji's tree → strokes it takes there. */
-  const drawnElements = (kanji) => {
-    const out = new Map();
-    const walk = (node) => {
-      if (!Array.isArray(node)) return;
-      if (node[0] !== "" && !node[1]) out.set(node[0], nodeStrokes(node));
-      node.slice(3).forEach(walk);
-    };
-    if (kanjivg[kanji] != null) kanjivg[kanji].slice(3).forEach(walk);
-    return out;
-  };
-  /**
-   * The form KanjiVG draws for a source's part, when the part as the source
-   * spells it doesn't fit the strokes drawn there (辶 4 where ⻌ takes 3; 肉
-   * 6 where 月 takes 4). Spellings that fit (巳 for 己, 水 for a 4-stroke
-   * 氺) are left to the display vote: KanjiVG often names the base form.
-   */
-  const drawnForm = (part, drawn) => {
-    if (drawn.has(part)) return part;
-    const drawnStrokes = (char) =>
-      kanjivg[char] != null ? nodeStrokes(kanjivg[char]) : sureStrokes(char);
-    const forms = [...drawn].filter(
-      ([form, n]) => canon(form) === canon(part) && drawnStrokes(part) !== n
-    );
-    return forms.length === 1 ? forms[0][0] : part;
-  };
-
   /**
    * The form a part takes by how KanjiVG draws it (formsByStrokes in
    * ours.json): two dots are 冫 when drawn as a dot and a rising tick (冷 弱),
@@ -918,35 +778,6 @@ export const buildKhParts = ({
     return forms[drawn ?? "apart"] ?? part;
   };
 
-  const sourceLists = (kanji) => {
-    const lists = {};
-    const tk = topoKanjiOf(kanji);
-    if (tk.length > 0) lists.tk = tk;
-    for (const name of ["ya", "sc"]) {
-      const list = structureSources[name][kanji];
-      if (Array.isArray(list) && list.length > 0) lists[name] = list;
-    }
-    const hl = structureSources.hl[kanji] ?? {};
-    if (hl.semantic && hl.phonetic) lists.hl = [hl.semantic, hl.phonetic];
-    const ka = structureSources.ka[kanji];
-    if (
-      ka?.[2] &&
-      ka[4] === "Phono-semantic compound" &&
-      canon(ka[1] ?? ka[0]) !== canon(ka[2])
-    ) {
-      lists.ka = [ka[1] ?? ka[0], ka[2]];
-    }
-    const drawn = drawnElements(kanji);
-    for (const [name, list] of Object.entries(lists)) {
-      // A list naming the kanji itself breaks nothing down.
-      if (list.includes(kanji)) delete lists[name];
-      // Read each part as the form drawn in this kanji: a source's 辶 in 近
-      // is the 3-stroke ⻌ KanjiVG draws there.
-      else lists[name] = list.map((part) => drawnForm(part, drawn));
-    }
-    return lists;
-  };
-
   const decide = (kanji, onlyKnownParts = false) => {
     const totalStrokes = strokesOfKanji(kanji);
     if (overrides[kanji] != null) {
@@ -964,219 +795,44 @@ export const buildKhParts = ({
     if (noParts[kanji] != null) {
       return { how: "no parts (ours)", parts: [], from: "ours" };
     }
-    const context = { total: totalStrokes, groups: treeGroups(kanji) };
-    // A list with a part a phone may not draw is left out, and on the
-    // second try (decideKh) a list with a part learners wouldn't know.
+    // A cut with a part a phone may not draw is left out, and on the second
+    // try (decideKh) a cut with a part learners wouldn't know. A one-piece
+    // cut is a lookalike (巳 drawn as 己, 才 as 扌).
     const fits = (part) =>
       rendersEverywhere(part) && (!onlyKnownParts || knownPart(part));
-    const allLists = Object.fromEntries(
-      Object.entries(sourceLists(kanji)).filter(([, list]) => list.every(fits))
-    );
-    // A one-piece cut is a lookalike (巳 drawn as 己, 才 as 扌).
     const cuts = kvCuts(kanji).filter(
       (list) => list.length >= 2 && list.every(fits)
     );
-    // A one-part list is never shown as it is: it is a lookalike (巳 己) or
-    // short (千 十). It can still be completed (千 十 丿).
-    const lists = Object.fromEntries(
-      Object.entries(allLists).filter(([, list]) => list.length >= 2)
-    );
-    const checked = {};
-    for (const [name, list] of Object.entries(lists)) {
-      checked[name] = strokeCheck(kanji, list, totalStrokes);
-    }
-
-    // A list that adds up must also follow the stroke order.
-    const candidates = [];
-    for (const [name, result] of Object.entries(checked)) {
-      if (result.status === "unknown") {
-        candidates.push({ from: name, list: result.list });
-      }
-      if (
-        result.status === "ok" &&
-        orderFit(kanji, result.list) !== "out of order"
-      ) {
-        candidates.push({ from: name, list: result.list });
-      }
-    }
-    for (const list of cuts) candidates.push({ from: "kv", list });
-    // Lists made only of bare strokes show no parts (口 丨 𠃍 一).
-    const usable = candidates.filter(({ list }) => !list.every(isBareStroke));
-
-    // Spell each part the way most lists in the family do; KanjiVG, which
-    // follows the drawing, breaks ties (説 兑, 輸 俞).
-    const display = (list, family) => {
-      // Two spellings in one list are two parts (漆 氵 and 氺): keep both.
-      const spellings = new Map();
-      for (const part of list) {
-        if (!spellings.has(canon(part))) spellings.set(canon(part), new Set());
-        spellings.get(canon(part)).add(part);
-      }
-      const spell = (part) => {
-        if (spellings.get(canon(part)).size > 1) return part;
-        // One vote per source for each form, however many lists it has.
-        const voters = new Map();
-        let drawnForm = null;
-        for (const { from, list: other } of family) {
-          for (const form of other) {
-            if (canon(form) !== canon(part)) continue;
-            if (!voters.has(form)) voters.set(form, new Set());
-            voters.get(form).add(from);
-            if (from === "kv") drawnForm = form;
-          }
-        }
-        const votes = new Map(
-          [...voters].map(([form, sources]) => [form, sources.size])
-        );
-        if (votes.size === 0) return part;
-        const top = Math.max(...votes.values());
-        const best = [...votes].filter(([, n]) => n === top).map(([f]) => f);
-        return best.includes(drawnForm) ? drawnForm : best[0];
-      };
-      return unique(
+    // Cuts made only of bare strokes show no parts (口 丨 𠃍 一).
+    const usable = cuts.filter((list) => !list.every(isBareStroke));
+    const display = (list) =>
+      unique(
         list
-          .map(spell)
           .map((part) => placedForm(kanji, part))
           .map((part) => displayAs[part] ?? part)
       );
-    };
+    const pick = (pool) =>
+      maxBy(pool, (list) => preference(list, totalStrokes));
 
-    let family = [];
-    let support = 0;
-    if (usable.length > 0) {
-      const parent = usable.map((_, i) => i);
-      const find = (i) => {
-        while (parent[i] !== i) {
-          parent[i] = parent[parent[i]];
-          i = parent[i];
-        }
-        return i;
-      };
-      for (let i = 0; i < usable.length; i += 1) {
-        for (let j = i + 1; j < usable.length; j += 1) {
-          if (
-            find(i) !== find(j) &&
-            compatible(usable[i].list, usable[j].list, context)
-          ) {
-            parent[find(i)] = find(j);
-          }
-        }
-      }
-      const families = new Map();
-      usable.forEach((candidate, i) => {
-        const root = find(i);
-        if (!families.has(root)) families.set(root, []);
-        families.get(root).push(candidate);
-      });
-      const groupsOf = (members) =>
-        new Set(members.map(({ from }) => SOURCE_GROUP[from])).size;
-      const bestMember = (members) =>
-        maxBy(members, ({ from, list }) => [
-          ...preference(list, totalStrokes),
-          from === "kv" ? 0 : 1,
-        ]);
-      // Ties between families go to the one KanjiVG draws (飾 𠂉, not 人).
-      family = maxBy([...families.values()], (members) => {
-        const [shape, strokesScore, ...rest] = preference(
-          bestMember(members).list,
-          totalStrokes
-        );
-        return [
-          groupsOf(members),
-          shape,
-          strokesScore,
-          members.some(({ from }) => from === "kv") ? 1 : 0,
-          ...rest,
-        ];
-      });
-      support = groupsOf(family);
-      const pick = bestMember(family);
-      if (support >= 2) {
-        const kvOnly =
-          pick.from === "kv" &&
-          !usable.some(
-            ({ from, list }) =>
-              from !== "kv" && setKey(list) === setKey(pick.list)
-          );
-        return {
-          how: kvOnly ? "agreement (KanjiVG level)" : "agreement",
-          parts: display(pick.list, family),
-          from: pick.from,
-        };
-      }
-    }
-
-    // Backed by one source only: the best list that adds up and follows the
-    // stroke order, whichever source it comes from.
-    const added = usable.filter(
-      ({ from }) => from === "kv" || checked[from]?.status === "ok"
-    );
-    const pickOne = (pool) =>
-      maxBy(pool, ({ from, list }) => [
-        ...preference(list, totalStrokes),
-        from === "kv" ? 0 : 1,
-      ]);
-    const clean = added.filter(({ list }) => shapeOk(list, totalStrokes));
+    // The best cut with no crumbs, then the best with at most 4 parts.
+    const clean = usable.filter((list) => shapeOk(list, totalStrokes));
     if (clean.length > 0) {
-      const pick = pickOne(clean);
-      return {
-        how: "one source",
-        parts: display(pick.list, family),
-        from: pick.from,
-      };
+      return { how: "KanjiVG", parts: display(pick(clean)), from: "kv" };
     }
-    const completed = complete(kanji, Object.values(allLists), totalStrokes);
-    // Completing can leave only bare strokes (口 丨 一 𠃍): no parts.
-    if (completed != null && !completed.every(isBareStroke)) {
-      return {
-        how: "completed missing strokes",
-        parts: display(completed, family),
-        from: "completed",
-      };
-    }
-    // Crumbs, but at most 4 parts (状 before 丬 counted 3: 丨 丶 犬).
-    const fewParts = added.filter(
-      ({ list }) => new Set(list.map(canon)).size <= MAX_PARTS
+    const fewParts = usable.filter(
+      (list) => new Set(list.map(canon)).size <= MAX_PARTS
     );
     if (fewParts.length > 0) {
-      const pick = pickOne(fewParts);
       return {
-        how: "one source, with small pieces",
-        parts: display(pick.list, family),
-        from: pick.from,
-      };
-    }
-
-    const everything = [
-      ...Object.entries(lists).map(([from, list]) => ({ from, list })),
-      ...cuts.map((list) => ({ from: "kv", list })),
-    ];
-    // Two sources name the same parts even though the strokes don't add up
-    // (郎 良 ⻏: this 良 is drawn with 6 strokes, not 7).
-    const named = (list) =>
-      unique(list).filter((part) => !isSingleStroke(part));
-    const bySet = new Map();
-    for (const [name, list] of Object.entries(lists)) {
-      const parts = named(list);
-      if (parts.length < 2) continue;
-      const key = setKey(parts);
-      if (!bySet.has(key)) bySet.set(key, { parts, groups: new Set() });
-      bySet.get(key).groups.add(SOURCE_GROUP[name]);
-    }
-    const agreed = [...bySet.values()].filter(({ groups }) => groups.size >= 2);
-    if (agreed.length > 0) {
-      const best = maxBy(agreed, ({ groups, parts }) => [
-        groups.size,
-        ...preference(parts, totalStrokes),
-      ]);
-      return {
-        how: "sources name the same parts",
-        parts: display(best.parts, everything),
-        from: "agree",
+        how: "KanjiVG, with small pieces",
+        parts: display(pick(fewParts)),
+        from: "kv",
       };
     }
 
     // KanjiVG's coarsest cut, if it has 2+ named parts and 2 strokes at most.
+    const named = (list) =>
+      unique(list).filter((part) => !isSingleStroke(part));
     const coarsest = cuts[0];
     if (
       coarsest != null &&
@@ -1185,7 +841,7 @@ export const buildKhParts = ({
     ) {
       return {
         how: "KanjiVG coarsest cut",
-        parts: display(coarsest, everything),
+        parts: display(coarsest),
         from: "kv",
       };
     }
@@ -1212,16 +868,6 @@ export const buildKhParts = ({
       return second;
     }
     return { how: "no parts (rare pieces)", parts: [], from: null };
-  };
-
-  /** ok, out of order, unknown, short, over or one part, for the report. */
-  const checkStatus = (kanji, list) => {
-    if (list.length < 2) return "one part";
-    const result = strokeCheck(kanji, list, strokesOfKanji(kanji));
-    if (result.status !== "ok") return result.status;
-    return orderFit(kanji, result.list) === "out of order"
-      ? "out of order"
-      : "ok";
   };
 
   // Last, on the picked list: the form a part takes in the kanji ours.json
@@ -1292,28 +938,32 @@ export const buildKhParts = ({
   const partsOf = {};
   const kanjiReport = {};
   const needsOverride = [];
+  const keptSameAsRules = [];
   for (const kanji of kanjiList) {
     const decided = decideKh(kanji);
     // A first guess from KanjiVG; build/kh-order.mjs then proves the order
     // on the glyph graph.
     const ordered = inWritingOrder(kanji, decided.parts);
-    const result = {
+    const ruled = {
       ...decided,
       parts: finish(kanji, ordered ?? decided.parts),
     };
+    // Kept parts (kept-parts.json) are shown as they are: already in the
+    // form and order they show in. One the rules now give by themselves can
+    // leave the list.
+    const kept = keptParts[kanji];
+    if (
+      kept != null &&
+      ruled.how !== "needs an override" &&
+      JSON.stringify(kept) === JSON.stringify(ruled.parts)
+    ) {
+      keptSameAsRules.push(kanji);
+    }
+    const result =
+      kept != null ? { how: "kept", parts: [...kept], from: "kept" } : ruled;
     partsOf[kanji] = result.parts;
     kanjiReport[kanji] = {
       ...result,
-      sources: Object.fromEntries(
-        Object.entries(sourceLists(kanji)).map(([name, list]) => [
-          name,
-          {
-            list,
-            check: checkStatus(kanji, list),
-            strokes: list.map(strokes),
-          },
-        ])
-      ),
       kv: kvCuts(kanji).slice(0, 4),
       inKanjivg: kanjivg[kanji] != null,
     };
@@ -1373,15 +1023,6 @@ export const buildKhParts = ({
       );
   }
 
-  // Parts no data gives a stroke count, so lists using them can't be checked.
-  const noStrokeCount = {};
-  for (const kanji of kanjiList) {
-    for (const list of Object.values(sourceLists(kanji))) {
-      for (const part of list) {
-        if (strokes(part) == null) (noStrokeCount[part] ??= []).push(kanji);
-      }
-    }
-  }
   const report = {
     summary: Object.fromEntries(
       [
@@ -1392,17 +1033,24 @@ export const buildKhParts = ({
       ].sort((a, b) => b[1] - a[1])
     ),
     needsOverride,
+    keptSameAsRules,
     overridesFailingCheck,
-    noStrokeCount,
     kanji: kanjiReport,
   };
   for (const kanji of Object.keys(overrides)) {
     if (!isKanji.has(kanji))
       problems.push(`kh-parts: override for ${kanji}, which is not a kanji`);
   }
+  for (const kanji of Object.keys(keptParts)) {
+    if (!isKanji.has(kanji))
+      problems.push(`kh-parts: kept parts for ${kanji}, which is not a kanji`);
+    if (overrides[kanji] != null || noParts[kanji] != null)
+      problems.push(
+        `kh-parts: ${kanji} is in kept-parts.json and has an override or noParts`
+      );
+  }
   // Shared with the glyph graph (build/glyph-graph.mjs).
   const helpers = {
-    sourceLists,
     strokes,
     canon,
     rendersEverywhere,

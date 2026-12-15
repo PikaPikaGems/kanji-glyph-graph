@@ -1,32 +1,27 @@
 /**
- * output/kh-parts-review.html: one card per kanji with its KH parts, today's
- * parts (TopoKanji) and every source's list, built for reviewing on a phone.
- * Filters by how each kanji was decided, changed only, review notes
+ * output/kh-parts-review.html: one card per kanji with its KH parts and
+ * KanjiVG's cuts, built for reviewing on a phone.
+ * Filters by how each kanji was decided, review notes
  * (raw-data/kh-parts/review-notes.json) and search; a Flag button keeps a
  * list in the browser that can be copied out. Written by build-data.mjs.
  */
 
 const ORDER = [
   "needs an override",
-  "one source, with small pieces",
-  "completed missing strokes",
-  "sources name the same parts",
+  "KanjiVG, with small pieces",
   "KanjiVG coarsest cut",
-  "one source",
+  "KanjiVG",
+  "kept",
   "override",
   "no parts",
+  "no parts (rare pieces)",
   "no parts (ours)",
-  "agreement (KanjiVG level)",
-  "agreement",
 ];
 
 const SOURCE_NAMES = {
-  tk: "TopoKanji",
-  ya: "yagays",
-  sc: "Scott",
-  hl: "hlorenzi",
-  ka: "kanjium",
   kv: "KanjiVG",
+  kept: "kept-parts.json",
+  ours: "ours.json",
 };
 
 const escape = (text) =>
@@ -40,35 +35,24 @@ const escape = (text) =>
 
 export const renderKhPartsReview = ({
   report: fullReport,
-  todayOf,
   strokesOf,
   keywordOf,
   notes = {},
 }) => {
   const report = fullReport.kanji;
-  const sameSet = (a, b) =>
-    [...new Set(a)].sort().join(" ") === [...new Set(b)].sort().join(" ");
 
   const keywords = {};
   const remember = (part) => {
     if (!(part in keywords)) keywords[part] = keywordOf(part) ?? null;
   };
   const rows = Object.entries(report).map(([kanji, entry]) => {
-    const today = todayOf(kanji);
-    [...today, ...entry.parts].forEach(remember);
+    entry.parts.forEach(remember);
     return {
       k: kanji,
       n: Number(strokesOf(kanji)),
       how: entry.how,
       from: entry.from ? (SOURCE_NAMES[entry.from] ?? entry.from) : "",
       kh: entry.parts,
-      today,
-      changed: !sameSet(today, entry.parts),
-      src: Object.entries(entry.sources).map(([name, s]) => [
-        SOURCE_NAMES[name],
-        s.list.map((part, i) => `${part}${s.strokes[i] ?? "?"}`).join(" "),
-        s.check,
-      ]),
       kv: entry.kv.map((cut) => cut.join(" ")),
       kvNone: entry.inKanjivg
         ? "no level with 6 or fewer named pieces"
@@ -76,17 +60,12 @@ export const renderKhPartsReview = ({
       note: notes[kanji] ?? "",
     };
   });
-  // Doubtful decisions first; within each, changed kanji first.
-  rows.sort(
-    (a, b) =>
-      ORDER.indexOf(a.how) - ORDER.indexOf(b.how) ||
-      Number(b.changed) - Number(a.changed)
-  );
+  // Doubtful decisions first.
+  rows.sort((a, b) => ORDER.indexOf(a.how) - ORDER.indexOf(b.how));
   const hows = ORDER.filter((how) => rows.some((row) => row.how === how));
   const count = (test) => rows.filter(test).length;
   const filters = [
     ["notes", "Notes and flags", count((r) => r.note)],
-    ["changed", "Changed", count((r) => r.changed)],
     ...hows.map((how) => [how, how, count((r) => r.how === how)]),
     ["all", "All", rows.length],
   ];
@@ -166,7 +145,7 @@ summary{cursor:pointer;color:var(--mute);min-height:36px;display:flex;align-item
 <body>
 <header>
 <h1>KH parts review</h1>
-<p class="sum"><b>${rows.length}</b> kanji · <b>${count((r) => r.changed)}</b> differ from today · <b>${count((r) => r.note)}</b> with Claude's notes. Dashed chips have no keyword yet. Flags and notes stay in this browser; Copy list sends them on.</p>
+<p class="sum"><b>${rows.length}</b> kanji · <b>${count((r) => r.note)}</b> with Claude's notes. Dashed chips have no keyword yet. Flags and notes stay in this browser; Copy list sends them on.</p>
 ${warnings.map((w) => `<p class="warn">${escape(w)}</p>`).join("\n")}
 </header>
 <div class="bar"><div>
@@ -203,28 +182,21 @@ ${warnings.map((w) => `<p class="warn">${escape(w)}</p>`).join("\n")}
     return '<article class="card' + (flagged ? " flag" : "") + '" data-k="' + esc(r.k) + '">' +
       '<div class="k">' + esc(r.k) + "<small>" + r.n + " strokes</small></div>" +
       '<div class="line kh"><span class="lab">KH</span>' + chips(r.kh) + "</div>" +
-      (r.changed
-        ? '<div class="line"><span class="lab">Today</span>' + chips(r.today) + "</div>"
-        : '<div class="same">Same as today</div>') +
       '<div class="how"><b>' + esc(r.how) + "</b>" + (r.from ? " · from " + esc(r.from) : "") + "</div>" +
       (r.note ? '<div class="note">Claude: ' + esc(r.note) + "</div>" : "") +
       (flags[r.k] ? '<div class="note">You: ' + esc(flags[r.k]) + "</div>" : "") +
       '<div class="acts"><button type="button" data-act="flag" aria-pressed="' + flagged + '">' + (flagged ? "Flagged" : "Flag") + "</button>" +
       '<button type="button" data-act="note">' + (flags[r.k] ? "Edit note" : "Add note") + "</button></div>" +
-      "<details><summary>Sources and KanjiVG levels</summary>" +
-      (r.src.length
-        ? r.src.map((s) => '<div class="src"><span>' + esc(s[0]) + "</span><span>" + esc(s[1]) + '</span><span class="ck' + (s[2] === "ok" ? " ok" : "") + '">' + esc(s[2]) + "</span></div>").join("")
-        : '<div class="src"><span>Sources</span><span class="none">none</span><span></span></div>') +
+      "<details><summary>KanjiVG levels</summary>" +
       (r.kv.length
         ? r.kv.map((c) => '<div class="src"><span>KanjiVG</span><span>' + esc(c) + "</span><span></span></div>").join("")
         : '<div class="src"><span>KanjiVG</span><span class="none">' + esc(r.kvNone) + "</span><span></span></div>") +
       "</details></article>";
   };
   const matches = (r) => {
-    if (query) return r.k.includes(query) || r.kh.includes(query) || r.today.includes(query);
+    if (query) return r.k.includes(query) || r.kh.includes(query);
     if (filter === "all") return true;
     if (filter === "notes") return !!r.note || r.k in flags;
-    if (filter === "changed") return r.changed;
     return r.how === filter;
   };
   const render = () => {

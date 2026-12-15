@@ -1,40 +1,4 @@
 {
-  "sameParts": {
-    "廾": "艹",
-    "𠆢": "人",
-    "⻗": "雨",
-    "⺼": "月",
-    "肉": "月",
-    "訁": "言",
-    "兑": "兌",
-    "俞": "兪",
-    "录": "彔",
-    "开": "幵",
-    "辵": "辶",
-    "网": "罒",
-    "手": "扌",
-    "水": "氵",
-    "火": "灬",
-    "人": "亻",
-    "玉": "王",
-    "阜": "阝",
-    "⻖": "阝",
-    "⻏": "阝",
-    "邑": "阝",
-    "心": "忄",
-    "刂": "刀",
-    "⺉": "刀",
-    "曰": "日",
-    "龺": "𠦝",
-    "⺤": "爫",
-    "爫": "爪",
-    "乛": "𠃍",
-    "㇗": "𠃊",
-    "㇄": "𠃊",
-    "⺈": "𠂊",
-    "⺌": "小",
-    "匸": "匚"
-  },
   "strokes": {
     "辶": 3,
     "丂": 2,
@@ -68,7 +32,6 @@
     "龍": ["立", "月", "一", "㇉", "一", "乚", "三"],
     "懐": ["忄", "十", "罒", "衣"],
     "冬": ["夂", "冫"],
-    "傘": ["𠆢", "人", "十"],
     "傷": ["亻", "𠂉", "旦", "勿"],
     "弟": ["丷", "弔", "丿"],
     "成": ["丿", "㇆", "戈"],
@@ -327,7 +290,7 @@
     }
   },
   "formsInKanji": {
-    "why": "人 drawn as a roof shows as 𠆢 \"person roof\" (user, 2026-12-14). 傘 has an override: its roof is 𠆢, the four small ones are 人. 勹 shows as ク (𠂊) where its second stroke is ク's, not 勹's hooked corner (user, 2026-12-14).",
+    "why": "人 drawn as a roof shows as 𠆢 \"person roof\" (user, 2026-12-14). 傘 keeps its parts in kept-parts.json: its roof is 𠆢, the four small ones are 人. 勹 shows as ク (𠂊) where its second stroke is ク's, not 勹's hooked corner (user, 2026-12-14).",
     "forms": {
       "人": { "𠆢": "金食会茶全倉余介舎企珍診幹谷" },
       "勹": { "𠂊": "色角象危免衡欠" }

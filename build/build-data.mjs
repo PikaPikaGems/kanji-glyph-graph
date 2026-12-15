@@ -24,9 +24,8 @@
  * pieces). A kid is a part, or a single stroke as its index (0 is the first
  * stroke).
  *
- * Checks printed at the end: the gold set (raw-data/glyph-graph/ours.json
- * "gold", kanji whose top parts we picked by hand) and how often the graph
- * holds the KH parts of kanji whose sources agree.
+ * Check printed at the end: the gold set (raw-data/glyph-graph/ours.json
+ * "gold", kanji whose top parts we picked by hand).
  */
 
 import fs from "node:fs";
@@ -49,7 +48,6 @@ const readRaw = (...parts) =>
 const inputs = readRaw("kanji-heatmap", "inputs.json");
 const kanjiList = Object.keys(inputs.kanji);
 const strokesOfKanji = (kanji) => inputs.kanji[kanji][0];
-const topoKanjiOf = (kanji) => inputs.kanji[kanji]?.[1] ?? [];
 const keywordOf = (char) => inputs.keywords[char];
 
 const problems = [];
@@ -62,13 +60,6 @@ const khSources = readKhPartsSources(RAW_DIR);
 const khParts = buildKhParts({
   kanjiList,
   strokesOfKanji,
-  topoKanjiOf,
-  structureSources: {
-    hl: readRaw("external", "hlorenzi.json"),
-    ka: readRaw("external", "kanjium.json"),
-    sc: readRaw("external", "scott.json"),
-    ya: readRaw("external", "yagays.json"),
-  },
   aliases: inputs.aliases,
   radicalStrokes: inputs.radicalStrokes,
   keywordOf,
@@ -212,7 +203,6 @@ fs.writeFileSync(
   REVIEW_PATH,
   renderKhPartsReview({
     report: khParts.report,
-    todayOf: topoKanjiOf,
     strokesOf: strokesOfKanji,
     keywordOf,
     notes: readRaw("kh-parts", "review-notes.json").notes,
@@ -232,47 +222,6 @@ const gold = Object.entries(graphOurs.gold ?? {}).map(([kanji, want]) => {
   return same(got, want) ? `${kanji} ✓` : `${kanji} ✗ ${got.join(" ")}`;
 });
 console.log(`gold: ${gold.join(" | ")}`);
-
-// Kanji whose sources agree on their KH parts: are those parts the graph's
-// top parts, or some level of it? Parts KH parts counts as the same
-// (raw-data/kh-parts/ours.json "sameParts") match.
-{
-  const sameParts = khSources.ours.sameParts ?? {};
-  const key = (list) =>
-    [...new Set(list.map((part) => sameParts[part] ?? part))].sort().join(" ");
-  // Every way to read the tree as a list of parts, capped so big trees stay
-  // quick. A single stroke is "·"; a part with no name can't stand for itself.
-  const readings = (node, depth = 0) => {
-    if (node.k == null) return [["·"]];
-    let combos = [[]];
-    for (const kid of node.k) {
-      const options = readings(kid, depth + 1).slice(0, 40);
-      const next = [];
-      for (const combo of combos) {
-        for (const option of options) next.push([...combo, ...option]);
-        if (next.length > 400) break;
-      }
-      combos = next;
-    }
-    if (depth === 0) return combos;
-    return node.n == null ? combos : [[node.n], ...combos];
-  };
-  let agree = 0;
-  let top = 0;
-  let anyLevel = 0;
-  for (const [kanji, { how, parts }] of Object.entries(khParts.report.kanji)) {
-    const graph = glyphGraph.graphs[kanji];
-    if (how !== "agreement" || graph == null) continue;
-    agree += 1;
-    const want = key(parts);
-    if (key(graph.a.k.map((kid) => (kid.k ? (kid.n ?? "□") : "·"))) === want)
-      top += 1;
-    if (readings(graph.a).some((list) => key(list) === want)) anyLevel += 1;
-  }
-  console.log(
-    `KH parts where sources agree: ${agree} kanji | the graph's top parts: ${top} | some level: ${anyLevel} (${((100 * anyLevel) / agree).toFixed(1)}%)`
-  );
-}
 
 if (problems.length > 0) {
   problems.forEach((problem) => console.error(problem));

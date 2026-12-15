@@ -1,0 +1,343 @@
+/* The demo page's own styles. The component's are in style.css; this page
+   only sets its CSS variables (the look) and styles its own controls. */
+
+:root {
+  color-scheme: dark;
+}
+body {
+  --gg-bg: #1e1917;
+  --gg-surface: #29221f;
+  --gg-well: #342b27;
+  --gg-ink: #f3e9e3;
+  --gg-muted: #b3a49b;
+  --gg-accent: #f0b09a;
+  --gg-accent-ink: #2a1c17;
+  --gg-line: #6b5a52;
+  /* Strokes outside the selected part: ink mixed into the well, so they
+     stay readable on any tile, tinted or not. */
+  --gg-dim: color-mix(in srgb, var(--gg-ink) 36%, var(--gg-well));
+  margin: 0;
+  background: var(--gg-bg);
+  color: var(--gg-ink);
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    "Hiragino Sans",
+    "Noto Sans JP",
+    sans-serif;
+  overflow-x: clip;
+}
+body.look-plain {
+  color-scheme: light;
+  --gg-bg: #fff;
+  --gg-surface: #fff;
+  --gg-well: #f2f2f2;
+  --gg-ink: #111;
+  --gg-muted: #5f5f5f;
+  --gg-accent: #111;
+  --gg-accent-ink: #fff;
+  --gg-line: #b5b5b5;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 960px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+  }
+  .aside {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+  }
+}
+h1 {
+  font-size: 32px;
+  line-height: 1.05;
+  margin: 4px 0 6px;
+}
+.lede {
+  margin: 0 0 12px;
+  color: var(--gg-muted);
+}
+#q {
+  width: 100%;
+  font-size: 18px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gg-line);
+  background: var(--gg-surface);
+  color: var(--gg-ink);
+}
+#q:focus {
+  outline: 2px solid var(--gg-accent);
+  outline-offset: 1px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+.chips button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--gg-surface);
+  font-size: 20px;
+}
+.chips button small {
+  font-size: 14px;
+  margin-left: 6px;
+}
+.chips button:focus-visible {
+  outline: 2px solid var(--gg-accent);
+}
+.note {
+  color: var(--gg-muted);
+  font-size: 15px;
+  margin: 6px 0;
+}
+#loading {
+  color: var(--gg-muted);
+}
+
+/* ==== The page's own controls (not part of the component) ==== */
+.bar {
+  margin: 14px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.bar .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gg-line);
+}
+.bar .seg {
+  gap: 2px;
+  padding: 2px;
+}
+.bar .seg button {
+  height: 36px;
+  min-width: 32px;
+  padding: 0 7px;
+  font-size: 14px;
+}
+.cog {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--gg-well);
+  color: var(--gg-muted);
+}
+.cog[aria-expanded="true"] {
+  background: var(--gg-accent);
+  color: var(--gg-accent-ink);
+}
+.cog:focus-visible,
+.seg button:focus-visible {
+  outline: 2px solid var(--gg-accent);
+  outline-offset: 1px;
+}
+.bar svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The page's class for a kanji's sound part, given through
+   getKanjiPartClassName: the app's, not the component's. Lime, like
+   the sound part in kanji-heatmap's reference card. */
+.kh-sound {
+  --gg-tile-border-color: #a3e635;
+  --gg-tile-border-width: 2px;
+}
+/* The page's own popover for the part types: the app's, not the
+   component's */
+.pop {
+  position: absolute;
+  z-index: 10;
+  max-width: 280px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--gg-surface);
+  color: var(--gg-ink);
+  box-shadow:
+    0 0 0 1px var(--gg-line),
+    0 8px 24px rgb(0 0 0 / 0.25);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.pop h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.pop p {
+  margin: 4px 0 0;
+  color: var(--gg-muted);
+}
+.pop b {
+  color: var(--gg-ink);
+}
+.panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--gg-surface);
+}
+.panel .seg {
+  justify-self: start;
+  flex-wrap: wrap;
+}
+.panel .seg button {
+  font-weight: 500;
+  height: 36px;
+}
+@media (max-width: 440px) {
+  .bar {
+    gap: 6px;
+  }
+  .bar .dot {
+    display: none;
+  }
+  .bar .seg button {
+    min-width: 30px;
+    padding: 0 5px;
+  }
+  .cog {
+    width: 36px;
+    height: 36px;
+  }
+}
+.seg {
+  display: flex;
+  gap: 3px;
+  background: var(--gg-well);
+  padding: 3px;
+  border-radius: 12px;
+}
+.seg button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  height: 40px;
+  min-width: 34px;
+  padding: 0 10px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gg-muted);
+}
+.levels button {
+  min-width: 32px;
+  padding: 0 4px;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--gg-accent);
+  color: var(--gg-accent-ink);
+}
+.seg button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 380px) {
+  .seg button {
+    padding: 0 7px;
+  }
+  .levels button {
+    min-width: 30px;
+    padding: 0 3px;
+  }
+}
+
+/* ==== The side panel: settings and the code ==== */
+.card {
+  background: var(--gg-surface);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.card h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+.opts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+}
+.opts .seg {
+  justify-self: start;
+  flex-wrap: wrap;
+}
+.opts .seg button {
+  font-weight: 500;
+}
+.size {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.size input {
+  flex: 1;
+  accent-color: var(--gg-accent);
+}
+.size output {
+  font-size: 14px;
+  color: var(--gg-muted);
+  min-width: 48px;
+  text-align: right;
+}
+pre {
+  margin: 0;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--gg-well);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.note a {
+  color: var(--gg-accent);
+}

@@ -1,0 +1,204 @@
+# kh-parts
+
+**KH parts**: our own parts breakdown per kanji, picked by
+`build/kh-parts.mjs` from KanjiVG's drawings. `pnpm run build:data` writes:
+
+- `reports/kh-parts.json`: how each kanji was decided and its KH parts, one
+  line per kanji; plus the kanji that still need an override, the overrides
+  that fail the stroke check with no reason given, and the kept kanji the
+  rules now give by themselves (`keptSameAsRules`).
+- `output/kh-parts-review.html` (not committed): one card per kanji with its
+  KH parts, keywords and KanjiVG's cuts, built for a phone. It shows the
+  comments in `review-notes.json` (`{"notes": {"那": "…"}}`, one per kanji,
+  from a review pass) and lets the reader flag kanji and copy the list.
+
+The outside part lists (TopoKanji, yagays, Scott, hlorenzi, kanjium) are not
+used (user, 2026-12-15): they are not a source of truth. The kanji whose
+reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
+
+## Inputs
+
+| File                              | What we use it for                                                 |
+| --------------------------------- | ------------------------------------------------------------------ |
+| `../external/kanjivg.json`        | KanjiVG's part trees: every depth of a kanji, and its stroke types |
+| `../external/unihan-strokes.json` | Stroke counts for parts nothing else counts                        |
+| `../external/filtered_kanji.json` | The kanji (the Kanji Heatmap Data release's list)                  |
+| `../external/kanjivg-paths.json`  | A kanji's stroke count: its KanjiVG drawing's                      |
+| `known-parts.json`                | The parts Kanji Heatmap names, besides the kanji (below)           |
+| `aliases.json`                    | The same part at another code point (below)                        |
+| `ours.json`                       | Our choices (below)                                                |
+| `kept-parts.json`                 | Reviewed KH parts KanjiVG alone doesn't give (below)               |
+
+## The rules
+
+1. **Overrides and kept parts win** (`overrides`, `kept-parts.json`). An
+   override must pass the stroke check (rule 3), or say why not in
+   `overrideStrokeExceptions` (果: 田 and 木 share the middle stroke). Until
+   KH parts ship, a failing one is a warning.
+2. **Candidates: every depth of KanjiVG's tree** (場: `土 昜`, `土 旦 勿`,
+   `土 日 一 勿`). A KanjiVG piece only counts if it has as many strokes as
+   the character it is named after (研's two "干" halves have 2 strokes
+   each, so they don't). A part KanjiVG draws in two pieces around another
+   is one part (国: 囗's first two strokes, then 玉, then 囗's last line is
+   `囗 玉`). A cut that names the kanji itself is skipped, and so is a cut
+   with a part a phone may not draw: CJK Extension B or later (𥝢 in 黎, 𮥶
+   in 観), unless `rareCharsSeen` in ours.json lists it as checked on a
+   phone, or it is shown as another character (𠂇 as ナ). The build warns if
+   a shown part isn't on that list.
+3. **Stroke check, for overrides.** An override's strokes add up to the
+   kanji's. A part named once may count up to 4 times, when the kanji's
+   drawing has the strokes for every copy (雨 `一 巾 丶` is 一 + 巾 + 4
+   dots). Stroke counts come from `ours.json` and KanjiVG (a kanji's count is
+   its KanjiVG drawing's, user 2026-12-15). Unihan fills the rest, but it counts the mainland
+   form (戋: 5, drawn with 6 in 残), so an override that only fails on a
+   Unihan count is "unknown" rather than wrong.
+4. **The best cut:** at most 4 parts and at most one piece of 1–2 strokes
+   (no crumbs; two in a kanji under 7 strokes: 九 `丿 乙`), then the fewest
+   single strokes, then every part known (a kanji or in `known-parts.json`),
+   then the fewest parts.
+   First that applies:
+   1. The best cut with no crumbs ("KanjiVG").
+   2. The best cut with at most 4 parts, crumbs and all ("KanjiVG, with
+      small pieces").
+   3. KanjiVG's coarsest cut with 2+ named parts and at most 2 single
+      strokes ("KanjiVG coarsest cut").
+   4. Otherwise no parts. A kanji with 7+ strokes needs an override, kept
+      parts, or a reason in `noParts` to show none (門: a basic shape whose
+      halves have no character of their own).
+   - A one-piece cut is never shown (巳 `己`, 才 `扌`: lookalikes), and
+     cuts made only of bare strokes (`strokeChars` and the CJK Strokes
+     block) show no parts (口, 二, 川). 乙 is a part, so 九 `丿 乙` shows.
+5. **Display:** each part once, as KanjiVG names it. Then:
+   - Strokes show as a stroke shape (`strokeChars`: ㇗ → 𠃊, ㇙ → レ,
+     ㇓ → 丿, ㇜ → く, ㇞ → ㇉). Each must be a character phones draw: the
+     newer half of the CJK Strokes block (U+31D0 on) is missing from many
+     fonts.
+   - `formsByStrokes`: the form a part takes by how KanjiVG draws it. Two
+     dots are 冫 when drawn as a dot and a rising tick (冷 弱 兆), ⺀ when
+     drawn as two dots (冬 寒), and 丶 when KanjiVG draws them apart.
+   - `displayAs`: a shape with no meaning of its own shows as the kana it
+     looks like (乂 → メ, 𠂊 → ク, 𠂇 → ナ). Learners already know kana.
+     It also holds the user's same-shape calls: 龹 → 𠔉 (券 巻 拳 騰 勝 藤
+     share these strokes, and 𠔉 is what they look like in Japanese fonts),
+     卄 → 艹 (垂), 𠃌 → ㇆ (幻: the same stroke as in 鳥 馬), ⺦ → 丬 (寝:
+     the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't), 丿 → ノ
+     and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A part shown as kana
+     keeps the strokes of the character it stands for.
+   - A `*` after a character is that character with a stroke left out, for
+     a shape that has no character of its own: `𧘇*` is 𧘇 without its left
+     sweep, the bottom of 長 辰 畏 展 喪 (user, 2026-12-15). It is listed in `known-parts.json` and its stroke
+     count is in `strokes`.
+6. **Parts learners know.** KH parts are what learners make mnemonics
+   from, so they stay few and familiar: parts in the main CJK block, kana,
+   single strokes (named by their stroke names: ㇆ "hooked corner"), and
+   the rare pieces of 2+ strokes in `khRareParts` (𠂉 𦰩 𠔉 𠆢, 𠦝: 朝's
+   sound part, 𠂢: the right of 派 脈, shown anyway, and 𧘇 only as
+   `𧘇*`, below). A kanji whose
+   parts include another rare piece (𢦏 in 哉) is decided again
+   without cuts that have one. That cut is kept if at most one of its
+   parts is a bare stroke (哉 `土 戈 口`, 報 `幸 卩 又`); otherwise the kanji
+   shows no parts (衣). The graph doesn't use this rule: it names every
+   part a phone draws (`rareCharsSeen`).
+   - No new piece unless other kanji reuse it (user, 2026-12-14): a
+     piece used in only one kanji is shown as its smaller parts, even when
+     that makes 5+ parts (喩 叡 極 葛 燦 黎).
+7. **Last, our choices on the picked list:**
+   - `formsInKanji`: the form a part takes in the kanji listed. 人 drawn
+     as a roof (金 会 全) shows as 𠆢 "person roof". 勹 whose second
+     stroke is ク's (色 角 危) shows as ク.
+   - `splitPieces`: pieces we show as smaller parts learners know
+     (亼 → 𠆢 一, so 合 is `𠆢 一 口`). Each part still shows once. The
+     middle of 鹿 慶 薦 is `𠃍 丨 一`: its strokes are written corner, two
+     verticals, bottom line, so コ's two strokes are not in a row.
+   - `strokePairs`: two loose single strokes written one right after the
+     other show as the part they make together. A drop then a left sweep
+     side by side is 丷 (立 半 米 平 幸 商 南 帝 益 金 釜). A stroke is
+     loose when no element KanjiVG names around it is one of the kanji's
+     other parts. A left sweep then a drop stays two strokes: stacked in
+     率 塁 渋 摂 兆, far apart in 亦 赤.
+8. **Writing order, proved on the glyph graph** (user, 2026-12-14). Parts
+   show in the order they are first written (週 `周 ⻌`, 米 `丷 木`). The
+   graph has every stroke's number, so `build/kh-order.mjs` finds each
+   part's strokes there: a part of the graph with that name, a single
+   stroke of that type, a part of the graph with the same strokes under
+   another name (右's 丆 is ナ), or strokes in a row drawn the way the part
+   is drawn elsewhere. A name counts only with the part's stroke count
+   (KanjiVG names 5 of 粛's strokes 米). The parts must cover every stroke (two may share up
+   to two: 哉's 土 and 戈 share the long 一). Overrides are written in this
+   order too. The report lists what the graph can't prove:
+   - `orderNotProved`: a part the graph doesn't have (西 `囗 兀`: the graph
+     cuts 西 as 一 冂 儿 一). These keep KanjiVG's order and need a look.
+   - `orderByStrokeKinds`: placed only by stroke kinds (良 `丶 艮`).
+   - `orderPartsLeaveStrokesOut`: every part found, but they leave strokes
+     out (亀's 电). The order is only
+     checked, never changed, and the parts need a look.
+
+## `ours.json`
+
+```jsonc
+{
+  "strokes": { "辶": 4, "牙": 5 }, // stroke counts KanjiVG lacks or draws otherwise
+  "strokeChars": { "㇗": "𠃊", "㇙": "レ" }, // KanjiVG stroke type → the character shown
+  "sameStrokes": { "㇏": "㇔" }, // stroke types the repeat check reads as one
+  "strokeKinds": { "horizontal": "㇐㇀" }, // stroke kinds for the order check; the rest are "turning"
+  "displayAs": { "乂": "メ" }, // shown as this
+  "formsByStrokes": { "冫": { "㇔㇀": "冫", "㇔㇔": "⺀", "apart": "丶" } },
+  "formsInKanji": { "forms": { "人": { "𠆢": "金食会…" } } }, // rule 7
+  "splitPieces": { "pieces": { "亼": ["𠆢", "一"] } }, // rule 7
+  "strokePairs": { "pairs": { "㇔㇒": "丷" } }, // rule 7
+  "overrides": { "果": ["田", "木"] }, // the parts to show
+  "overrideStrokeExceptions": { "果": "田 and 木 share the middle stroke" },
+  "noParts": {
+    "門": "a basic shape: its two halves have no character of their own",
+  },
+  "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
+  "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)
+}
+```
+
+An override replaces the algorithm for that kanji; use it for parts that
+share a stroke (果 `田 木`) or kanji KanjiVG doesn't break down well.
+
+## `kept-parts.json`
+
+```jsonc
+{ "parts": { "三": ["一", "二"], "表": [] } }
+```
+
+The KH parts of the kanji (192 now) as they were reviewed (Rounds 1–3, 2026-12) when
+the outside lists still took part, for the kanji KanjiVG's cuts alone give
+other parts (user, 2026-12-15: worst case, keep them). Each shows exactly as
+listed, in that form and order; `[]` is no parts. When the rules give the
+same parts by themselves, the report lists the kanji in `keptSameAsRules`:
+take it out of this file. A kanji is never in both this file and
+`overrides` or `noParts`.
+
+`strokes` (user, 2026-12-15, with the switch to KanjiVG's counts):
+
+- `辶` 4: the two-dot form, as KanjiVG draws it in 遜 遡 逢 這 辻 (`⻌` is the
+  one-dot form, 3).
+- `牙` 5 and `舛` 7: their count inside a kanji. KanjiVG draws 牙 alone with 4
+  strokes but with 5 in 芽 雅 邪 冴, and 舛 alone with 6 but with 7 in 傑 舜
+  舞 隣 麟.
+- `粦` 13, `㐄` 4, `丩` 3, `堇` 10: KanjiVG has no drawing of these alone, so
+  without an entry their count is Unihan's (12, 3, 2, 11: the mainland
+  forms). These are their counts inside the kanji, as KanjiVG draws them:
+  粦 in 隣 麟, 㐄 in 降, 丩 in 叫 糾, 堇 in 勤 謹. 僅 (堇 with 11) and 収 (丩
+  with 2) draw them otherwise (issue #8).
+- `𧘇*` 3: 𧘇 (4) without its left sweep.
+
+The keywords for these shapes (メ "katakana me", 丶 "drop", ⻌ "movement wrap
+I", 辶 "movement wrap II") are in jp-misc-data's
+`kanji-heatmap-build-2/raw-data/components/ours.json`.
+
+## `known-parts.json` and `aliases.json`
+
+Both are copied from Kanji Heatmap's data (2026-12-15), characters only: the
+names stay in jp-misc-data.
+
+- `known-parts.json`: the parts Kanji Heatmap names that are not one of the
+  kanji. KH parts prefer cuts whose parts are all known (rule 4), and the
+  glyph graph may name a known part even when KanjiVG uses it in only one
+  kanji. When Kanji Heatmap names a new part, add it here.
+- `aliases.json`: `{ part: the part it is read as }` (氵 → ⺡, 𠂊 → ク), for
+  comparing parts and finding a part's drawing or stroke count.

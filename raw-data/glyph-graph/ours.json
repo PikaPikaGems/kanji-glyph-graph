@@ -1,0 +1,67 @@
+{
+  "sameStrokes": {
+    "why": "Stroke types that count as the same when checking a part's strokes. A corner with or without its hook (冂 in 田 口 日, user's gold set 田 冂 土). A vertical with or without its hook is not the same: it would make 工 read as 丁 一 and 生 as 扌. A part on the left of another changes its last stroke: a sweep becomes a dot (木 in 林 様, 乗 in 剰) and a bottom line becomes a rising stroke (且 in 助, 土 in 地, 王 in 理).",
+    "pairs": {
+      "㇆": "㇕",
+      "㇏": "㇔",
+      "㇀": "㇐"
+    }
+  },
+  "moreDrawings": {
+    "why": "Ways a part is written that KanjiVG has no drawing for, as stroke types in writing order. 了 in 子: KanjiVG types 子's first stroke as a horizontal hook and 了's as a horizontal sweep, but the two paths are the same shape (子 字 学 好…). ナ written ノ first (右 有 布 希): KanjiVG only draws it 一 first (友 左).",
+    "parts": {
+      "了": [
+        "㇖㇁"
+      ],
+      "𠂇": [
+        "㇒㇐"
+      ]
+    }
+  },
+  "shapeFrom": {
+    "why": "A part KanjiVG has no drawing of takes its shape from one kanji that has it: the first in the kanji list, unless named here (user's parts, 2026-12-15). 𠔉 from 券 (its namesake family 券 巻 拳), 龷 from 黄, 龶 from 青: the clearest instances, so the graph doesn't change when the list's order does.",
+    "parts": { "𠔉": "券", "龷": "黄", "龶": "青" }
+  },
+  "floatingDots": {
+    "why": "A part's first stroke that is a dot touching nothing at its top, by stroke number from 0. KanjiVG draws 亠's dot as a short vertical, so without this a vertical hanging from a line looked like 亠: inside 工 (左 差 空), 罒 (置 買 夢), 皿 (益 盛 監), 巴 (色) and others. A dot in the kanji that starts on another stroke, or crosses one (the vertical of 土 in 墜 蓋), is not this part's dot.",
+    "parts": { "亠": [0] }
+  },
+  "nestedWraps": {
+    "why": "Groups where a part is written around another and KanjiVG draws one of its pieces inside a sibling group. Version A joins the pieces into one wrap and splits the sibling where the piece cuts it; version B keeps KanjiVG's sibling whole. 重: 千 (strokes 1, 2, 7) around 日, then 二; version B 丿 一 里 (user, 2026-12-15: a wrap like 東; other kanji with nested pieces, 37 with a narrower rule and 125 with none, are not reviewed: issue #11).",
+    "groups": ["重"]
+  },
+  "gold": {
+    "田": [
+      "冂",
+      "土"
+    ],
+    "車": [
+      "一",
+      "日",
+      "十"
+    ],
+    "商": [
+      "亠",
+      "丷",
+      "冏"
+    ],
+    "帝": [
+      "亠",
+      "丷",
+      "冖",
+      "巾"
+    ],
+    "国": [
+      "囗",
+      "玉"
+    ],
+    "林": [
+      "木",
+      "木"
+    ],
+    "語": [
+      "言",
+      "吾"
+    ]
+  }
+}

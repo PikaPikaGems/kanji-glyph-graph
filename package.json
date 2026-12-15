@@ -1,0 +1,53 @@
+{
+  "name": "kanji-glyph-graph",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./core": {
+      "types": "./core/index.d.ts",
+      "default": "./core/index.js"
+    },
+    "./dom": {
+      "types": "./dom/index.d.ts",
+      "default": "./dom/index.js"
+    },
+    "./react": {
+      "types": "./react/index.d.ts",
+      "default": "./react/index.js"
+    },
+    "./style.css": "./style.css",
+    "./data/*": "./data/*",
+    "./kanjivg-svg/*": "./kanjivg-svg/*",
+    "./stroke-counts.json": "./stroke-counts.json",
+    "./reports/kh-parts.json": "./reports/kh-parts.json"
+  },
+  "files": [
+    "core",
+    "dom",
+    "react",
+    "style.css",
+    "data",
+    "kanjivg-svg",
+    "stroke-counts.json",
+    "reports/kh-parts.json"
+  ],
+  "scripts": {
+    "build:data": "node build/build-data.mjs",
+    "build:site": "node build/build-site.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "prettier": "^3.5.2"
+  }
+}

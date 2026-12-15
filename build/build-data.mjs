@@ -1,0 +1,243 @@
+/**
+ * Builds the data: every kanji's glyph graph, one file per kanji in data/,
+ * plus the KH parts report and its review page.
+ *
+ *   node build/build-data.mjs
+ *
+ * Reads raw-data/ (see raw-data/external/README.md and
+ * raw-data/kh-parts/README.md). Writes:
+ *
+ *   data/<code>.json           one kanji's graph, <code> its 5-digit hex
+ *                              code point (国 → 056fd.json)
+ *   stroke-counts.json         each kanji's stroke count: KanjiVG's drawing
+ *   reports/kh-parts.json      KH parts per kanji, one line each
+ *   output/kh-parts-review.html  the review page (not committed)
+ *
+ * The kanji are the Kanji Heatmap Data release's list
+ * (raw-data/external/filtered_kanji.json). Only the review page reads part
+ * names, from the demo's example file (demo-data/user-example-inputs.json):
+ * no data file depends on them.
+ *
+ * A data file is { t, a, b? }:
+ *
+ *   t  the kanji's stroke types in stroke order, one character per stroke
+ *   a  Type I: a part may wrap around other parts (国 = 囗 + 玉)
+ *   b  Type II: only strokes written in a row (国 = 冂 + 玉 + 一); left out
+ *      when it is the same as a
+ *
+ * A part is [character, wraps, kids]: character 0 when the part has no name,
+ * wraps 1 when it wraps around the part after it (KanjiVG draws it in two
+ * pieces). A kid is a part, or a single stroke as its index (0 is the first
+ * stroke).
+ *
+ * Check printed at the end: the gold set (raw-data/glyph-graph/ours.json
+ * "gold", kanji whose top parts we picked by hand).
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildKhParts, readKhPartsSources } from "./kh-parts.mjs";
+import { renderKhPartsReview } from "./kh-parts-review.mjs";
+import { buildGlyphGraph, readGlyphGraphSources } from "./glyph-graph.mjs";
+import { makeWritingOrder } from "./kh-order.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const RAW_DIR = path.join(ROOT, "raw-data");
+const DATA_DIR = path.join(ROOT, "data");
+const REPORT_PATH = path.join(ROOT, "reports", "kh-parts.json");
+const COUNTS_PATH = path.join(ROOT, "stroke-counts.json");
+const REVIEW_PATH = path.join(ROOT, "output", "kh-parts-review.html");
+const EXAMPLE_INPUTS_PATH = path.join(
+  ROOT,
+  "demo-data",
+  "user-example-inputs.json"
+);
+
+const readRaw = (...parts) =>
+  JSON.parse(fs.readFileSync(path.join(RAW_DIR, ...parts), "utf8"));
+
+const kanjiList = readRaw("external", "filtered_kanji.json");
+const graphSources = readGlyphGraphSources(RAW_DIR);
+// The stroke count is KanjiVG's: the drawing the app shows (user,
+// 2026-12-15). Every kanji in the list has a KanjiVG drawing.
+const strokesOfKanji = (kanji) => graphSources.paths[kanji].length;
+
+const problems = [];
+
+// ---------------------------------------------------------------------------
+// KH parts
+// ---------------------------------------------------------------------------
+
+const khSources = readKhPartsSources(RAW_DIR);
+const khParts = buildKhParts({
+  kanjiList,
+  strokesOfKanji,
+  ...khSources,
+});
+problems.push(...khParts.problems);
+if (khParts.report.needsOverride.length > 0) {
+  console.warn(
+    `kh-parts: ${khParts.report.needsOverride.length} kanji with 7+ strokes need an override: ${khParts.report.needsOverride.join(" ")}`
+  );
+}
+const failingOverrides = Object.keys(khParts.report.overridesFailingCheck);
+if (failingOverrides.length > 0) {
+  console.warn(
+    `kh-parts: overrides whose strokes don't add up: ${failingOverrides.join(" ")}`
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Glyph graph
+// ---------------------------------------------------------------------------
+
+const graphOurs = readRaw("glyph-graph", "ours.json");
+const glyphGraph = buildGlyphGraph({
+  kanjiList,
+  kanjivg: khSources.kanjivg,
+  ...graphSources,
+  kh: khParts.helpers,
+  ours: graphOurs,
+});
+glyphGraph.problems.forEach((problem) => console.warn(problem));
+
+const fileOf = (kanji) =>
+  `${kanji.codePointAt(0).toString(16).padStart(5, "0")}.json`;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/** A graph in the data file's shape (see the top of this file). */
+const compact = (kanji, { a, b }) => {
+  const types = [];
+  const walk = (node) => {
+    if (node.k == null) types[node.s[0]] = node.t;
+    else node.k.forEach(walk);
+  };
+  walk(a);
+  if (
+    [...types.join("")].length !== types.length ||
+    types.length !== strokesOfKanji(kanji)
+  ) {
+    problems.push(`glyph-graph: ${kanji} is missing a stroke or its type`);
+  }
+  const encode = (node) =>
+    node.k == null
+      ? node.s[0]
+      : [node.n ?? 0, node.w ? 1 : 0, node.k.map(encode)];
+  const out = { t: types.join(""), a: encode(a) };
+  if (b != null && !same(a, b)) out.b = encode(b);
+  return out;
+};
+
+fs.mkdirSync(DATA_DIR, { recursive: true });
+const written = new Set();
+const dataFiles = {};
+for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
+  const file = fileOf(kanji);
+  written.add(file);
+  dataFiles[kanji] = compact(kanji, graph);
+  fs.writeFileSync(
+    path.join(DATA_DIR, file),
+    `${JSON.stringify(dataFiles[kanji])}\n`
+  );
+}
+// A kanji no longer built loses its file.
+for (const file of fs.readdirSync(DATA_DIR)) {
+  if (file.endsWith(".json") && !written.has(file)) {
+    fs.rmSync(path.join(DATA_DIR, file));
+  }
+}
+console.log(`data/: ${written.size} kanji`);
+
+// { kanji: strokes }, in the list's order, one line per kanji.
+fs.writeFileSync(
+  COUNTS_PATH,
+  `{\n${kanjiList
+    .map((kanji) => `  ${JSON.stringify(kanji)}: ${strokesOfKanji(kanji)}`)
+    .join(",\n")}\n}\n`
+);
+
+// ---------------------------------------------------------------------------
+// KH parts in writing order, proved on the graph (build/kh-order.mjs)
+// ---------------------------------------------------------------------------
+
+{
+  const writingOrder = makeWritingOrder({
+    graphs: dataFiles,
+    kanjivg: khSources.kanjivg,
+    ours: khSources.ours,
+    canon: khParts.helpers.canon,
+    strokes: khParts.helpers.strokes,
+  });
+  const notProved = [];
+  const byStrokeKinds = [];
+  const partial = [];
+  for (const [kanji, entry] of Object.entries(khParts.report.kanji)) {
+    if (entry.parts.length < 2) continue;
+    const found = writingOrder(kanji, entry.parts);
+    if (found == null) {
+      notProved.push(kanji);
+      continue;
+    }
+    if (found.sure === "kinds") byStrokeKinds.push(kanji);
+    if (found.sure === "partial") partial.push(kanji);
+    entry.parts = found.parts;
+  }
+  Object.assign(khParts.report, {
+    orderNotProved: notProved,
+    orderByStrokeKinds: byStrokeKinds,
+    orderPartsLeaveStrokesOut: partial,
+  });
+  console.log(
+    `KH parts order: ${notProved.length} kanji the graph can't place, ${byStrokeKinds.length} placed by stroke kinds, ${partial.length} whose parts leave strokes out`
+  );
+}
+
+// One line per kanji, so a change to the rules shows as a readable diff:
+// "場": ["agreement", ["土", "旦", "勿"], "kv"].
+{
+  const { kanji: perKanji, ...head } = khParts.report;
+  const lines = Object.entries(perKanji).map(
+    ([kanji, { how, parts, from }]) =>
+      `    ${JSON.stringify(kanji)}: ${JSON.stringify([how, parts, from])}`
+  );
+  const headJson = JSON.stringify(head, null, 2).slice(0, -2);
+  fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
+  fs.writeFileSync(
+    REPORT_PATH,
+    `${headJson},\n  "kanji": {\n${lines.join(",\n")}\n  }\n}\n`
+  );
+}
+
+{
+  const { keywords } = JSON.parse(fs.readFileSync(EXAMPLE_INPUTS_PATH, "utf8"));
+  fs.mkdirSync(path.dirname(REVIEW_PATH), { recursive: true });
+  fs.writeFileSync(
+    REVIEW_PATH,
+    renderKhPartsReview({
+      report: khParts.report,
+      strokesOf: strokesOfKanji,
+      keywordOf: (char) => keywords[char],
+      notes: readRaw("kh-parts", "review-notes.json").notes,
+    })
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Checks
+// ---------------------------------------------------------------------------
+
+// A top part as the gold set writes it: its character, 一 for a horizontal
+// stroke, · for any other single stroke, □ for a part with no name.
+const topName = (node) =>
+  node.k != null ? (node.n ?? "□") : node.t === "㇐" ? "一" : "·";
+const gold = Object.entries(graphOurs.gold ?? {}).map(([kanji, want]) => {
+  const got = glyphGraph.graphs[kanji]?.a.k?.map(topName) ?? [];
+  return same(got, want) ? `${kanji} ✓` : `${kanji} ✗ ${got.join(" ")}`;
+});
+console.log(`gold: ${gold.join(" | ")}`);
+
+if (problems.length > 0) {
+  problems.forEach((problem) => console.error(problem));
+  process.exit(1);
+}

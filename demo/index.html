@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>kanji-glyph-graph</title>
+    <meta
+      name="description"
+      content="Each kanji as a tree of its parts, in the order you write it: a demo of the kanji-glyph-graph component for 2,426 kanji."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <div class="page">
+      <div>
+        <h1>kanji-glyph-graph</h1>
+        <p class="lede" id="count">Loading the kanji…</p>
+        <form id="find">
+          <input
+            id="q"
+            type="search"
+            placeholder="Paste a kanji"
+            autocomplete="off"
+            aria-label="Kanji or keyword"
+          />
+        </form>
+        <div id="chips" class="chips"></div>
+        <div id="hits" class="chips"></div>
+        <div id="controls"></div>
+        <div id="gg" aria-live="polite"><p id="loading">Loading…</p></div>
+      </div>
+      <div class="aside">
+        <div class="card">
+          <h2>Try it</h2>
+          <div class="opts" id="opts"></div>
+          <p class="note">
+            The bar above the graph is the app's, not the package's: the cog
+            opens what to show and the sizes.
+          </p>
+        </div>
+        <div class="card">
+          <h2>How the app would call it</h2>
+          <pre id="code"></pre>
+        </div>
+        <div class="card">
+          <h2>Props and data</h2>
+          <p class="note">
+            In the
+            <a href="https://github.com/PikaPikaGems/kanji-glyph-graph#use-it"
+              >README</a
+            >, with how to install it.
+          </p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

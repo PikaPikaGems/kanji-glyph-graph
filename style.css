@@ -1,0 +1,616 @@
+/* kanji-glyph-graph: the component's styles. Every class starts with gg-.
+
+   Colours and sizes are CSS variables. Set any of them on the element you
+   render into, or on any parent, to restyle it:
+
+   --gg-surface      the component's background
+   --gg-well         a tile's background
+   --gg-ink          strokes and text
+   --gg-muted        quieter text: stroke numbers, single strokes' labels
+   --gg-line         borders and the lines between parts
+   --gg-accent       the kanji's label bar, selection, lit strokes
+   --gg-accent-ink   text on --gg-accent
+   --gg-dim          strokes outside the selected part
+   --gg-root-size    the kanji's tile (136px)
+   --gg-part-size    a part's tile (72px)
+   --gg-stroke-size  a single stroke's tile (44px)
+   --gg-tile-border-color, --gg-tile-border-width
+                     a tile's border, e.g. set by getKanjiPartClassName's class
+
+   The defaults follow the system's light or dark setting. */
+
+:where(:root) {
+  --gg-surface: #fff;
+  --gg-well: #f2f2f2;
+  --gg-ink: #111;
+  --gg-muted: #5f5f5f;
+  --gg-accent: #111;
+  --gg-accent-ink: #fff;
+  --gg-line: #b5b5b5;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root) {
+    --gg-surface: #29221f;
+    --gg-well: #342b27;
+    --gg-ink: #f3e9e3;
+    --gg-muted: #b3a49b;
+    --gg-accent: #f0b09a;
+    --gg-accent-ink: #2a1c17;
+    --gg-line: #6b5a52;
+  }
+}
+
+.gg {
+  background: var(--gg-surface);
+  border-radius: 18px;
+  padding: 20px;
+}
+.gg button:focus-visible {
+  outline: 2px solid var(--gg-accent);
+  outline-offset: 2px;
+}
+/* Motion: a new kanji or layout fades in. When parts open or close,
+   parts that appear fade in, parts that move slide to their new
+   place, parts that close fade out where they were, and lit
+   strokes ease. */
+.gg {
+  position: relative;
+}
+.gg-fade,
+.gg-new {
+  animation: gg-in 0.28s ease-out both;
+}
+/* A part that moved slides from its old place to its new one */
+.gg-moved {
+  animation: gg-move 0.32s ease-out both;
+}
+@keyframes gg-move {
+  from {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+.gg .gg-gone {
+  pointer-events: none;
+  animation: gg-out 0.2s ease-in forwards;
+}
+@keyframes gg-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes gg-out {
+  to {
+    opacity: 0;
+  }
+}
+.gg svg.gg-glyph path,
+.gg svg.gg-glyph text {
+  transition:
+    stroke 0.25s,
+    fill 0.25s;
+}
+.gg-item,
+.gg-tile,
+.gg-node.gg-top::after {
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    fill 0.2s,
+    stroke 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gg-fade,
+  .gg-new,
+  .gg-moved,
+  .gg-relined li::before,
+  .gg-relined li::after,
+  .gg-relined ul ul::before {
+    animation: none;
+  }
+  .gg svg.gg-glyph path,
+  .gg svg.gg-glyph text,
+  .gg-item,
+  .gg-tile,
+  .gg-node.gg-top::after {
+    transition: none;
+  }
+}
+.gg-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+/* Drawn strokes, in every layout */
+.gg svg.gg-glyph path {
+  fill: none;
+  stroke: var(--gg-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.gg svg.gg-glyph[data-lit] path {
+  /* By default, ink mixed into the well, so dimmed strokes stay readable
+     on any tile */
+  stroke: var(--gg-dim, color-mix(in srgb, var(--gg-ink) 36%, var(--gg-well)));
+}
+.gg svg.gg-glyph[data-lit] path.on {
+  stroke: var(--gg-accent);
+}
+.gg svg.gg-glyph text {
+  font-size: 7.5px;
+  fill: var(--gg-muted);
+  font-family: system-ui, sans-serif;
+}
+.gg svg.gg-glyph[data-lit] text.on {
+  fill: var(--gg-accent);
+  font-weight: 700;
+}
+/* One badge per node: character, name, strokes, * if it wraps, then
+   "+2" or "−" at its end when the part has parts of its own. */
+.gg-badge {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 12px;
+  position: relative;
+  background: var(--gg-ink);
+  color: var(--gg-surface);
+  box-shadow: 0 0 0 2px var(--gg-surface);
+  font-size: 13px;
+  line-height: 1.45;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.gg-info {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 5px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.gg-badge b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.gg-badge small {
+  /* A stroke range ("#1–14") never breaks across lines */
+  white-space: nowrap;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--gg-surface) 68%, var(--gg-ink));
+}
+.gg-info i {
+  font-style: normal;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--gg-accent) 55%, var(--gg-surface));
+}
+/* An unnamed group: "group" is a description, not a name, so its
+   badge has a muted dotted outline and italic text. */
+[data-kind="group"] .gg-badge {
+  background: var(--gg-surface);
+  color: var(--gg-muted);
+  box-shadow: 0 0 0 2px var(--gg-surface);
+  outline: 1.5px dotted color-mix(in srgb, var(--gg-line) 80%, transparent);
+  outline-offset: -1.5px;
+}
+[data-kind="group"] .gg-info > span {
+  font-style: italic;
+}
+[data-kind="group"] .gg-badge small {
+  color: var(--gg-muted);
+}
+/* Leaves (single strokes): an outline pill like a group's, with a
+   fainter border and upright text */
+[data-kind="stroke"] .gg-badge {
+  background: var(--gg-surface);
+  color: var(--gg-muted);
+  box-shadow:
+    0 0 0 2px var(--gg-surface),
+    inset 0 0 0 1px color-mix(in srgb, var(--gg-line) 55%, transparent);
+}
+[data-kind="stroke"] .gg-badge small {
+  color: var(--gg-muted);
+}
+/* "+2" / "−": the end of the badge, after a thin line */
+.gg-more {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  padding: 0 9px 0 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: inherit;
+  transition: background-color 0.2s;
+}
+.gg-info + .gg-more {
+  border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 0 12px 12px 0;
+}
+.gg-more:hover {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+/* The part's types ("K R C"), floating under the badge: one button */
+.gg-types {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, 4px);
+  display: inline-flex;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: var(--gg-surface);
+  box-shadow: inset 0 0 0 1px var(--gg-line);
+  color: var(--gg-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+  /* Above the lines and the next row, so it can always be tapped */
+  z-index: 1;
+}
+.gg-types:hover {
+  background: var(--gg-well);
+}
+/* A bigger target for a finger than what is drawn */
+.gg-types::after {
+  content: "";
+  position: absolute;
+  inset: -4px -6px;
+}
+.gg-more::after {
+  content: "";
+  position: absolute;
+  inset: -8px -8px -8px 0;
+}
+
+/* ---- Layout: list ---- */
+/* The kanji on top: the same node as in the tree and bubbles */
+.gg-head {
+  display: flex;
+}
+.gg-tree {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.gg-row {
+  display: flex;
+  align-items: stretch;
+  min-height: 64px;
+}
+.gg-guide {
+  width: 24px;
+  flex: none;
+  position: relative;
+}
+.gg-guide[data-g="pipe"]::before,
+.gg-guide[data-g="tee"]::before,
+.gg-guide[data-g="elbow"]::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--gg-line);
+}
+.gg-guide[data-g="elbow"]::before {
+  bottom: 50%;
+}
+.gg-guide[data-g="tee"]::after,
+.gg-guide[data-g="elbow"]::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 13px;
+  border-top: 1px dashed var(--gg-line);
+}
+.gg-item .gg-badge {
+  margin: 0 auto 0 -20px;
+}
+[data-kind="stroke"] .gg-item .gg-badge {
+  margin-left: -14px;
+}
+.gg-item {
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  padding: 8px 10px;
+  margin: 2px 0;
+  border-radius: 14px;
+}
+.gg-item:hover {
+  background: var(--gg-well);
+}
+/* The tile is the part's button */
+.gg-tile {
+  appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  width: calc(var(--gg-part-size, 72px) * 0.66);
+  height: calc(var(--gg-part-size, 72px) * 0.66);
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gg-well);
+  /* An app's class from getKanjiPartClassName sets these two */
+  border: var(--gg-tile-border-width, 1px) solid
+    var(--gg-tile-border-color, var(--gg-line));
+}
+/* Focus sits outside the selection ring */
+.gg .gg-tile:focus-visible {
+  outline-offset: 6px;
+}
+.gg-tile svg {
+  width: 62%;
+  height: 62%;
+  overflow: visible;
+}
+[data-kind="group"] .gg-tile {
+  border-radius: 14px;
+  border-style: dashed;
+}
+/* Leaves (single strokes): a muted dotted border */
+[data-kind="stroke"] .gg-tile {
+  width: calc(var(--gg-stroke-size, 44px) * 0.8);
+  height: calc(var(--gg-stroke-size, 44px) * 0.8);
+  border: 1.5px dotted color-mix(in srgb, var(--gg-line) 70%, transparent);
+}
+/* ---- Layout: tree (top-down) ---- */
+.gg-org ul {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 24px 0 0;
+  position: relative;
+}
+/* With part types shown, every node keeps room under its badge for
+   them, so the lines start below the label instead of running
+   through it, and the rows stay level. */
+.gg-org:has(.gg-types) .gg-node {
+  padding-bottom: 24px;
+}
+.gg-org > ul {
+  padding-top: 0;
+  width: max-content;
+  min-width: 100%;
+}
+.gg-org li {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 24px 8px 0;
+}
+.gg-org li::before,
+.gg-org li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 50%;
+  height: 24px;
+  border-top: 1px dashed var(--gg-line);
+}
+.gg-org li::after {
+  right: auto;
+  left: 50%;
+  border-left: 1px dashed var(--gg-line);
+}
+.gg-org li:only-child::before,
+.gg-org li:only-child::after {
+  display: none;
+}
+.gg-org li:only-child {
+  padding-top: 0;
+}
+.gg-org li:first-child::before,
+.gg-org li:last-child::after {
+  border: 0;
+}
+.gg-org li:last-child::before {
+  border-right: 1px dashed var(--gg-line);
+  border-radius: 0 10px 0 0;
+}
+.gg-org li:first-child::after {
+  border-radius: 10px 0 0 0;
+}
+.gg-org ul ul::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 24px;
+  border-left: 1px dashed var(--gg-line);
+}
+.gg-org > ul > li {
+  padding-top: 0;
+}
+/* After parts move, the lines fade back in at their new places */
+.gg-relined li::before,
+.gg-relined li::after,
+.gg-relined ul ul::before {
+  animation: gg-in 0.2s ease-out 0.16s both;
+}
+.gg-org > ul > li::before,
+.gg-org > ul > li::after {
+  display: none;
+}
+.gg-node {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+  max-width: max(240px, var(--gg-root-size, 136px));
+  text-align: center;
+}
+.gg-node .gg-tile {
+  width: var(--gg-part-size, 72px);
+  height: var(--gg-part-size, 72px);
+}
+.gg-node .gg-badge {
+  margin-top: -12px;
+  white-space: nowrap;
+}
+.gg-node .gg-info {
+  flex-wrap: nowrap;
+}
+.gg-node[data-kind="stroke"] .gg-badge {
+  margin-top: -8px;
+}
+.gg-node .gg-tile svg {
+  width: 58%;
+  height: 58%;
+}
+.gg-node[data-kind="stroke"] .gg-tile {
+  width: var(--gg-stroke-size, 44px);
+  height: var(--gg-stroke-size, 44px);
+}
+/* The root (the kanji): bigger and square, with an accent tint. Its
+   border is the parts' line, around the tile and its bar. */
+.gg-node.gg-top .gg-tile {
+  width: var(--gg-root-size, 136px);
+  height: var(--gg-root-size, 136px);
+  border-radius: 22%;
+  background: color-mix(in srgb, var(--gg-accent) 14%, var(--gg-well));
+  border: var(--gg-tile-border-width, 1px) solid
+    var(--gg-tile-border-color, var(--gg-line));
+  box-shadow: none;
+}
+.gg-node.gg-top .gg-tile svg {
+  width: 68%;
+  height: 68%;
+}
+/* The root's label is the footer of its tile: an accent bar with
+   bigger text than the parts' badges. */
+.gg-node.gg-top {
+  gap: 0;
+}
+.gg-node.gg-top .gg-tile:has(+ .gg-badge) {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.gg-node.gg-top .gg-badge {
+  display: block;
+  box-sizing: border-box;
+  border: 1px solid var(--gg-line);
+  border-top: 0;
+  width: var(--gg-root-size, 136px);
+  margin-top: 0;
+  text-align: center;
+  white-space: normal;
+  border-radius: 0 0 calc(var(--gg-root-size, 136px) * 0.22)
+    calc(var(--gg-root-size, 136px) * 0.22);
+  background: var(--gg-accent);
+  color: var(--gg-accent-ink);
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.gg-node.gg-top .gg-info {
+  display: block;
+  padding: 5px 10px 7px;
+}
+.gg-node.gg-top .gg-info > * {
+  margin: 0 2px;
+}
+.gg-node.gg-top .gg-badge b {
+  font-size: 17px;
+}
+.gg-node.gg-top .gg-badge small {
+  /* Its own box, so it can move to the next line whole */
+  display: inline-block;
+  color: inherit;
+  opacity: 0.75;
+  font-size: 13px;
+  font-weight: 400;
+}
+.gg-node .gg-tile:hover,
+.gg-node:has(.gg-info:hover) .gg-tile {
+  background: color-mix(in srgb, var(--gg-accent) 10%, var(--gg-well));
+}
+/* The root's ring goes around its tile and bar together: this box
+   covers both and takes the same ring, with the same transition. In
+   bubbles the node stays absolute (that rule comes later). */
+.gg-node.gg-top {
+  position: relative;
+}
+.gg-node.gg-top::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: calc(var(--gg-root-size, 136px) * 0.22);
+  pointer-events: none;
+}
+/* Selected: a ring around the tile with a small gap, so the tile
+   keeps its own border; the badge stays as it is. */
+.gg-tile[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--gg-accent) 8%, var(--gg-well));
+}
+.gg-tile[aria-pressed="true"],
+.gg-node.gg-top:has(> .gg-tile[aria-pressed="true"])::after {
+  box-shadow:
+    0 0 0 2px var(--gg-surface),
+    0 0 0 4px var(--gg-accent);
+}
+/* ---- Layout: bubbles: the tree's nodes, placed in rings ---- */
+.gg-bub {
+  position: relative;
+  margin: 0 auto;
+}
+.gg-bub .gg-node {
+  position: absolute;
+}
+.gg-orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.gg-orbit {
+  fill: none;
+  stroke: var(--gg-line);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-dasharray: 0 7;
+  opacity: 0.5;
+}
+/* Lines between parts: dashed like the tree's */
+.gg-edge {
+  position: absolute;
+  height: 0;
+  border-top: 1px dashed var(--gg-line);
+  transform-origin: 0 0;
+}
+
+@media (max-width: 380px) {
+  .gg {
+    padding: 14px 10px;
+  }
+}

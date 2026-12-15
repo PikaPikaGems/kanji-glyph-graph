@@ -1,0 +1,396 @@
+{
+  "strokes": {
+    "辶": 4,
+    "牙": 5,
+    "舛": 7,
+    "丂": 2,
+    "开": 4,
+    "𠃊": 1,
+    "⺈": 2,
+    "⺀": 2,
+    "丬": 3,
+    "粦": 13,
+    "㐄": 4,
+    "丩": 3,
+    "堇": 10,
+    "𧘇*": 3
+  },
+  "strokeChars": {
+    "㇐": "一",
+    "㇑": "丨",
+    "㇒": "丿",
+    "㇔": "丶",
+    "㇚": "亅",
+    "㇕": "𠃍",
+    "㇄": "𠃊",
+    "㇗": "𠃊",
+    "㇟": "乚",
+    "㇇": "乛",
+    "㇖": "乛",
+    "㇙": "レ",
+    "㇓": "丿",
+    "㇜": "く",
+    "㇞": "㇉"
+  },
+  "overrides": {
+    "楽": ["白", "冫", "丿", "丶", "木"],
+    "車": ["一", "日", "十"],
+    "粛": ["⺕", "米", "丿", "丨"],
+    "龍": ["立", "月", "一", "㇉", "一", "乚", "三"],
+    "懐": ["忄", "十", "罒", "衣"],
+    "冬": ["夂", "冫"],
+    "傷": ["亻", "𠂉", "旦", "勿"],
+    "弟": ["丷", "弔", "丿"],
+    "成": ["丿", "㇆", "戈"],
+    "缶": ["午", "凵"],
+    "丞": ["了", "水", "一"],
+    "巨": ["匚", "コ"],
+    "追": ["丿", "㠯", "⻌"],
+    "師": ["丿", "㠯", "一", "巾"],
+    "帥": ["丿", "㠯", "巾"],
+    "阜": ["丿", "㠯", "十"],
+    "脈": ["月", "𠂢"],
+    "派": ["氵", "𠂢"],
+    "戴": ["十", "戈", "異"],
+    "善": ["羊", "䒑", "口"],
+    "卸": ["午", "止", "卩"],
+    "黎": ["禾", "勹", "丿", "人", "氺"],
+    "旅": ["方", "𠂉", "亻", "人"],
+    "歳": ["止", "戌", "小"],
+    "繭": ["艹", "巾", "糸", "虫"],
+    "爾": ["一", "八", "巾", "爻"],
+    "兼": ["䒑", "⺕", "丨", "八"],
+    "果": [
+      "田",
+      "木"
+    ],
+    "重": ["千", "日", "二"],
+    "制": [
+      "牛",
+      "巾",
+      "刂"
+    ],
+    "我": [
+      "手",
+      "戈"
+    ],
+    "産": [
+      "立",
+      "丿",
+      "生"
+    ],
+    "彦": [
+      "立",
+      "丿",
+      "彡"
+    ],
+    "業": [
+      "业",
+      "羊",
+      "木"
+    ],
+    "身": ["丿", "月", "㇀", "丿"],
+    "倉": [
+      "人",
+      "戸",
+      "口"
+    ],
+    "無": [
+      "𠂉",
+      "卌",
+      "一",
+      "灬"
+    ],
+    "臣": ["丨", "一", "𠃍", "工"],
+    "飛": ["乙", "丿", "丶", "升"],
+    "非": [
+      "丨",
+      "三"
+    ],
+    "展": ["尸", "廾", "一", "𧘇*"],
+    "長": ["丨", "三", "一", "𧘇*"],
+    "辰": ["厂", "二", "𧘇*"],
+    "畏": ["田", "一", "𧘇*"],
+    "段": ["丿", "丨", "三", "殳"],
+    "骨": [
+      "冎",
+      "月"
+    ],
+    "垂": [
+      "千",
+      "卄",
+      "土"
+    ],
+    "憲": [
+      "宀",
+      "龶",
+      "罒",
+      "心"
+    ],
+    "遣": [
+      "中",
+      "一",
+      "㠯",
+      "⻌"
+    ],
+    "為": ["丶", "勹", "𠃍", "𠃍", "灬"],
+    "鹿": ["广", "𠃍", "丨", "丨", "一", "比"],
+    "華": [
+      "艹",
+      "一",
+      "二",
+      "丨"
+    ],
+    "慶": ["广", "𠃍", "丨", "丨", "一", "乛", "心", "夂"],
+    "象": ["𠂊", "冂", "丨", "豕"],
+    "毅": [
+      "立",
+      "豕",
+      "殳"
+    ],
+    "挿": [
+      "扌",
+      "千",
+      "日"
+    ],
+    "甫": [
+      "十",
+      "用",
+      "丶"
+    ],
+    "熙": [
+      "臣",
+      "巳",
+      "灬"
+    ],
+    "菫": [
+      "艹",
+      "一",
+      "口",
+      "王"
+    ],
+    "捷": [
+      "扌",
+      "一",
+      "⺕",
+      "龰"
+    ],
+    "寒": ["宀", "井", "一", "八", "冫"],
+    "塞": ["宀", "井", "一", "八", "土"],
+    "頬": [
+      "夫",
+      "丷",
+      "頁"
+    ],
+    "卿": [
+      "卯",
+      "艮"
+    ],
+    "烏": ["丿", "口", "一", "㇆", "灬"],
+    "以": [
+      "レ",
+      "丶",
+      "人"
+    ],
+    "状": [
+      "丬",
+      "犬"
+    ],
+    "将": [
+      "丬",
+      "⺤",
+      "寸"
+    ],
+    "壮": [
+      "丬",
+      "士"
+    ],
+    "出": [
+      "山",
+      "凵"
+    ],
+    "北": [
+      "丬",
+      "匕"
+    ],
+    "威": [
+      "戌",
+      "女"
+    ],
+    "蔵": [
+      "艹",
+      "戊",
+      "臣"
+    ],
+    "喪": ["十", "口", "口", "一", "𧘇*"],
+    "眉": [
+      "尸",
+      "丶",
+      "目"
+    ],
+    "酉": [
+      "西",
+      "一"
+    ]
+  },
+  "sameStrokes": {
+    "㇏": "㇔"
+  },
+  "strokeKinds": {
+    "horizontal": "㇐㇀",
+    "left sweep": "㇒㇓",
+    "down or dot": "㇑㇚㇔㇏㇝"
+  },
+  "displayAs": {
+    "乂": "メ",
+    "㐅": "メ",
+    "𠂊": "ク",
+    "⺈": "ク",
+    "𠂇": "ナ",
+    "龹": "𠔉",
+    "卄": "艹",
+    "𠃌": "㇆",
+    "⺦": "丬",
+    "丿": "ノ",
+    "⺕": "ヨ"
+  },
+  "formsByStrokes": {
+    "冫": {
+      "㇔㇀": "冫",
+      "㇔㇔": "⺀",
+      "apart": "丶"
+    }
+  },
+  "formsInKanji": {
+    "why": "人 drawn as a roof shows as 𠆢 \"person roof\" (user, 2026-12-14). 傘 keeps its parts in kept-parts.json: its roof is 𠆢, the four small ones are 人. 勹 shows as ク (𠂊) where its second stroke is ク's, not 勹's hooked corner (user, 2026-12-14).",
+    "forms": {
+      "人": { "𠆢": "金食会茶全倉余介舎企珍診幹谷" },
+      "勹": { "𠂊": "色角象危免衡欠" }
+    }
+  },
+  "splitPieces": {
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14). 尤 (user, 2026-12-15): not shipped as a part, and not the same as 尢; 就 and 稽 show it as 尢 丶 (尢's 3 strokes, then the dot, written last).",
+    "pieces": {
+      "亼": ["𠆢", "一"],
+      "关": ["丷", "天"],
+      "卆": ["九", "十"],
+      "戊": ["丿", "戈"],
+      "蒦": ["艹", "隹", "又"],
+      "厷": ["ナ", "厶"],
+      "并": ["丷", "开"],
+      "㐬": ["亠", "厶", "川"],
+      "䍃": ["⺤", "缶"],
+      "爰": ["⺤", "一", "友"],
+      "壴": ["士", "豆"],
+      "戠": ["音", "戈"],
+      "尹": ["⺕", "丿"],
+      "夬": ["𠃍", "大"],
+      "巷": ["共", "己"],
+      "洛": ["氵", "各"],
+      "劦": ["力"],
+      "埶": ["土", "儿", "丸"],
+      "匀": ["勹", "冫"],
+      "䏍": ["厶", "月"],
+      "朮": ["木", "丶"],
+      "乎": ["丿", "丷", "丁"],
+      "乇": ["丿", "七"],
+      "于": ["二", "亅"],
+      "昏": ["氏", "日"],
+      "戉": ["レ", "戈"],
+      "朿": ["木", "冂"],
+      "絜": ["龶", "刀", "糸"],
+      "尓": ["𠂉", "小"],
+      "夸": ["大", "二", "㇉"],
+      "彭": ["士", "豆", "彡"],
+      "駦": ["𠔉", "馬"],
+      "亚": ["一", "业"],
+      "忝": ["夭", "⺗"],
+      "愈": ["俞", "心"],
+      "乕": ["厂", "二", "巾"],
+      "屏": ["尸", "丷", "开"],
+      "戎": ["戈", "十"],
+      "卉": ["十", "廾"],
+      "稟": ["亠", "回", "禾"],
+      "巠": ["一", "巛", "工"],
+      "奄": ["大", "电"],
+      "咢": ["口", "二", "㇉"],
+      "尗": ["上", "小"],
+      "孛": ["十", "冖", "子"],
+      "夾": ["大", "人"],
+      "劵": ["𠔉", "力"],
+      "滕": ["月", "𠔉", "氺"],
+      "刖": ["月", "刂"],
+      "叧": ["口", "刀"],
+      "罙": ["冖", "儿", "木"],
+      "兴": ["⺍", "一", "八"],
+      "㒸": ["丷", "豕"],
+      "攸": ["亻", "丨", "攵"],
+      "亐": ["二", "㇉"],
+      "臤": ["臣", "又"],
+      "显": ["日", "业"],
+      "尌": ["士", "豆", "寸"],
+      "厉": ["厂", "万"],
+      "迶": ["有", "⻌"],
+      "甶": ["丿", "田"],
+      "卂": ["乙", "十"],
+      "戋": ["二", "戈"],
+      "肀": ["⺕", "丨"],
+      "烝": ["丞", "灬"],
+      "丅": ["一", "丨"],
+      "畄": ["⺍", "田"],
+      "矞": ["矛", "冏"],
+      "彖": ["彑", "豕"],
+      "戍": ["戌"],
+      "烕": ["戌", "火"],
+      "旁": ["立", "冖", "方"],
+      "丽": ["一", "冂", "丶"],
+      "粲": ["卜", "夕", "又", "米"],
+      "亟": ["二", "㇉", "口", "又"],
+      "曷": ["日", "勹", "人", "𠃊"],
+      "亍": ["二", "亅"],
+      "雍": ["亠", "乡", "隹"],
+      "廌": ["广", "𠃍", "丨", "一", "㇉", "灬"],
+      "睿": ["卜", "冖", "一", "人", "八", "目"],
+      "兪": ["入", "一", "月", "巜"],
+      "夅": ["夂", "㐄"],
+      "尤": ["尢", "丶"]
+    }
+  },
+  "strokePairs": {
+    "why": "Two loose single strokes written one right after the other show as the part they make together (user, 2026-12-14): a drop then a left sweep side by side is 丷 (立 半 米 平 幸 商 南 帝 益 金 釜). A left sweep then a drop is left alone: stacked in 率 塁 渋 摂 兆, far apart in 亦 赤.",
+    "pairs": { "㇔㇒": "丷" }
+  },
+  "overrideStrokeExceptions": {
+    "果": "田 and 木 share the middle stroke",
+    "制": "牛 and 巾 share the middle stroke",
+    "我": "手 and 戈 share a stroke",
+    "丞": "了 and 水 share the hook",
+    "卸": "午 and 止 share the vertical",
+    "巨": "its 匚 is written in 3 strokes, around コ",
+    "爾": "爻 is there twice; shows once",
+    "兼": "two 丨 go through ⺕; 丨 shows once",
+    "業": "业, 羊 and 木 share strokes",
+    "毅": "立 and 豕 share a stroke",
+    "甫": "十 and 用 share the vertical stroke",
+    "垂": "千, 卄 and 土 share strokes",
+    "倉": "戸 is drawn with an extra bar",
+    "飛": "丿 and 丶 are there twice; each shows once",
+    "非": "each side is 丨 and 三, drawn twice",
+    "骨": "冎 has no stroke count in our data",
+    "熙": "臣 is drawn with 8 strokes here",
+    "卿": "艮 is drawn with 7 strokes here",
+    "以": "レ is drawn with two strokes here"
+  },
+  "noParts": {
+    "門": "a basic shape: its two halves have no character of their own",
+    "羽": "a basic shape like 竹: its halves (习) are used nowhere else, and ㇆ 冫 tells a learner nothing (Round 2, 2026-12-14)"
+  },
+  "rareCharsSeen": {
+    "why": "CJK Extension B and later show as a box on many phones. Only these were checked and seen on a phone (2026-12); 𢆉 𠬶 𩾏 𥝢 were not. 𠆢 (person roof, added 2026-12-14) is a Japanese radical that Japanese system fonts have; not checked on a phone yet.",
+    "chars": "𠂉𢦏𠃊𠦝𠃍𠬝𦰩𠫓𧘇𠂤𠂢𠔉𦍌𦈢𠃌𠃑𩵋𠄎𠂎𡗗𠆢"
+  },
+  "khRareParts": {
+    "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. 𧘇 only as 𧘇*: 𧘇 without its left sweep, the bottom of 長 辰 畏 展 喪 (user, 2026-12-15). A kanji that needs another rare piece shows no parts. The graph does not use this list.",
+    "chars": "𠂉𦰩𠔉𠦝𠆢𠂢𧘇"
+  }
+}

@@ -2,7 +2,11 @@
 
 Data from outside sources, converted to JSON and never edited. KH parts
 (`build/kh-parts.mjs`, see `../kh-parts/README.md`) and the glyph graph
-(`build/glyph-graph.mjs`) read them.
+(`build/glyph-graph.mjs`) read the KanjiVG and Unihan files. The four parts
+lists (`hlorenzi`, `kanjium`, `scott`, `yagays`) are no longer read by KH parts
+or the graph (user, 2026-12-15); only the import scripts and the demo page's
+"C" badge (`scott.json`) still read them, until kanji-glyph-graph has its own
+list of characters to import.
 
 | File                  | What it is                                                                                                                                                                  | Source                                                                                                                                                                                                                                          | License                           |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |

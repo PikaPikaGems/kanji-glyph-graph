@@ -98,7 +98,9 @@ draw();
 [GPL-3.0](LICENSE), code and data.
 
 The data is adapted from these sources (parts chosen, checked against the
-strokes and combined into trees), with credit to each:
+strokes and combined into trees), with credit to each. KH parts are picked
+from KanjiVG; the parts lists below took part in the reviewed KH parts kept in
+`raw-data/kh-parts/kept-parts.json`:
 
 - [KanjiVG](https://kanjivg.tagaini.net/) by Ulrich Apel: stroke order,
   drawings and parts. CC BY-SA 3.0.

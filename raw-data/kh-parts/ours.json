@@ -13,7 +13,9 @@
     "㐄": 4,
     "丩": 3,
     "堇": 10,
-    "𧘇*": 3
+    "𧘇*": 3,
+    "戈*": 3,
+    "臣*": 8
   },
   "strokeChars": {
     "㇐": "一",
@@ -43,7 +45,7 @@
     "弟": ["丷", "弔", "丿"],
     "成": ["丿", "㇆", "戈"],
     "缶": ["午", "凵"],
-    "丞": ["了", "水", "一"],
+    "丞": ["乛", "水", "一"],
     "巨": ["匚", "コ"],
     "追": ["丿", "㠯", "⻌"],
     "師": ["丿", "㠯", "一", "巾"],
@@ -59,21 +61,11 @@
     "歳": ["止", "戌", "小"],
     "繭": ["艹", "巾", "糸", "虫"],
     "爾": ["一", "八", "巾", "爻"],
-    "兼": ["䒑", "⺕", "丨", "八"],
-    "果": [
-      "田",
-      "木"
-    ],
+    "兼": ["䒑", "⺕", "丨", "丨", "八"],
+    "果": ["日", "木"],
     "重": ["千", "日", "二"],
-    "制": [
-      "牛",
-      "巾",
-      "刂"
-    ],
-    "我": [
-      "手",
-      "戈"
-    ],
+    "制": ["牛", "冂", "刂"],
+    "我": ["手", "戈*"],
     "産": [
       "立",
       "丿",
@@ -84,17 +76,9 @@
       "丿",
       "彡"
     ],
-    "業": [
-      "业",
-      "羊",
-      "木"
-    ],
+    "業": ["业", "羊", "八"],
     "身": ["丿", "月", "㇀", "丿"],
-    "倉": [
-      "人",
-      "戸",
-      "口"
-    ],
+    "倉": ["人", "戸", "一", "口"],
     "無": [
       "𠂉",
       "卌",
@@ -116,11 +100,7 @@
       "冎",
       "月"
     ],
-    "垂": [
-      "千",
-      "卄",
-      "土"
-    ],
+    "垂": ["丿", "一", "卄", "土"],
     "憲": [
       "宀",
       "龶",
@@ -143,26 +123,14 @@
     ],
     "慶": ["广", "𠃍", "丨", "丨", "一", "乛", "心", "夂"],
     "象": ["𠂊", "冂", "丨", "豕"],
-    "毅": [
-      "立",
-      "豕",
-      "殳"
-    ],
+    "毅": ["亠", "丷", "豕", "殳"],
     "挿": [
       "扌",
       "千",
       "日"
     ],
-    "甫": [
-      "十",
-      "用",
-      "丶"
-    ],
-    "熙": [
-      "臣",
-      "巳",
-      "灬"
-    ],
+    "甫": ["十", "月", "丶"],
+    "熙": ["臣*", "巳", "灬"],
     "菫": [
       "艹",
       "一",
@@ -182,10 +150,7 @@
       "丷",
       "頁"
     ],
-    "卿": [
-      "卯",
-      "艮"
-    ],
+    "卿": ["卯", "白", "二"],
     "烏": ["丿", "口", "一", "㇆", "灬"],
     "以": [
       "レ",
@@ -361,25 +326,17 @@
     "pairs": { "㇔㇒": "丷" }
   },
   "overrideStrokeExceptions": {
-    "果": "田 and 木 share the middle stroke",
-    "制": "牛 and 巾 share the middle stroke",
-    "我": "手 and 戈 share a stroke",
-    "丞": "了 and 水 share the hook",
     "卸": "午 and 止 share the vertical",
-    "巨": "its 匚 is written in 3 strokes, around コ",
+    "巨": "its 匚 is written in 3 strokes, around コ: same shape, kept as 匚 コ (user, 2026-12-15, issue to revisit)",
     "爾": "爻 is there twice; shows once",
-    "兼": "two 丨 go through ⺕; 丨 shows once",
-    "業": "业, 羊 and 木 share strokes",
-    "毅": "立 and 豕 share a stroke",
-    "甫": "十 and 用 share the vertical stroke",
-    "垂": "千, 卄 and 土 share strokes",
-    "倉": "戸 is drawn with an extra bar",
     "飛": "丿 and 丶 are there twice; each shows once",
     "非": "each side is 丨 and 三, drawn twice",
     "骨": "冎 has no stroke count in our data",
-    "熙": "臣 is drawn with 8 strokes here",
-    "卿": "艮 is drawn with 7 strokes here",
-    "以": "レ is drawn with two strokes here"
+    "以": "レ is drawn with two strokes here: same shape, kept as レ (user, 2026-12-15)"
+  },
+  "overrideOrder": {
+    "why": "Overrides shown in the order they are written here, because the writing-order search can't see a part drawn around another one (user, 2026-12-15). 倉 is 𠆢 戸 一 口: 戸 (strokes 3, 4, 5, 7) around the extra bar (6), so 戸 comes before 一; the search would take the top bar as 一 and the next four strokes as 戸.",
+    "kanji": "倉"
   },
   "noParts": {
     "門": "a basic shape: its two halves have no character of their own",

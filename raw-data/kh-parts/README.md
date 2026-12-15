@@ -33,7 +33,7 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
 
 1. **Overrides and kept parts win** (`overrides`, `kept-parts.json`). An
    override must pass the stroke check (rule 3), or say why not in
-   `overrideStrokeExceptions` (果: 田 and 木 share the middle stroke). Until
+   `overrideStrokeExceptions` (巨: its 匚 is written in 3 strokes). Until
    KH parts ship, a failing one is a warning.
 2. **Candidates: every depth of KanjiVG's tree** (場: `土 昜`, `土 旦 勿`,
    `土 日 一 勿`). A KanjiVG piece only counts if it has as many strokes as
@@ -84,10 +84,12 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
      the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't), 丿 → ノ
      and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A part shown as kana
      keeps the strokes of the character it stands for.
-   - A `*` after a character is that character with a stroke left out, for
-     a shape that has no character of its own: `𧘇*` is 𧘇 without its left
-     sweep, the bottom of 長 辰 畏 展 喪 (user, 2026-12-15). It is listed in `known-parts.json` and its stroke
-     count is in `strokes`.
+   - A `*` after a character is that character drawn with a stroke more
+     or less, for a shape that has no character of its own (user,
+     2026-12-15): `𧘇*` is 𧘇 without its left sweep, the bottom of 長 辰 畏
+     展 喪; `戈*` is 戈 without its bar, which is 手's in 我; `臣*` is 臣
+     drawn with 8 strokes, in 熙. Each is listed in `known-parts.json` and
+     its stroke count is in `strokes`.
 6. **Parts learners know.** KH parts are what learners make mnemonics
    from, so they stay few and familiar: parts in the main CJK block, kana,
    single strokes (named by their stroke names: ㇆ "hooked corner"), and
@@ -125,7 +127,9 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
    is drawn elsewhere. A name counts only with the part's stroke count
    (KanjiVG names 5 of 粛's strokes 米). The parts must cover every stroke (two may share up
    to two: 哉's 土 and 戈 share the long 一). Overrides are written in this
-   order too. The report lists what the graph can't prove:
+   order too, except those in `overrideOrder`, which keep the order they
+   are written in: the search can't see a part drawn around another (倉
+   `𠆢 戸 一 口`: 戸 is drawn around the extra bar). The report lists what the graph can't prove:
    - `orderNotProved`: a part the graph doesn't have (西 `囗 兀`: the graph
      cuts 西 as 一 冂 儿 一). These keep KanjiVG's order and need a look.
    - `orderByStrokeKinds`: placed only by stroke kinds (良 `丶 艮`).
@@ -146,8 +150,9 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
   "formsInKanji": { "forms": { "人": { "𠆢": "金食会…" } } }, // rule 7
   "splitPieces": { "pieces": { "亼": ["𠆢", "一"] } }, // rule 7
   "strokePairs": { "pairs": { "㇔㇒": "丷" } }, // rule 7
-  "overrides": { "果": ["田", "木"] }, // the parts to show
-  "overrideStrokeExceptions": { "果": "田 and 木 share the middle stroke" },
+  "overrides": { "果": ["日", "木"] }, // the parts to show
+  "overrideStrokeExceptions": { "巨": "its 匚 is written in 3 strokes" },
+  "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "noParts": {
     "門": "a basic shape: its two halves have no character of their own",
   },
@@ -156,8 +161,12 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
 }
 ```
 
-An override replaces the algorithm for that kanji; use it for parts that
-share a stroke (果 `田 木`) or kanji KanjiVG doesn't break down well.
+An override replaces the algorithm for that kanji; use it for kanji
+KanjiVG doesn't break down well. Every stroke is in exactly one part (果
+`日 木`: 木's vertical runs up through 日, so the top looks like 田). A part
+may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 in
+重). A part drawn more than once is listed once per copy (兼 `䒑 ⺕ 丨 丨
+八`) and shows once.
 
 ## `kept-parts.json`
 
@@ -186,6 +195,9 @@ take it out of this file. A kanji is never in both this file and
   粦 in 隣 麟, 㐄 in 降, 丩 in 叫 糾, 堇 in 勤 謹. 僅 (堇 with 11) and 収 (丩
   with 2) draw them otherwise (issue #8).
 - `𧘇*` 3: 𧘇 (4) without its left sweep.
+- `戈*` 3: 戈 (4) without its bar (我).
+- `臣*` 8: 臣 (7) drawn with 8 strokes (熙). No other kanji draws 臣 this
+  way: the 14 others that have 臣 draw it with 7.
 
 The keywords for these shapes (メ "katakana me", 丶 "drop", ⻌ "movement wrap
 I", 辶 "movement wrap II") are in jp-misc-data's

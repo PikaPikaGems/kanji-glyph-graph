@@ -172,8 +172,10 @@ fs.writeFileSync(
   const notProved = [];
   const byStrokeKinds = [];
   const partial = [];
+  // Overrides in ours.json's overrideOrder keep the order they are written in.
+  const asWritten = new Set([...(khSources.ours.overrideOrder?.kanji ?? "")]);
   for (const [kanji, entry] of Object.entries(khParts.report.kanji)) {
-    if (entry.parts.length < 2) continue;
+    if (entry.parts.length < 2 || asWritten.has(kanji)) continue;
     const found = writingOrder(kanji, entry.parts);
     if (found == null) {
       notProved.push(kanji);

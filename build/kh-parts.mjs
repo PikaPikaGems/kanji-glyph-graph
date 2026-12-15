@@ -118,6 +118,9 @@ export const buildKhParts = ({
   const strokeChars = ours.strokeChars ?? {};
   const overrides = ours.overrides ?? {};
   const overrideExceptions = ours.overrideStrokeExceptions ?? {};
+  // Overrides shown in the order they are written in ours.json: the
+  // writing-order search can't see a part drawn around another one there.
+  const overrideOrder = new Set([...(ours.overrideOrder?.kanji ?? "")]);
   const noParts = ours.noParts ?? {};
   const sameStrokes = ours.sameStrokes ?? {};
   const displayAs = ours.displayAs ?? {};
@@ -933,7 +936,10 @@ export const buildKhParts = ({
     const decided = decideKh(kanji);
     // A first guess from KanjiVG; build/kh-order.mjs then proves the order
     // on the glyph graph.
-    const ordered = inWritingOrder(kanji, decided.parts);
+    const ordered =
+      overrides[kanji] != null && overrideOrder.has(kanji)
+        ? decided.parts
+        : inWritingOrder(kanji, decided.parts);
     const ruled = {
       ...decided,
       parts: finish(kanji, ordered ?? decided.parts),

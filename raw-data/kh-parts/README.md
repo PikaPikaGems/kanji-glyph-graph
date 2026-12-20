@@ -32,7 +32,8 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
 ## The rules
 
 1. **Overrides and kept parts win** (`overrides`, `kept-parts.json`). An
-   override must pass the stroke check (rule 3), or say why not in
+   override lists each copy of a repeated part (華 `艹 一 艹 干`). It must
+   pass the stroke check (rule 3), or say why not in
    `overrideStrokeExceptions` (巨: its 匚 is written in 3 strokes). Until
    KH parts ship, a failing one is a warning.
 2. **Candidates: every depth of KanjiVG's tree** (場: `土 昜`, `土 旦 勿`,
@@ -80,7 +81,9 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
      fonts.
    - `formsByStrokes`: the form a part takes by how KanjiVG draws it. Two
      dots are 冫 when drawn as a dot and a rising tick (冷 弱 兆), ⺀ when
-     drawn as two dots (冬 寒), and 丶 when KanjiVG draws them apart.
+     drawn as two dots (冬 寒), and 丶 when KanjiVG draws them apart. A
+     part KanjiVG names 八 but draws as a drop then a left sweep is 丷 (税
+     説 脱 鋭 閲 悦 尊 曽 猶 兼; user, 2026-12-20).
    - `displayAs`: a shape with no meaning of its own shows as the kana it
      looks like (乂 → メ, 𠂊 → ク, 𠂇 → ナ). Learners already know kana.
      It also holds the user's same-shape calls: 龹 → 𠔉 (券 巻 拳 騰 勝 藤
@@ -181,7 +184,7 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
 { "parts": { "三": ["一", "二"], "表": [] } }
 ```
 
-The KH parts of the kanji (192 now) as they were reviewed (Rounds 1–3, 2026-12) when
+The KH parts of the kanji (187 now) as they were reviewed (Rounds 1–3, 2026-12) when
 the outside lists still took part, for the kanji KanjiVG's cuts alone give
 other parts (user, 2026-12-15: worst case, keep them). Each shows exactly as
 listed, in that form and order; `[]` is no parts. A part written more than
@@ -207,6 +210,8 @@ take it out of this file. A kanji is never in both this file and
 - `戈*` 3: 戈 (4) without its bar (我).
 - `臣*` 8: 臣 (7) drawn with 8 strokes (熙). No other kanji draws 臣 this
   way: the 14 others that have 臣 draw it with 7.
+- `夕*` 4: 夕 (3) with one more dot, as on the left of 然 and 祭 (and so in 燃
+  察 際 擦). KanjiVG names it 月 (user, 2026-12-20).
 - `冎` 6: its count in 骨 (10 strokes, less 月's 4). KanjiVG has no drawing
   of it alone, and Unihan's 5 is the mainland form.
 

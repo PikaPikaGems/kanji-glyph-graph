@@ -16,6 +16,7 @@
     "𧘇*": 3,
     "戈*": 3,
     "臣*": 8,
+    "夕*": 4,
     "冎": 6
   },
   "strokeChars": {
@@ -58,7 +59,7 @@
     "善": ["羊", "䒑", "口"],
     "卸": ["丿", "二", "止", "卩"],
     "黎": ["禾", "勹", "丿", "人", "氺"],
-    "旅": ["方", "𠂉", "亻", "人"],
+    "旅": ["方", "𠂉", "𧘇"],
     "歳": ["止", "戌", "小"],
     "繭": ["艹", "巾", "糸", "虫"],
     "爾": ["一", "八", "巾", "爻", "爻"],
@@ -113,12 +114,7 @@
     ],
     "為": ["丶", "勹", "𠃍", "𠃍", "灬"],
     "鹿": ["广", "𠃍", "丨", "丨", "一", "比"],
-    "華": [
-      "艹",
-      "一",
-      "二",
-      "丨"
-    ],
+    "華": ["艹", "一", "艹", "干"],
     "慶": ["广", "𠃍", "丨", "丨", "一", "乛", "心", "夂"],
     "象": ["𠂊", "冂", "丨", "豕"],
     "毅": ["亠", "丷", "豕", "殳"],
@@ -128,6 +124,12 @@
       "日"
     ],
     "甫": ["十", "月", "丶"],
+    "奉": ["二", "大", "干"],
+    "盾": ["厂", "十", "目"],
+    "胤": ["丿", "幺", "月", "乚"],
+    "様": ["木", "丷", "三", "氺"],
+    "然": ["夕*", "犬", "灬"],
+    "祭": ["夕*", "又", "示"],
     "熙": ["臣*", "巳", "灬"],
     "菫": [
       "艹",
@@ -221,6 +223,9 @@
     "𩙿": "食"
   },
   "formsByStrokes": {
+    "八": {
+      "㇔㇒": "丷"
+    },
     "冫": {
       "㇔㇀": "冫",
       "㇔㇔": "⺀",
@@ -343,7 +348,7 @@
     "chars": "𠂉𢦏𠃊𠦝𠃍𠬝𦰩𠫓𧘇𠂤𠂢𠔉𦍌𦈢𠃌𠃑𩵋𠄎𠂎𡗗𠆢"
   },
   "khRareParts": {
-    "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. 𧘇 only as 𧘇*: 𧘇 without its left sweep, the bottom of 長 辰 畏 展 喪 (user, 2026-12-15). A kanji that needs another rare piece shows no parts. The graph does not use this list.",
+    "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. 𧘇 as 𧘇* (𧘇 without its left sweep, the bottom of 長 辰 畏 展 喪, user, 2026-12-15), and whole in 旅 (user, 2026-12-20). A kanji that needs another rare piece shows no parts. The graph does not use this list.",
     "chars": "𠂉𦰩𠔉𠦝𠆢𠂢𧘇"
   }
 }

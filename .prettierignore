@@ -3,3 +3,4 @@ output/
 *.yaml
 *.yml
 site/
+reports/parts-stats.md

@@ -1,0 +1,17 @@
+{
+  "why": "WaniKani radicals written as another character with the same shape: the WaniKani character on the left is compared as the one on the right (ｲ is 亻). Our own displayAs (raw-data/kh-parts/ours.json) is applied too. WaniKani characters not listed here are compared as they are.",
+  "wanikaniSameAs": {
+    "ｲ": "亻",
+    "ム": "厶",
+    "ト": "卜",
+    "ネ": "礻",
+    "ハ": "八",
+    "兑": "兌"
+  },
+  "whyRadicalForms": "Forms of a Kangxi radical that Unicode's radical list leaves out, with the radical's number: the Japanese 釒 (Unicode has only the simplified Chinese 钅 for 金), and the Japanese kanji forms 戸 (戶) and 黒 (黑). A form that is not one of our kanji counts as a radical; all of them count for the Kangxi radical they are a form of.",
+  "radicalForms": {
+    "釒": 167,
+    "戸": 63,
+    "黒": 203
+  }
+}

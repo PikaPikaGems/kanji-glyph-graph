@@ -34,7 +34,8 @@
     "reports/kh-parts.json"
   ],
   "scripts": {
-    "build:data": "node build/build-data.mjs",
+    "build:data": "node build/build-data.mjs && node build/parts-stats.mjs",
+    "stats:parts": "node build/parts-stats.mjs",
     "build:site": "node build/build-site.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

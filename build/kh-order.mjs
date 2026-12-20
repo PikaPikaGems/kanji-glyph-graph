@@ -13,8 +13,9 @@
  *      another kanji)
  *   3. strokes in a row of the same kinds (ours.json "strokeKinds")
  *
- * The parts must cover every stroke. A part that is there twice shows once
- * (爾 爻), and two parts may share up to two strokes (哉: 土 and 戈 share
+ * The parts must cover every stroke. A part may be listed once per copy
+ * (林 木 木), each copy with its own strokes; one listed once covers its
+ * strokes once. Two parts may share up to two strokes (哉: 土 and 戈 share
  * the long 一); the cover that shares the fewest wins. The first level that
  * covers the kanji decides. When covers give different orders (三 = 一 二
  * or 二 一), the list's own order stands if it is one of them.
@@ -256,10 +257,12 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
       if (sets.some((options) => options.length === 0)) continue;
       const found = level < 4 ? covers(strokeCount, sets) : placements(sets);
       if (found.length === 0) continue;
-      const orders = found.map((cover) => {
-        const first = (part) => Math.min(...cover[parts.indexOf(part)]);
-        return [...parts].sort((a, b) => first(a) - first(b));
-      });
+      const orders = found.map((cover) =>
+        parts
+          .map((part, i) => [part, Math.min(...cover[i])])
+          .sort((a, b) => a[1] - b[1])
+          .map(([part]) => part)
+      );
       const asIs = orders.find((order) => order.join() === parts.join());
       const agree = orders.every((order) => order.join() === orders[0].join());
       if (asIs == null && !agree) return null;

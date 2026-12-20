@@ -568,10 +568,17 @@ export const buildKhParts = ({
    * which may be split (囗 in 図). 年 午 厂 fails: 年 is written
    * 丿 一 一 丨 一 丨, so 午 and 厂 interleave. "unknown" without a KanjiVG
    * drawing or a stroke count, else "out of order". Given a Map, `firsts`
-   * gets the stroke each part is first written at. `strict`: a part of 2+
-   * strokes that KanjiVG names in the kanji only goes where it names it.
+   * gets the stroke each part is first written at, and a `placed` array
+   * gets [part, stroke] for every copy. `strict`: a part of 2+ strokes that
+   * KanjiVG names in the kanji only goes where it names it.
    */
-  const orderFit = (kanji, list, firsts = null, strict = false) => {
+  const orderFit = (
+    kanji,
+    list,
+    firsts = null,
+    strict = false,
+    placed = null
+  ) => {
     const layout = strokeLayout(kanji, firsts != null);
     if (layout == null || list.some((part) => strokes(part) == null)) {
       return "unknown";
@@ -646,28 +653,30 @@ export const buildKhParts = ({
     for (const [part, at] of chosen) {
       if (firsts != null && !firsts.has(part)) firsts.set(part, at);
     }
+    placed?.push(...chosen);
     return "ok";
   };
 
   /**
-   * The list in writing order: each part where it is first written (週:
-   * 周 ⻌, since ⻌ is written last), or null when the stroke check can't
-   * place it.
+   * The list in writing order: each part where it is written (週: 周 ⻌,
+   * since ⻌ is written last), or null when the stroke check can't place it.
+   * A part written more than once is there once per copy (林 木 木, 品 口 口
+   * 口), when the stroke check counts the copies and finds each one's
+   * strokes; else once.
    */
   const inWritingOrder = (kanji, list) => {
-    if (list.length < 2) return list;
+    if (list.length === 0) return list;
     const result = strokeCheck(kanji, list, strokesOfKanji(kanji));
-    let firsts = null;
     if (result.status === "ok") {
       for (const strict of [true, false]) {
-        const found = new Map();
-        if (orderFit(kanji, result.list, found, strict) === "ok") {
-          firsts = found;
-          break;
+        const placed = [];
+        if (orderFit(kanji, result.list, new Map(), strict, placed) === "ok") {
+          return placed.sort((a, b) => a[1] - b[1]).map(([part]) => part);
         }
       }
     }
-    firsts ??= locate(kanji, list);
+    if (list.length < 2) return list;
+    const firsts = locate(kanji, list);
     if (firsts == null) return null;
     const at = (part) => firsts.get(part) ?? Infinity;
     return [...list].sort((a, b) => at(a) - at(b));
@@ -917,16 +926,50 @@ export const buildKhParts = ({
     }
     return result;
   };
-  const finish = (kanji, parts) =>
-    unique(
-      joinPairs(
-        kanji,
-        parts
-          .map((part) => formIn(kanji, part))
-          .flatMap((part) => splitPieces[part] ?? [part])
-          .map((part) => displayAs[part] ?? part)
-      )
+  /** One part of the list as it shows: its form here, split, displayed. */
+  const shown = (kanji, part) =>
+    (splitPieces[formIn(kanji, part)] ?? [formIn(kanji, part)]).map(
+      (piece) => displayAs[piece] ?? piece
     );
+  /**
+   * The list as it shows. A part shows once, unless the list has it once per
+   * copy (林 木 木): a part shows as often as the copies of one listed part
+   * give it, so two parts that show the same way (𠂊 ⺈ → ク), or a split
+   * piece that is also a part, don't make copies.
+   */
+  const finish = (kanji, parts) => {
+    const copies = new Map();
+    for (const part of unique(parts)) {
+      const pieces = parts
+        .filter((x) => x === part)
+        .flatMap((x) => shown(kanji, x));
+      for (const piece of unique(pieces)) {
+        const n = pieces.filter((x) => x === piece).length;
+        copies.set(piece, Math.max(copies.get(piece) ?? 1, n));
+      }
+    }
+    const seen = new Map();
+    return joinPairs(
+      kanji,
+      parts.flatMap((part) => shown(kanji, part))
+    ).filter((part) => {
+      seen.set(part, (seen.get(part) ?? 0) + 1);
+      return seen.get(part) <= (copies.get(part) ?? 1);
+    });
+  };
+
+  /**
+   * A kept list with a copy of each part written more than once (雨 一 巾
+   * 丶 → 一 巾 丶 丶 丶 丶), when the stroke check finds them; the kept
+   * order stands, so copies that would reorder it are left out (傘).
+   */
+  const keptWithCopies = (kanji, kept) => {
+    const counted = inWritingOrder(kanji, kept);
+    const sameOrder =
+      counted != null &&
+      JSON.stringify(unique(counted)) === JSON.stringify(unique(kept));
+    return sameOrder ? counted : [...kept];
+  };
 
   const partsOf = {};
   const kanjiReport = {};
@@ -956,7 +999,9 @@ export const buildKhParts = ({
       keptSameAsRules.push(kanji);
     }
     const result =
-      kept != null ? { how: "kept", parts: [...kept], from: "kept" } : ruled;
+      kept != null
+        ? { how: "kept", parts: keptWithCopies(kanji, kept), from: "kept" }
+        : ruled;
     partsOf[kanji] = result.parts;
     kanjiReport[kanji] = {
       ...result,

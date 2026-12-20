@@ -68,7 +68,12 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
    - A one-piece cut is never shown (巳 `己`, 才 `扌`: lookalikes), and
      cuts made only of bare strokes (`strokeChars` and the CJK Strokes
      block) show no parts (口, 二, 川). 乙 is a part, so 九 `丿 乙` shows.
-5. **Display:** each part once, as KanjiVG names it. Then:
+5. **Display:** each part as KanjiVG names it, in writing order. A part
+   written more than once is listed once per copy, where each copy is
+   written (林 `木 木`, 器 `口 口 大 口 口`, 雨 `一 巾 丶 丶 丶 丶`; user,
+   2026-12-20, #21), when the stroke check counts the copies and finds each
+   one's strokes; else once. Apps show the copies as one part with a count,
+   and search and stats count a part once. Then:
    - Strokes show as a stroke shape (`strokeChars`: ㇗ → 𠃊, ㇙ → レ,
      ㇓ → 丿, ㇜ → く, ㇞ → ㇉). Each must be a character phones draw: the
      newer half of the CJK Strokes block (U+31D0 on) is missing from many
@@ -82,7 +87,9 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
      share these strokes, and 𠔉 is what they look like in Japanese fonts),
      卄 → 艹 (垂), 𠃌 → ㇆ (幻: the same stroke as in 鳥 馬), ⺦ → 丬 (寝:
      the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't), 丿 → ノ
-     and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A part shown as kana
+     and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A radical form of a kanji learners
+     know shows as that kanji: 釒 → 金 (銭), 飠 and 𩙿 → 食 (飲 館 餌 …)
+     (user, 2026-12-20, #27). Other radical forms (氵 扌 忄) stay. A part shown as kana
      keeps the strokes of the character it stands for.
    - A `*` after a character is that character drawn with a stroke more
      or less, for a shape that has no character of its own (user,
@@ -177,7 +184,9 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
 The KH parts of the kanji (192 now) as they were reviewed (Rounds 1–3, 2026-12) when
 the outside lists still took part, for the kanji KanjiVG's cuts alone give
 other parts (user, 2026-12-15: worst case, keep them). Each shows exactly as
-listed, in that form and order; `[]` is no parts. When the rules give the
+listed, in that form and order; `[]` is no parts. A part written more than
+once also gets its copies (rule 5), but only when that keeps the listed
+order (傘 doesn't). When the rules give the
 same parts by themselves, the report lists the kanji in `keptSameAsRules`:
 take it out of this file. A kanji is never in both this file and
 `overrides` or `noParts`.

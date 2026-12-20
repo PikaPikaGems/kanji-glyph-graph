@@ -19,22 +19,22 @@ How many parts are used by how many kanji. Sets 1 and 3 count the kanji whose KH
 
 | Used by N kanji | 0 | 1 | 2 | 3 | 4 | 5–9 | 10–19 | 20–49 | 50–99 | 100+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All KH parts | 0 | 214 | 138 | 79 | 52 | 132 | 65 | 47 | 12 | 5 |
+| All KH parts | 0 | 214 | 138 | 79 | 52 | 131 | 66 | 47 | 12 | 5 |
 | KH parts: kanji | 0 | 190 | 116 | 60 | 34 | 95 | 40 | 22 | 7 | 3 |
 | KH parts: radical | 0 | 7 | 7 | 8 | 6 | 15 | 22 | 23 | 5 | 2 |
-| KH parts: piece | 0 | 17 | 15 | 11 | 12 | 22 | 3 | 2 | 0 | 0 |
-| KH parts: single stroke | 0 | 4 | 1 | 1 | 2 | 6 | 1 | 1 | 2 | 1 |
+| KH parts: piece | 0 | 17 | 15 | 11 | 12 | 21 | 4 | 2 | 0 | 0 |
+| KH parts: single stroke | 0 | 4 | 1 | 1 | 2 | 5 | 2 | 1 | 2 | 1 |
 | 1. KH-only pieces | 0 | 13 | 12 | 4 | 8 | 8 | 1 | 0 | 0 | 0 |
 | 2. WaniKani-only pieces (glyph graph) | 8 | 2 | 0 | 4 | 4 | 4 | 1 | 0 | 0 | 0 |
-| 3. Shared pieces | 0 | 4 | 3 | 7 | 4 | 14 | 2 | 2 | 0 | 0 |
+| 3. Shared pieces | 0 | 4 | 3 | 7 | 4 | 13 | 3 | 2 | 0 | 0 |
 
 ## KH parts
 
 - **Distinct parts:** 744: 567 kanji, 95 radical, 82 piece.
-- **Parts per kanji:** 0: 48, 1: 10, 2: 1694, 3: 481, 4: 171, 5: 18, 6: 1, 7: 3.
-- **3 or fewer parts:** 2233 kanji (92.0%), of which 48 have none. **4:** 171. **5+:** 22: 楽 面 寝 率 極 寒 鹿 渋 龍 薦 獣 鬱 摂 慶 塁 葛 塞 喩 烏 叡 燦 黎.
-- **Stroke order:** orderNotProved 67, orderByStrokeKinds 20, orderPartsLeaveStrokesOut 5 (see `reports/kh-parts.json`).
-- **Single-stroke parts:** 19 distinct parts, in 291 kanji (12.0%). Single-stroke parts per kanji: 0: 2135, 1: 216, 2: 59, 3: 13, 4: 3. Each one: see "Single-stroke parts" below.
+- **Parts per kanji:** 0: 47, 1: 10, 2: 1694, 3: 482, 4: 171, 5: 18, 6: 1, 7: 3.
+- **3 or fewer parts:** 2233 kanji (92.0%), of which 47 have none. **4:** 171. **5+:** 22: 楽 面 寝 率 極 寒 鹿 渋 龍 薦 獣 鬱 摂 慶 塁 葛 塞 喩 烏 叡 燦 黎.
+- **Stroke order:** orderNotProved 67, orderByStrokeKinds 21, orderPartsLeaveStrokesOut 5 (see `reports/kh-parts.json`).
+- **Single-stroke parts:** 19 distinct parts, in 292 kanji (12.0%). Single-stroke parts per kanji: 0: 2134, 1: 216, 2: 59, 3: 14, 4: 3. Each one: see "Single-stroke parts" below.
 - **Starred parts** (a character drawn with a stroke more or less): 3 parts in 7 kanji: 𧘇* (長展喪辰畏), 戈* (我), 臣* (熙).
 - **Kangxi radicals:** 199 of 214 are a KH part, themselves or in one of their forms (氵 for 水). Not a KH part: 匸 夊 韭 飛 鬥 鹵 黍 黹 黽 鼎 鼓 鼠 鼻 龜 龠.
 
@@ -46,11 +46,11 @@ Each single-stroke part, the number of kanji whose KH parts list it, and those k
 | --- | --- | --- |
 | 一 | 135 | 日事大合本上今年子下無目来画金覧同長不立車天面更円正三島観求乗止夏比土再存権専石具士援展未戸井師命末雨王印両散武遣華舞豆鳥監百挙司甘貴丈互恵益勧麗倉革七寒鹿虫干令暖妻歓至旦霊龍臣薦丘拝獣丹緩慶羊垂虐誉奉凹其塞媛衰敢曹呉喪或凸且弐后賓喩侯畏丙烏鳳巴菫叡捷亘丞寅晋爾勁酉赳匡 |
 | ノ | 76 | 年自楽成不面必産第少着追向介風身白及宅系石段赤師失飛君差千率印呼血蔵九伊奥片呂牛皮寿那渋弟託鬼彦卸摂茂勿阜乏乃爪塁垂斉兆盾戚矛朱卑粛升屯帥羞昂烏胤亥黎亦 |
-| 丨 | 54 | 中年長山面引円介非乗象申半止曲声段馬修印五散華甘里革牛鹿皮候旧妻甲臣薦兼亜唐慶羊爪斉悠奉凹敢巾凸卑粛弔巴赳脩 |
+| 丨 | 55 | 中年長山面引円介非乗象申半止曲声段馬修印五散華甘里革牛鹿皮候旧妻甲臣薦也兼亜唐慶羊爪斉悠奉凹敢巾凸卑粛弔巴赳脩 |
 | 丶 | 46 | 方楽以良図主術求夜太赤為飛雨率犬玉丸州就麗永虫述渋卵氷尽丹丼摂斗塁稽兆凡刃箸眉於嗅斥皐甫亦勺 |
 | 𠃍 | 12 | 決民為快五片鹿臣薦慶侯巴 |
-| ㇆ | 9 | 成島馬局鳥司那幻烏 |
-| 乙 | 8 | 飛九七迅訊乞巴胤 |
+| ㇆ | 10 | 成島馬局鳥司那也幻烏 |
+| 乙 | 9 | 飛九七迅也訊乞巴胤 |
 | 亅 | 8 | 事行小赤争宇芋亦 |
 | 𠃊 | 8 | 世県直断継亡葛匡 |
 | ㇉ | 6 | 極汚龍薦誇顎 |
@@ -82,7 +82,7 @@ Part, then the number of kanji whose glyph graph has it (0: our breakdowns never
 
 Part, then the number of kanji whose KH parts list it:
 
-𠂉 28 · 丷 25 · 𠆢 19 · メ 15 · ㇆ 9 · ナ 8 · 莫 8 · 业 7 · 开 7 · マ 6 · 㠯 6 · 咅 6 · 尞 6 · 𠔉 6 · 㐮 5 · 㑒 5 · 乍 5 · 啇 5 · 冓 4 · 戌 4 · 畐 4 · 𠦝 4 · 丩 3 · 卬 3 · 堇 3 · 夆 3 · 袁 3 · 龷 3 · 𦰩 3 · 㦮 2 · 冘 2 · 弗 2 · 冋 1 · 夌 1 · 帚 1 · 禹 1
+𠂉 28 · 丷 25 · 𠆢 19 · メ 15 · ㇆ 10 · ナ 8 · 莫 8 · 业 7 · 开 7 · マ 6 · 㠯 6 · 咅 6 · 尞 6 · 𠔉 6 · 㐮 5 · 㑒 5 · 乍 5 · 啇 5 · 冓 4 · 戌 4 · 畐 4 · 𠦝 4 · 丩 3 · 卬 3 · 堇 3 · 夆 3 · 袁 3 · 龷 3 · 𦰩 3 · 㦮 2 · 冘 2 · 弗 2 · 冋 1 · 夌 1 · 帚 1 · 禹 1
 
 ## WaniKani
 

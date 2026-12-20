@@ -83,7 +83,10 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
      dots are 冫 when drawn as a dot and a rising tick (冷 弱 兆), ⺀ when
      drawn as two dots (冬 寒), and 丶 when KanjiVG draws them apart. A
      part KanjiVG names 八 but draws as a drop then a left sweep is 丷 (税
-     説 脱 鋭 閲 悦 尊 曽 猶 兼; user, 2026-12-20).
+     説 脱 鋭 閲 悦 尊 曽 猶 兼; user, 2026-12-20). A part KanjiVG names
+     乙 but draws as a vertical bend (㇟, or ㇄ in 七) is 乚 (也 七; 巴's
+     kept list says 乚 too), and 乙 stays where it is drawn ㇈ (九 乞 迅
+     訊; issue #33, user, 2026-12-20).
    - `displayAs`: a shape with no meaning of its own shows as the kana it
      looks like (乂 → メ, 𠂊 → ク, 𠂇 → ナ). Learners already know kana.
      It also holds the user's same-shape calls: 龹 → 𠔉 (券 巻 拳 騰 勝 藤
@@ -184,7 +187,7 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
 { "parts": { "三": ["一", "二"], "表": [] } }
 ```
 
-The KH parts of the kanji (186 now) as they were reviewed (Rounds 1–3, 2026-12) when
+The KH parts of the kanji (181 now) as they were reviewed (Rounds 1–3, 2026-12) when
 the outside lists still took part, for the kanji KanjiVG's cuts alone give
 other parts (user, 2026-12-15: worst case, keep them). Each shows exactly as
 listed, in that form and order; `[]` is no parts. A part written more than

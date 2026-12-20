@@ -336,7 +336,8 @@
   },
   "noParts": {
     "門": "a basic shape: its two halves have no character of their own",
-    "羽": "a basic shape like 竹: its halves (习) are used nowhere else, and ㇆ 冫 tells a learner nothing (Round 2, 2026-12-14)"
+    "羽": "a basic shape like 竹: its halves (习) are used nowhere else, and ㇆ 冫 tells a learner nothing (Round 2, 2026-12-14)",
+    "也": "a basic shape of three strokes, as the glyph graph draws it: ㇆ 丨 乙 are loose strokes that tell a learner nothing (user, 2026-12-20)"
   },
   "rareCharsSeen": {
     "why": "CJK Extension B and later show as a box on many phones. Only these were checked and seen on a phone (2026-12); 𢆉 𠬶 𩾏 𥝢 were not. 𠆢 (person roof, added 2026-12-14) is a Japanese radical that Japanese system fonts have; not checked on a phone yet.",

@@ -19,9 +19,9 @@ How many parts are used by how many kanji. Sets 1 and 3 count the kanji whose KH
 
 | Used by N kanji | 0 | 1 | 2 | 3 | 4 | 5–9 | 10–19 | 20–49 | 50–99 | 100+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All KH parts | 0 | 215 | 139 | 79 | 52 | 131 | 66 | 47 | 12 | 5 |
-| KH parts: kanji | 0 | 190 | 117 | 60 | 34 | 95 | 39 | 22 | 7 | 3 |
-| KH parts: radical | 0 | 8 | 7 | 8 | 6 | 15 | 23 | 23 | 5 | 2 |
+| All KH parts | 0 | 214 | 138 | 79 | 52 | 131 | 66 | 47 | 12 | 5 |
+| KH parts: kanji | 0 | 190 | 116 | 60 | 34 | 95 | 40 | 22 | 7 | 3 |
+| KH parts: radical | 0 | 7 | 7 | 8 | 6 | 15 | 22 | 23 | 5 | 2 |
 | KH parts: piece | 0 | 17 | 15 | 11 | 12 | 21 | 4 | 2 | 0 | 0 |
 | KH parts: single stroke | 0 | 4 | 1 | 1 | 2 | 5 | 2 | 1 | 2 | 1 |
 | 1. KH-only pieces | 0 | 13 | 12 | 4 | 8 | 8 | 1 | 0 | 0 | 0 |
@@ -30,7 +30,7 @@ How many parts are used by how many kanji. Sets 1 and 3 count the kanji whose KH
 
 ## KH parts
 
-- **Distinct parts:** 746: 567 kanji, 97 radical, 82 piece.
+- **Distinct parts:** 744: 567 kanji, 95 radical, 82 piece.
 - **Parts per kanji:** 0: 47, 1: 10, 2: 1694, 3: 482, 4: 171, 5: 18, 6: 1, 7: 3.
 - **3 or fewer parts:** 2233 kanji (92.0%), of which 47 have none. **4:** 171. **5+:** 22: 楽 面 寝 率 極 寒 鹿 渋 龍 薦 獣 鬱 摂 慶 塁 葛 塞 喩 烏 叡 燦 黎.
 - **Stroke order:** orderNotProved 67, orderByStrokeKinds 21, orderPartsLeaveStrokesOut 5 (see `reports/kh-parts.json`).

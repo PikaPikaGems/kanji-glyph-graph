@@ -34,9 +34,35 @@ How many parts are used by how many kanji. Sets 1 and 3 count the kanji whose KH
 - **Parts per kanji:** 0: 47, 1: 10, 2: 1694, 3: 482, 4: 171, 5: 18, 6: 1, 7: 3.
 - **3 or fewer parts:** 2233 kanji (92.0%), of which 47 have none. **4:** 171. **5+:** 22: 楽 面 寝 率 極 寒 鹿 渋 龍 薦 獣 鬱 摂 慶 塁 葛 塞 喩 烏 叡 燦 黎.
 - **Stroke order:** orderNotProved 67, orderByStrokeKinds 21, orderPartsLeaveStrokesOut 5 (see `reports/kh-parts.json`).
-- **Single-stroke parts:** 19 distinct parts, in 292 kanji (12.0%). Single-stroke parts per kanji: 0: 2134, 1: 216, 2: 59, 3: 14, 4: 3. Each, with the number of kanji that list it: 一 135 · ノ 76 · 丨 55 · 丶 46 · 𠃍 12 · ㇆ 10 · 乙 9 · 亅 8 · 𠃊 8 · ㇉ 6 · 乚 6 · レ 4 · 乛 4 · ㇏ 3 · ㇅ 2 · く 1 · ㇀ 1 · 𠃑 1 · 𠄎 1.
+- **Single-stroke parts:** 19 distinct parts, in 292 kanji (12.0%). Single-stroke parts per kanji: 0: 2134, 1: 216, 2: 59, 3: 14, 4: 3. Each one: see "Single-stroke parts" below.
 - **Starred parts** (a character drawn with a stroke more or less): 3 parts in 7 kanji: 𧘇* (長展喪辰畏), 戈* (我), 臣* (熙).
 - **Kangxi radicals:** 199 of 214 are a KH part, themselves or in one of their forms (氵 for 水). Not a KH part: 匸 夊 韭 飛 鬥 鹵 黍 黹 黽 鼎 鼓 鼠 鼻 龜 龠.
+
+## Single-stroke parts (19)
+
+Each single-stroke part, the number of kanji whose KH parts list it, and those kanji:
+
+| Part | Kanji | Used by |
+| --- | --- | --- |
+| 一 | 135 | 日事大合本上今年子下無目来画金覧同長不立車天面更円正三島観求乗止夏比土再存権専石具士援展未戸井師命末雨王印両散武遣華舞豆鳥監百挙司甘貴丈互恵益勧麗倉革七寒鹿虫干令暖妻歓至旦霊龍臣薦丘拝獣丹緩慶羊垂虐誉奉凹其塞媛衰敢曹呉喪或凸且弐后賓喩侯畏丙烏鳳巴菫叡捷亘丞寅晋爾勁酉赳匡 |
+| ノ | 76 | 年自楽成不面必産第少着追向介風身白及宅系石段赤師失飛君差千率印呼血蔵九伊奥片呂牛皮寿那渋弟託鬼彦卸摂茂勿阜乏乃爪塁垂斉兆盾戚矛朱卑粛升屯帥羞昂烏胤亥黎亦 |
+| 丨 | 55 | 中年長山面引円介非乗象申半止曲声段馬修印五散華甘里革牛鹿皮候旧妻甲臣薦也兼亜唐慶羊爪斉悠奉凹敢巾凸卑粛弔巴赳脩 |
+| 丶 | 46 | 方楽以良図主術求夜太赤為飛雨率犬玉丸州就麗永虫述渋卵氷尽丹丼摂斗塁稽兆凡刃箸眉於嗅斥皐甫亦勺 |
+| 𠃍 | 12 | 決民為快五片鹿臣薦慶侯巴 |
+| ㇆ | 10 | 成島馬局鳥司那也幻烏 |
+| 乙 | 9 | 飛九七迅也訊乞巴胤 |
+| 亅 | 8 | 事行小赤争宇芋亦 |
+| 𠃊 | 8 | 世県直断継亡葛匡 |
+| ㇉ | 6 | 極汚龍薦誇顎 |
+| 乚 | 6 | 札礼乳乱龍孔 |
+| レ | 4 | 以比越昂 |
+| 乛 | 4 | 今皮慶丞 |
+| ㇏ | 3 | 久之尺 |
+| ㇅ | 2 | 凹凸 |
+| く | 1 | 亥 |
+| ㇀ | 1 | 身 |
+| 𠃑 | 1 | 呉 |
+| 𠄎 | 1 | 乃 |
 
 ## 1. KH-only pieces (46)
 

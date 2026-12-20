@@ -322,7 +322,11 @@ const stats = {
     kanji: kanjiWithSingleStroke,
     perKanji: singleStrokesPerKanji,
     histogram: histogram(singleStroke, khUse),
-    list: list(singleStroke, khUse),
+    list: singleStroke.map((k) => ({
+      part: khShown.get(k) ?? k,
+      kanji: khUse(k),
+      usedBy: [...khUsers.get(k)].join(""),
+    })),
   },
   starred: {
     parts: starred.length,
@@ -425,11 +429,22 @@ ${table(
   singleStrokesPerKanji
 )
   .map(([n, count]) => `${n}: ${count}`)
-  .join(
-    ", "
-  )}. Each, with the number of kanji that list it: ${inline(stats.singleStroke.list)}.
+  .join(", ")}. Each one: see "Single-stroke parts" below.
 - **Starred parts** (a character drawn with a stroke more or less): ${starred.length} parts in ${starredKanji.length} kanji: ${stats.starred.list.map(({ part, kanji }) => `${part} (${kanji})`).join(", ") || "none"}.
 - **Kangxi radicals:** ${kangxiUsed.length} of ${kangxi.length} are a KH part, themselves or in one of their forms (氵 for 水). Not a KH part: ${stats.kangxi.notAKhPart.join(" ")}.
+
+## Single-stroke parts (${singleStroke.length})
+
+Each single-stroke part, the number of kanji whose KH parts list it, and those kanji:
+
+${table(
+  ["Part", "Kanji", "Used by"],
+  stats.singleStroke.list.map(({ part, kanji, usedBy }) => [
+    part,
+    kanji,
+    usedBy,
+  ])
+)}
 
 ## 1. KH-only pieces (${khOnlyPieces.length})
 

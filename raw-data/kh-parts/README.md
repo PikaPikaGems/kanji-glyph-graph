@@ -184,7 +184,7 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
 { "parts": { "三": ["一", "二"], "表": [] } }
 ```
 
-The KH parts of the kanji (187 now) as they were reviewed (Rounds 1–3, 2026-12) when
+The KH parts of the kanji (186 now) as they were reviewed (Rounds 1–3, 2026-12) when
 the outside lists still took part, for the kanji KanjiVG's cuts alone give
 other parts (user, 2026-12-15: worst case, keep them). Each shows exactly as
 listed, in that form and order; `[]` is no parts. A part written more than
@@ -212,6 +212,8 @@ take it out of this file. A kanji is never in both this file and
   way: the 14 others that have 臣 draw it with 7.
 - `夕*` 4: 夕 (3) with one more dot, as on the left of 然 and 祭 (and so in 燃
   察 際 擦). KanjiVG names it 月 (user, 2026-12-20).
+- `罒*` 4: 罒 (5) without its left vertical: 广's sweep is its left side.
+  The deer head of 鹿 慶 薦 (and so 麓 麗) (user, 2026-12-20, #7).
 - `冎` 6: its count in 骨 (10 strokes, less 月's 4). KanjiVG has no drawing
   of it alone, and Unihan's 5 is the mainland form.
 

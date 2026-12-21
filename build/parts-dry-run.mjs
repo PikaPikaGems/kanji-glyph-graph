@@ -3,6 +3,13 @@
  * drawn? Changes nothing; prints a report.
  *
  *   node build/parts-dry-run.mjs 屮 㐄 冋 夌 釆 屰
+ *   node build/parts-dry-run.mjs 夌 ヨ冖又=ヨ,冖,又 --phonetic=<kanji_parts.json>
+ *
+ * A part the graph has no node for (ヨ冖又, a sound part's name) is given
+ * with its pieces: a kanji whose parts list has them in a row swaps them for
+ * the part. --phonetic reads kanji-heatmap's public/json/v2/kanji_parts.json
+ * ({ kanji: [parts, sound part] }) and counts the kanji whose sound part is
+ * not one of their parts, before and after.
  *
  * For each kanji whose glyph graph draws the part (a node with that name,
  * Type I or II) without listing it, the KH parts' strokes come from the
@@ -32,7 +39,17 @@ const RAW_DIR = path.join(ROOT, "raw-data");
 const readJson = (...parts) =>
   JSON.parse(fs.readFileSync(path.join(ROOT, ...parts), "utf8"));
 
-const candidates = process.argv.slice(2);
+const args = process.argv.slice(2);
+const phoneticPath = args
+  .find((arg) => arg.startsWith("--phonetic="))
+  ?.slice("--phonetic=".length);
+const specs = args
+  .filter((arg) => !arg.startsWith("--"))
+  .map((arg) => {
+    const [name, pieces] = arg.split("=");
+    return { name, pieces: pieces?.split(",") ?? null };
+  });
+const candidates = specs.map(({ name }) => name);
 if (candidates.length === 0) {
   console.error("Name the parts: node build/parts-dry-run.mjs 屮 㐄");
   process.exit(1);
@@ -84,13 +101,34 @@ const drawnAt = (kanji, part) => {
 
 // ---- The swaps --------------------------------------------------------
 const after = structuredClone(lists);
+const swapped = new Set();
 const outcomes = {};
-for (const part of candidates) {
-  const rows = { swap: [], inside: [], cut: [], unplaced: [] };
+/** Where the pieces are, in a row, in the list, or -1. */
+const runAt = (parts, pieces) =>
+  parts.findIndex((_, i) => pieces.every((p, j) => parts[i + j] === p));
+for (const { name: part, pieces } of specs) {
+  const rows = { swap: [], inside: [], cut: [], unplaced: [], twice: [] };
   outcomes[part] = rows;
   for (const kanji of kanjiList) {
     const parts = lists[kanji];
     if (kanji === part || parts.includes(part)) continue;
+    if (pieces != null) {
+      const i = runAt(parts, pieces);
+      if (i === -1) continue;
+      if (swapped.has(kanji)) {
+        rows.twice.push({ kanji, parts: after[kanji] });
+        continue;
+      }
+      const next = [
+        ...parts.slice(0, i),
+        part,
+        ...parts.slice(i + pieces.length),
+      ];
+      rows.swap.push({ kanji, parts, next });
+      after[kanji] = next;
+      swapped.add(kanji);
+      continue;
+    }
     const at = drawnAt(kanji, part);
     if (at == null) continue;
     const mine = new Set(at);
@@ -130,12 +168,17 @@ for (const part of candidates) {
       });
       continue;
     }
+    if (swapped.has(kanji)) {
+      rows.twice.push({ kanji, parts: after[kanji] });
+      continue;
+    }
     const first = inside.indexOf(true);
     const next = found.parts.flatMap((p, i) =>
       i === first ? [part] : inside[i] ? [] : [p]
     );
     rows.swap.push({ kanji, parts: found.parts, next });
     after[kanji] = next;
+    swapped.add(kanji);
   }
 }
 
@@ -164,7 +207,9 @@ const out = [];
 const line = (text = "") => out.push(text);
 line(`# Dry run: listing ${candidates.join(" ")} where they are drawn`);
 line();
-line("Nothing is changed. Kanji the graph draws the part in, by outcome:");
+line(
+  "Nothing is changed. Kanji the graph draws the part in (or whose parts have its pieces in a row), by outcome:"
+);
 line();
 line(
   "| Part | Uses now | Swap | Inside one part | Cut | Can't place | Uses after |"
@@ -195,6 +240,11 @@ for (const part of candidates) {
   r.unplaced.forEach(({ kanji, parts }) =>
     line(`- can't place ${kanji}: ${parts.join(" ")}`)
   );
+  r.twice.forEach(({ kanji, parts }) =>
+    line(`- already swapped above ${kanji}: ${parts.join(" ")}`)
+  );
+  const none = Object.values(r).every((list) => list.length === 0);
+  if (none) line("- not found in any kanji");
   line();
 }
 line("## Stats before → after the swaps");
@@ -218,4 +268,23 @@ line(
 line(
   `- Parts that lose uses: ${lost.map((p) => `${p} ${usesBefore.get(p)}→${usesAfter.get(p) ?? 0}`).join(" · ") || "none"}`
 );
+if (phoneticPath != null) {
+  const phonetic = JSON.parse(fs.readFileSync(phoneticPath, "utf8"));
+  const missing = (all) =>
+    kanjiList.filter((kanji) => {
+      const sound = phonetic[kanji]?.[1];
+      return sound && sound !== kanji && !all[kanji].includes(sound);
+    });
+  const before = missing(lists);
+  const now = missing(after);
+  line(
+    `- Kanji whose sound part is not one of their parts: ${before.length} → ${now.length}`
+  );
+  line();
+  line("Still not one of their parts after the swaps (kanji: sound part):");
+  line();
+  line("```");
+  line(now.map((kanji) => `${kanji}:${phonetic[kanji][1]}`).join(" "));
+  line("```");
+}
 console.log(out.join("\n"));

@@ -22,7 +22,9 @@
  * Each KH part is in one of six categories, the first that applies
  * (user, 2026-12-21):
  *
- * - kanji: one of our kanji (raw-data/external/filtered_kanji.json).
+ * - shipped kanji: one of the kanji the app ships
+ *   (raw-data/external/filtered_kanji.json). A kanji the app doesn't ship
+ *   (丽 步) is counted like any other part (user, 2026-12-21).
  * - radical: a traditional (Kangxi) radical: one of the 214, one of their
  *   forms in the CJK Radicals Supplement, or the ideograph Unicode calls the
  *   same shape (raw-data/external/unicode-radicals.json: 氵 亻 ⻌ ⺍), or a
@@ -30,7 +32,8 @@
  *   釒).
  * - starred: a variant we name ourselves, a character drawn with a stroke
  *   more or less (戈* 𧘇** 臣*).
- * - single stroke: one stroke that is not a kanji or a radical (ノ ㇆ 𠃍 レ).
+ * - single stroke: one stroke that is not a shipped kanji or a radical
+ *   (ノ ㇆ 𠃍 レ).
  * - shared with WaniKani: any other part that is one of WaniKani's
  *   radicals (𠂉 丷 メ).
  * - unique: everything else (䒑 龶 𢦏).
@@ -120,7 +123,7 @@ const isSingleStroke = (char) =>
 // A part's kind; the KH part categories split "piece" by WaniKani (below).
 const kindOf = (char) => {
   const group = [...groupOf(char)];
-  if (group.some((c) => ourKanji.has(c))) return "kanji";
+  if (group.some((c) => ourKanji.has(c))) return "shipped kanji";
   if (group.some((c) => radicalChars.has(c))) return "radical";
   if (char.endsWith("*")) return "starred";
   if (isSingleStroke(char)) return "single stroke";
@@ -191,7 +194,9 @@ const sharedPieces = khKeys
   .filter((k) => categoryOf(k) === SHARED)
   .sort(byUse(khUse));
 const wkOnlyPieces = wkKeys
-  .filter((k) => !khKeySet.has(k) && !["kanji", "radical"].includes(kindOf(k)))
+  .filter(
+    (k) => !khKeySet.has(k) && !["shipped kanji", "radical"].includes(kindOf(k))
+  )
   .sort(byUse(graphUse));
 
 // ---------------------------------------------------------------------------
@@ -224,7 +229,7 @@ const histogram = (keys, use) =>
   );
 
 const khKinds = [
-  "kanji",
+  "shipped kanji",
   "radical",
   "starred",
   "single stroke",
@@ -403,10 +408,10 @@ const inline = (items) =>
 
 const binNames = BINS.map(binName);
 const CATEGORY_NOTES = {
-  kanji: `one of our ${kanjiList.length} kanji`,
+  "shipped kanji": `one of the ${kanjiList.length} kanji the app ships; other kanji (丽 步) are counted with the other parts`,
   radical: "a traditional (Kangxi) radical or one of its forms (氵 亻 ⻌)",
   starred: "a variant we name ourselves (戈* 𧘇**)",
-  "single stroke": "one stroke, not a kanji or radical (ノ ㇆ 𠃍)",
+  "single stroke": "one stroke, not a shipped kanji or radical (ノ ㇆ 𠃍)",
   [SHARED]: "any other part WaniKani also has (𠂉 丷 メ)",
   unique: "everything else (䒑 龶 𢦏)",
 };
@@ -433,7 +438,7 @@ ${table(
   ]
 )}
 
-**Unique WaniKani parts:** ${wkOnlyPieces.length}: WaniKani radicals that are not a KH part, a kanji or a radical (list below).
+**Unique WaniKani parts:** ${wkOnlyPieces.length}: WaniKani radicals that are not a KH part, a shipped kanji or a radical (list below).
 
 ## Histograms
 
@@ -505,7 +510,7 @@ ${inline(stats.uniqueKhParts.parts)}
 
 ## Unique WaniKani parts (${wkOnlyPieces.length})
 
-WaniKani radicals that are not a KH part, a kanji or a radical. Part, then the number of kanji whose glyph graph has it (0: our breakdowns never name it):
+WaniKani radicals that are not a KH part, a shipped kanji or a radical. Part, then the number of kanji whose glyph graph has it (0: our breakdowns never name it):
 
 ${inline(stats.wanikaniOnlyPieces.parts)}
 

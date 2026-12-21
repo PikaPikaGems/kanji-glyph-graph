@@ -10,15 +10,15 @@ Each KH part is in the first category that applies.
 
 | Category | Parts | Used by 1 kanji | What it is |
 | --- | --- | --- | --- |
-| kanji | 563 | 187 | one of our 2426 kanji |
+| shipped kanji | 563 | 187 | one of the 2426 kanji the app ships; other kanji (丽 步) are counted with the other parts |
 | radical | 94 | 5 | a traditional (Kangxi) radical or one of its forms (氵 亻 ⻌) |
 | starred | 9 | 3 | a variant we name ourselves (戈* 𧘇**) |
-| single stroke | 12 | 3 | one stroke, not a kanji or radical (ノ ㇆ 𠃍) |
+| single stroke | 12 | 3 | one stroke, not a shipped kanji or radical (ノ ㇆ 𠃍) |
 | shared with WaniKani | 36 | 4 | any other part WaniKani also has (𠂉 丷 メ) |
 | unique | 35 | 5 | everything else (䒑 龶 𢦏) |
 | **All** | 749 | 207 |  |
 
-**Unique WaniKani parts:** 22: WaniKani radicals that are not a KH part, a kanji or a radical (list below).
+**Unique WaniKani parts:** 22: WaniKani radicals that are not a KH part, a shipped kanji or a radical (list below).
 
 ## Histograms
 
@@ -27,7 +27,7 @@ How many parts are used by how many kanji: the kanji whose KH parts list the par
 | Used by N kanji | 0 | 1 | 2 | 3 | 4 | 5–9 | 10–19 | 20–49 | 50–99 | 100+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | All KH parts | 0 | 207 | 143 | 80 | 53 | 130 | 71 | 48 | 12 | 5 |
-| KH parts: kanji | 0 | 187 | 115 | 63 | 33 | 92 | 41 | 22 | 7 | 3 |
+| KH parts: shipped kanji | 0 | 187 | 115 | 63 | 33 | 92 | 41 | 22 | 7 | 3 |
 | KH parts: radical | 0 | 5 | 8 | 8 | 6 | 13 | 24 | 23 | 5 | 2 |
 | KH parts: starred | 0 | 3 | 3 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | KH parts: single stroke | 0 | 3 | 2 | 0 | 0 | 5 | 2 | 0 | 0 | 0 |
@@ -37,7 +37,7 @@ How many parts are used by how many kanji: the kanji whose KH parts list the par
 
 ## KH parts
 
-- **Distinct parts:** 749: 563 kanji, 94 radical, 9 starred, 12 single stroke, 36 shared with WaniKani, 35 unique.
+- **Distinct parts:** 749: 563 shipped kanji, 94 radical, 9 starred, 12 single stroke, 36 shared with WaniKani, 35 unique.
 - **Exceptions:** 瓦: no parts before the #32 audit, 5+ parts now (mostly single strokes). Left out of the counts below.
 - **Parts per kanji** (2425 kanji): 1: 17, 2: 1722, 3: 497, 4: 167, 5: 20, 6: 1, 7: 1.
 - **3 or fewer parts:** 2236 kanji (92.2%), of which 0 have none. **4:** 167. **5+:** 22: 楽 面 承 寝 率 極 寒 渋 龍 薦 獣 鬱 摂 慶 塁 葛 塞 喩 烏 叡 燦 黎.
@@ -85,7 +85,7 @@ Part, then the number of kanji whose KH parts list it:
 
 ## Unique WaniKani parts (22)
 
-WaniKani radicals that are not a KH part, a kanji or a radical. Part, then the number of kanji whose glyph graph has it (0: our breakdowns never name it):
+WaniKani radicals that are not a KH part, a shipped kanji or a radical. Part, then the number of kanji whose glyph graph has it (0: our breakdowns never name it):
 
 𡗗 10 · 兌 6 · 夋 6 · 圣 5 · 复 5 · 喿 4 · 爰 4 · 禺 4 · 辟 4 · 壴 3 · 扁 3 · 敝 3 · 苟 3 · 丆 1 · 坴 1 · L 0 · ホ 0 · 巩 0 · 离 0 · 龸 0 · 𠫓 0 · 𭕄 0
 
@@ -98,4 +98,4 @@ Part, then the number of kanji whose KH parts list it:
 ## WaniKani
 
 - 491 radicals (downloaded 2026-12-20): 476 with a character, 15 pictures only.
-- By kind: 58 piece, 74 radical, 343 kanji, 1 single stroke.
+- By kind: 58 piece, 74 radical, 343 shipped kanji, 1 single stroke.

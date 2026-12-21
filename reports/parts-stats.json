@@ -16,7 +16,7 @@
   "khParts": {
     "distinct": 749,
     "byKind": {
-      "kanji": 563,
+      "shipped kanji": 563,
       "radical": 94,
       "shared with WaniKani": 36,
       "single stroke": 12,
@@ -36,7 +36,7 @@
         "50–99": 12,
         "100+": 5
       },
-      "kanji": {
+      "shipped kanji": {
         "0": 0,
         "1": 187,
         "2": 115,
@@ -714,7 +714,7 @@
     "byKind": {
       "piece": 58,
       "radical": 74,
-      "kanji": 343,
+      "shipped kanji": 343,
       "single stroke": 1
     },
     "downloaded": "2026-12-20"

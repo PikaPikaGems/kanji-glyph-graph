@@ -462,6 +462,24 @@ const notKanjiOrRadical = notShippedKanji.filter(
   (k) => categoryOf(k) !== "radical"
 );
 
+// Non-kanji parts by how many kanji use them, in bins that add up.
+const NON_KANJI_BINS = [
+  ["1", 1, 1],
+  ["2", 2, 2],
+  ["3", 3, 3],
+  ["4", 4, 4],
+  ["5–9", 5, 9],
+  ["10–19", 10, 19],
+  ["20+", 20, Infinity],
+];
+const nonKanjiColumns = [
+  ["All non-kanji parts", notShippedKanji],
+  ["Radicals", notShippedKanji.filter((k) => categoryOf(k) === "radical")],
+  ["Not a radical", notKanjiOrRadical],
+];
+const inBin = (keys, lo, hi) =>
+  keys.filter((k) => khUse(k) >= lo && khUse(k) <= hi).length;
+
 const inline = (items) =>
   items.map(({ part, kanji }) => `${part} ${kanji}`).join(" · ") || "none";
 
@@ -611,6 +629,21 @@ ${inline(stats.wanikaniOnlyPieces.parts)}
 Part, then the number of kanji whose KH parts list it:
 
 ${inline(stats.sharedPieces.parts)}
+
+## Non-kanji parts by how many kanji use them
+
+Every part that is not a shipped kanji: ${notShippedKanji.length}. Each column adds up to its total.
+
+${table(
+  ["Used by", ...nonKanjiColumns.map(([name]) => name)],
+  [
+    ...NON_KANJI_BINS.map(([name, lo, hi]) => [
+      `${name} kanji`,
+      ...nonKanjiColumns.map(([, keys]) => inBin(keys, lo, hi)),
+    ]),
+    ["**Total**", ...nonKanjiColumns.map(([, keys]) => `**${keys.length}**`)],
+  ]
+)}
 
 ## Parts that are not a shipped kanji or a radical (${notKanjiOrRadical.length})
 

@@ -145,6 +145,21 @@ Part, then the number of kanji whose KH parts list it:
 
 丷 35 · 𠂉 29 · 𠆢 20 · メ 14 · ナ 10 · 业 8 · 开 8 · 莫 8 · マ 7 · 㠯 6 · 咅 6 · 尞 6 · 𠔉 6 · 㐮 5 · 㑒 5 · 㦮 5 · 乍 5 · 啇 5 · 丩 4 · 冓 4 · 夆 4 · 戌 4 · 畐 4 · 𠦝 4 · 卬 3 · 堇 3 · 袁 3 · 龷 3 · 𦰩 3 · ユ 2 · 冘 2 · 弗 2 · 冋 1 · 夌 1 · 帚 1 · 禹 1
 
+## Non-kanji parts by how many kanji use them
+
+Every part that is not a shipped kanji: 186. Each column adds up to its total.
+
+| Used by | All non-kanji parts | Radicals | Not a radical |
+| --- | --- | --- | --- |
+| 1 kanji | 20 | 5 | 15 |
+| 2 kanji | 28 | 8 | 20 |
+| 3 kanji | 17 | 8 | 9 |
+| 4 kanji | 20 | 6 | 14 |
+| 5–9 kanji | 38 | 13 | 25 |
+| 10–19 kanji | 30 | 24 | 6 |
+| 20+ kanji | 33 | 30 | 3 |
+| **Total** | **186** | **94** | **92** |
+
 ## Parts that are not a shipped kanji or a radical (92)
 
 Starred, single-stroke, WaniKani-shared and unique parts, grouped by how many kanji use each (the kanji whose KH parts list them).

@@ -140,9 +140,10 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    part's strokes there: a part of the graph with that name, a single
    stroke of that type, a part of the graph with the same strokes under
    another name (右's 丆 is ナ), or strokes in a row drawn the way the part
-   is drawn elsewhere. A name counts only with the part's stroke count
-   (KanjiVG names 5 of 粛's strokes 米). The parts must cover every stroke (two may share up
-   to two: 哉's 土 and 戈 share the long 一). Overrides are written in this
+   is drawn elsewhere, or as `partDrawings` in `ours.json` says (侵*,
+   亲, 臤, 㐱: parts the graph never draws on their own). A name counts
+   only with the part's stroke count (KanjiVG names 5 of 粛's strokes 米).
+   The parts must cover every stroke (two may share up to two: 哉's 土 and 戈 share the long 一). Overrides are written in this
    order too, except those in `overrideOrder`, which keep the order they
    are written in: the search can't see a part drawn around another (倉
    `𠆢 戸 一 口`: 戸 is drawn around the extra bar). The report lists what the graph can't prove:
@@ -188,6 +189,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "strokePairs": { "pairs": { "㇔㇒": "丷" } }, // rule 7
   "overrides": { "果": ["日", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "巨": "its 匚 is written in 3 strokes" },
+  "partDrawings": { "parts": { "㐱": ["㇒㇏㇒㇒㇒"] } }, // stroke types of a part the graph never draws (rule 8)
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
   "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)

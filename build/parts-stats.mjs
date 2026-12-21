@@ -228,6 +228,26 @@ const histogram = (keys, use) =>
     ])
   );
 
+// How many unique and WaniKani-shared parts are used by 1, 2, 3 or 4+ kanji.
+const REUSE_BINS = [
+  ["1", 1, 1],
+  ["2", 2, 2],
+  ["3", 3, 3],
+  ["4+", 4, Infinity],
+];
+const reuse = (keys) =>
+  Object.fromEntries(
+    REUSE_BINS.map(([name, lo, hi]) => [
+      name,
+      keys.filter((k) => khUse(k) >= lo && khUse(k) <= hi).length,
+    ])
+  );
+const reuseRows = [
+  ["unique", uniqueKhParts],
+  [SHARED, sharedPieces],
+  ["unique + shared with WaniKani", [...uniqueKhParts, ...sharedPieces]],
+];
+
 const khKinds = [
   "shipped kanji",
   "radical",
@@ -342,6 +362,9 @@ const stats = {
       ),
     },
   },
+  reuse: Object.fromEntries(
+    reuseRows.map(([name, keys]) => [name, reuse(keys)])
+  ),
   uniqueKhParts: {
     count: uniqueKhParts.length,
     histogram: histogram(uniqueKhParts, khUse),
@@ -439,6 +462,19 @@ ${table(
 )}
 
 **Unique WaniKani parts:** ${wkOnlyPieces.length}: WaniKani radicals that are not a KH part, a shipped kanji or a radical (list below).
+
+### Reuse of unique and WaniKani-shared parts
+
+How many of these parts are used by 1, 2, 3 or 4+ kanji (the kanji whose KH parts list them).
+
+${table(
+  ["Parts", "Total", ...REUSE_BINS.map(([name]) => `${name} kanji`)],
+  reuseRows.map(([name, keys]) => [
+    name,
+    keys.length,
+    ...REUSE_BINS.map(([bin]) => stats.reuse[name][bin]),
+  ])
+)}
 
 ## Histograms
 

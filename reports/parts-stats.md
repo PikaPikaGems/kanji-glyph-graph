@@ -20,6 +20,16 @@ Each KH part is in the first category that applies.
 
 **Unique WaniKani parts:** 22: WaniKani radicals that are not a KH part, a shipped kanji or a radical (list below).
 
+### Reuse of unique and WaniKani-shared parts
+
+How many of these parts are used by 1, 2, 3 or 4+ kanji (the kanji whose KH parts list them).
+
+| Parts | Total | 1 kanji | 2 kanji | 3 kanji | 4+ kanji |
+| --- | --- | --- | --- | --- | --- |
+| unique | 35 | 5 | 12 | 3 | 15 |
+| shared with WaniKani | 36 | 4 | 3 | 5 | 24 |
+| unique + shared with WaniKani | 71 | 9 | 15 | 8 | 39 |
+
 ## Histograms
 
 How many parts are used by how many kanji: the kanji whose KH parts list the part. Unique WaniKani parts are never KH parts, so they count the kanji whose glyph graph has them at any depth.

@@ -245,9 +245,10 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
   };
 
   /**
-   * The parts in writing order and how sure that is: "graph" (levels 1-2),
-   * "kinds" (level 3), "partial" (every part found, but they leave strokes
-   * out or overlap more), or null when the graph can't place them.
+   * The parts in writing order, each part's strokes (0-based, in the same
+   * order) and how sure that is: "graph" (levels 1-2), "kinds" (level 3),
+   * "partial" (every part found, but they leave strokes out or overlap
+   * more), or null when the graph can't place them.
    */
   return (kanji, parts) => {
     if (parts.length < 2 || graphs[kanji] == null) return null;
@@ -257,20 +258,26 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
       if (sets.some((options) => options.length === 0)) continue;
       const found = level < 4 ? covers(strokeCount, sets) : placements(sets);
       if (found.length === 0) continue;
-      const orders = found.map((cover) =>
+      // Each cover in writing order: [[part, its strokes], …].
+      const placed = found.map((cover) =>
         parts
-          .map((part, i) => [part, Math.min(...cover[i])])
-          .sort((a, b) => a[1] - b[1])
-          .map(([part]) => part)
+          .map((part, i) => [part, cover[i]])
+          .sort((a, b) => Math.min(...a[1]) - Math.min(...b[1]))
       );
-      const asIs = orders.find((order) => order.join() === parts.join());
+      const orders = placed.map((cover) => cover.map(([part]) => part));
+      const asIs = orders.findIndex((order) => order.join() === parts.join());
       const agree = orders.every((order) => order.join() === orders[0].join());
-      if (asIs == null && !agree) return null;
+      if (asIs === -1 && !agree) return null;
       // Partial placements can find a part in the wrong place (鹿's コ):
       // they only confirm the list's own order, never change it.
-      if (level === 4 && asIs == null) return null;
+      if (level === 4 && asIs === -1) return null;
       const sure = ["graph", "graph", "kinds", "partial"][level - 1];
-      return { parts: asIs ?? orders[0], sure };
+      const chosen = placed[asIs === -1 ? 0 : asIs];
+      return {
+        parts: chosen.map(([part]) => part),
+        strokes: chosen.map(([, set]) => set),
+        sure,
+      };
     }
     return null;
   };

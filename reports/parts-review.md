@@ -467,14 +467,9 @@ The same radical listed as different characters (卩 in 氾, 㔾 in 犯). Learne
 | 5 | 乚 | 札毛礼乳己七乱龍也孔巴巳胤 |
 | 5 | 乛 | 皮慶 |
 
-## Parts rare in KH parts but common inside kanji (5)
+## Parts rare in KH parts but common inside kanji (0)
 
-Listed by 1–2 kanji, but drawn inside many more (inside another part, like 旡 inside 既 in 概). Learners do meet them.
+Listed by 1–2 kanji, but drawn in many more, where the kanji's KH parts cut across it or leave it out. Kanji where it sits inside one listed part (屮 inside 屯 in 純) are not counted: learners meet it there as part of that part.
 
-| Part | Listed by | Inside (glyph graph) |
+| Part | Listed by | Drawn in (glyph graph) |
 | --- | --- | --- |
-| 屮 | 屯雛 | 9: 逆純鈍頓遡屯塑雛朔 |
-| 禸 | 離璃 | 8: 離属遇偶愚隅璃嘱 |
-| 㐄 | 降 | 7: 降舞隣瞬傑麟舜 |
-| 釆 | 番釈 | 5: 番審釈翻藩 |
-| 屰 | 逆朔 | 4: 逆遡塑朔 |

@@ -148,26 +148,38 @@ for (const kanji of kanjiList) {
 
 // Glyph graphs: key → the kanji whose graph has a part with that character.
 const graphUsers = new Map();
+// The same, leaving out kanji where the part is only drawn inside one of the
+// kanji's own KH parts (屮 inside 屯 in 純, inside 屰 in 逆): learners meet it
+// there as part of the bigger part, not on its own.
+const graphUsersOutsideParts = new Map();
+const addUser = (users, key, kanji) => {
+  if (!users.has(key)) users.set(key, new Set());
+  users.get(key).add(kanji);
+};
 const codeOf = (char) => char.codePointAt(0).toString(16).padStart(5, "0");
 for (const kanji of kanjiList) {
   const file = path.join(ROOT, "data", `${codeOf(kanji)}.json`);
   if (!fs.existsSync(file)) continue;
   const { a } = JSON.parse(fs.readFileSync(file, "utf8"));
-  const visit = (node, isRoot) => {
+  const listed = new Set((khParts[kanji]?.[1] ?? []).map(keyOf));
+  const visit = (node, isRoot, insidePart) => {
     if (typeof node === "number") return;
     const [char, , kids] = node;
-    if (!isRoot && char !== 0) {
-      const key = keyOf(char);
-      if (!graphUsers.has(key)) graphUsers.set(key, new Set());
-      graphUsers.get(key).add(kanji);
+    const key = char === 0 ? null : keyOf(char);
+    if (!isRoot && key) {
+      addUser(graphUsers, key, kanji);
+      if (!insidePart) addUser(graphUsersOutsideParts, key, kanji);
     }
-    kids.forEach((kid) => visit(kid, false));
+    const inside = insidePart || (!isRoot && listed.has(key));
+    kids.forEach((kid) => visit(kid, false, inside));
   };
-  visit(a, true);
+  visit(a, true, false);
 }
 
 const khUse = (key) => khUsers.get(key)?.size ?? 0;
 const graphUse = (key) => graphUsers.get(key)?.size ?? 0;
+const graphUseOutsideParts = (key) =>
+  graphUsersOutsideParts.get(key)?.size ?? 0;
 
 // ---------------------------------------------------------------------------
 // The sets
@@ -789,21 +801,23 @@ reviewChecks.push(
 const hidden = khKeys
   .filter(
     (k) =>
-      categoryOf(k) !== "shipped kanji" && khUse(k) <= 2 && graphUse(k) >= 4
+      categoryOf(k) !== "shipped kanji" &&
+      khUse(k) <= 2 &&
+      graphUseOutsideParts(k) >= 4
   )
-  .sort(byUse(graphUse));
+  .sort(byUse(graphUseOutsideParts));
 reviewChecks.push(
   [
     `## Parts rare in KH parts but common inside kanji (${hidden.length})`,
     "",
-    "Listed by 1–2 kanji, but drawn inside many more (inside another part, like 旡 inside 既 in 概). Learners do meet them.",
+    "Listed by 1–2 kanji, but drawn in many more, where the kanji's KH parts cut across it or leave it out. Kanji where it sits inside one listed part (屮 inside 屯 in 純) are not counted: learners meet it there as part of that part.",
     "",
     table(
-      ["Part", "Listed by", "Inside (glyph graph)"],
+      ["Part", "Listed by", "Drawn in (glyph graph)"],
       hidden.map((k) => [
         khShown.get(k) ?? k,
         [...khUsers.get(k)].join(""),
-        `${graphUse(k)}: ${[...graphUsers.get(k)].join("")}`,
+        `${graphUseOutsideParts(k)}: ${[...graphUsersOutsideParts.get(k)].join("")}`,
       ])
     ),
   ].join("\n")

@@ -9,7 +9,8 @@
  * with its pieces: a kanji whose parts list has them in a row swaps them for
  * the part. --phonetic reads kanji-heatmap's public/json/v2/kanji_parts.json
  * ({ kanji: [parts, sound part] }) and counts the kanji whose sound part is
- * not one of their parts, before and after.
+ * not one of their parts, before and after. --json prints only the swapped
+ * kanji's new lists ({ kanji: parts }), to copy into overrides.
  *
  * For each kanji whose glyph graph draws the part (a node with that name,
  * Type I or II) without listing it, the KH parts' strokes come from the
@@ -40,6 +41,7 @@ const readJson = (...parts) =>
   JSON.parse(fs.readFileSync(path.join(ROOT, ...parts), "utf8"));
 
 const args = process.argv.slice(2);
+const asJson = args.includes("--json");
 const phoneticPath = args
   .find((arg) => arg.startsWith("--phonetic="))
   ?.slice("--phonetic=".length);
@@ -180,6 +182,14 @@ for (const { name: part, pieces } of specs) {
     after[kanji] = next;
     swapped.add(kanji);
   }
+}
+
+if (asJson) {
+  const swaps = Object.fromEntries(
+    [...swapped].map((kanji) => [kanji, after[kanji]])
+  );
+  console.log(JSON.stringify(swaps));
+  process.exit(0);
 }
 
 // ---- Stats ------------------------------------------------------------

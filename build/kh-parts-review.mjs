@@ -11,16 +11,13 @@ const ORDER = [
   "KanjiVG, with small pieces",
   "KanjiVG coarsest cut",
   "KanjiVG",
-  "kept",
   "override",
   "no parts",
   "no parts (rare pieces)",
-  "no parts (ours)",
 ];
 
 const SOURCE_NAMES = {
   kv: "KanjiVG",
-  kept: "kept-parts.json",
   ours: "ours.json",
 };
 

@@ -303,8 +303,8 @@
   "wanikaniOnlyPieces": {
     "count": 22,
     "histogramInGlyphGraphs": {
-      "0": 7,
-      "1": 2,
+      "0": 8,
+      "1": 1,
       "2": 0,
       "3": 4,
       "4": 4,
@@ -368,10 +368,6 @@
         "kanji": 3
       },
       {
-        "part": "丆",
-        "kanji": 1
-      },
-      {
         "part": "坴",
         "kanji": 1
       },
@@ -381,6 +377,10 @@
       },
       {
         "part": "ホ",
+        "kanji": 0
+      },
+      {
+        "part": "丆",
         "kanji": 0
       },
       {

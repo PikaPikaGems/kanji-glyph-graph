@@ -152,6 +152,26 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    - `orderPartsLeaveStrokesOut`: every part found, but they leave strokes
      out (亀's 电). The order is only
      checked, never changed, and the parts need a look.
+9. **Type I follows KH parts, not strictly** (user, 2026-12-20, #30).
+   `build/kh-type-i.mjs` fits each kanji's Type I tree to the part strokes
+   that rule 8 finds. Type II stays as the graph builds it, in stroke order.
+   - Every part of 2+ strokes becomes a node, named as KH parts names it
+     (合's 人 becomes 𠆢).
+   - A bigger group of the graph stays above it (場: 土, then 昜 → 旦 勿).
+   - Loose strokes are grouped into the part (身's strokes 2–5 become 月),
+     and a group the part cuts across is opened (様's 羊 gives way to
+     丷 三).
+   - A tree can't share a stroke, so the part written first keeps it
+     (職's long 一 stays in 音, and 戈 is named on its other strokes).
+   - When parts share strokes or leave strokes out, the match is less
+     sure: the tree is only renamed, and only on groups with no name or
+     the same part's name. Otherwise it is left as it is.
+     The report lists:
+   - `typeINotFitted`: Type I left as the graph builds it, because rule 8
+     can't place the parts (`orderNotProved`) or the less sure match
+     doesn't fit (衷, 巨).
+   - `typeIOpenedGroups`: a group of the graph was opened. Worth a look.
+   - `typeISharedStrokes`: parts share a stroke.
 
 ## `ours.json`
 

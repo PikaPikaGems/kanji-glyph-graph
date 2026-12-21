@@ -87,7 +87,9 @@ draw();
 
 - `data/<code>.json`: one kanji per file, named by its code point in 5 hex
   digits (国 → `056fd.json`). The format is at the top of
-  `build/build-data.mjs`.
+  `build/build-data.mjs`. Type I follows KH parts (every part is a node of
+  the tree), Type II stays in stroke order (`raw-data/kh-parts/README.md`,
+  rule 9).
 - `kanjivg-svg/<code>.svg`: each kanji's KanjiVG SVG, unchanged (KanjiVG
   commit `9b39713`, CC BY-SA 3.0, see `kanjivg-svg/README.md`).
 - `stroke-counts.json`: `{ kanji: strokes }`, the stroke count of KanjiVG's

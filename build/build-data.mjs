@@ -21,9 +21,10 @@
  * A data file is { t, a, b? }:
  *
  *   t  the kanji's stroke types in stroke order, one character per stroke
- *   a  Type I: a part may wrap around other parts (国 = 囗 + 玉)
- *   b  Type II: only strokes written in a row (国 = 冂 + 玉 + 一); left out
- *      when it is the same as a
+ *   a  Type I: a part may wrap around other parts (国 = 囗 + 玉), fitted
+ *      to the KH parts (build/kh-type-i.mjs)
+ *   b  Type II: only strokes written in a row (国 = 冂 + 玉 + 一), as the
+ *      graph builds it; left out when it is the same as a
  *
  * A part is [character, wraps, kids]: character 0 when the part has no name,
  * wraps 1 when it wraps around the part after it (KanjiVG draws it in two
@@ -41,6 +42,7 @@ import { buildKhParts, readKhPartsSources } from "./kh-parts.mjs";
 import { renderKhPartsReview } from "./kh-parts-review.mjs";
 import { buildGlyphGraph, readGlyphGraphSources } from "./glyph-graph.mjs";
 import { makeWritingOrder } from "./kh-order.mjs";
+import { fitTypeI } from "./kh-type-i.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RAW_DIR = path.join(ROOT, "raw-data");
@@ -126,34 +128,12 @@ const compact = (kanji, { a, b }) => {
   return out;
 };
 
-fs.mkdirSync(DATA_DIR, { recursive: true });
-const written = new Set();
+// The graph as KanjiVG and the gap filler build it: what the writing order
+// below is proved on, before Type I is fitted to the KH parts.
 const dataFiles = {};
 for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
-  const file = fileOf(kanji);
-  written.add(file);
   dataFiles[kanji] = compact(kanji, graph);
-  fs.writeFileSync(
-    path.join(DATA_DIR, file),
-    `${JSON.stringify(dataFiles[kanji])}\n`
-  );
 }
-// A kanji no longer built loses its file.
-for (const file of fs.readdirSync(DATA_DIR)) {
-  if (file.endsWith(".json") && !written.has(file)) {
-    fs.rmSync(path.join(DATA_DIR, file));
-  }
-}
-console.log(`data/: ${written.size} kanji`);
-
-// { kanji: strokes }, in the list's order, one line per kanji.
-fs.writeFileSync(
-  COUNTS_PATH,
-  `{\n${kanjiList
-    .map((kanji) => `  ${JSON.stringify(kanji)}: ${strokesOfKanji(kanji)}`)
-    .join(",\n")}\n}\n`
-);
-
 // ---------------------------------------------------------------------------
 // KH parts in writing order, proved on the graph (build/kh-order.mjs)
 // ---------------------------------------------------------------------------
@@ -171,26 +151,94 @@ fs.writeFileSync(
   const partial = [];
   // Overrides in ours.json's overrideOrder keep the order they are written in.
   const asWritten = new Set([...(khSources.ours.overrideOrder?.kanji ?? "")]);
+  // Type I fitted to the KH parts (build/kh-type-i.mjs). Two names are one
+  // part when KH parts shows them the same way (𠂊 is ク, ナ is 𠂇).
+  const displayAs = khSources.ours.displayAs ?? {};
+  const shown = (char) => {
+    const canon = khParts.helpers.canon(char.replace(/\*+$/, ""));
+    return displayAs[canon] ?? canon;
+  };
+  const samePart = (a, b) => shown(a) === shown(b);
+  const typeINotFitted = [];
+  const typeIOpened = [];
+  const typeIShared = [];
   for (const [kanji, entry] of Object.entries(khParts.report.kanji)) {
-    if (entry.parts.length < 2 || asWritten.has(kanji)) continue;
+    if (entry.parts.length < 2) continue;
     const found = writingOrder(kanji, entry.parts);
+    if (!asWritten.has(kanji)) {
+      if (found == null) notProved.push(kanji);
+      else {
+        if (found.sure === "kinds") byStrokeKinds.push(kanji);
+        if (found.sure === "partial") partial.push(kanji);
+        entry.parts = found.parts;
+      }
+    }
     if (found == null) {
-      notProved.push(kanji);
+      typeINotFitted.push(kanji);
       continue;
     }
-    if (found.sure === "kinds") byStrokeKinds.push(kanji);
-    if (found.sure === "partial") partial.push(kanji);
-    entry.parts = found.parts;
+    const graph = glyphGraph.graphs[kanji];
+    const before = structuredClone(graph.a);
+    const fitted = fitTypeI(
+      graph.a,
+      found.parts.map((part, i) => [part, found.strokes[i]]),
+      found.sure !== "partial",
+      samePart
+    );
+    if (!fitted.fitted) {
+      typeINotFitted.push(kanji);
+      continue;
+    }
+    // Type II keeps the graph as built: in stroke order.
+    graph.b ??= before;
+    if (fitted.opened) typeIOpened.push(kanji);
+    if (fitted.shared.length > 0) typeIShared.push(kanji);
   }
   Object.assign(khParts.report, {
     orderNotProved: notProved,
     orderByStrokeKinds: byStrokeKinds,
     orderPartsLeaveStrokesOut: partial,
+    typeINotFitted,
+    typeIOpenedGroups: typeIOpened,
+    typeISharedStrokes: typeIShared,
   });
+  console.log(
+    `Type I: ${typeINotFitted.length} kanji not fitted to their KH parts, ${typeIOpened.length} with a graph group opened, ${typeIShared.length} with parts that share a stroke`
+  );
   console.log(
     `KH parts order: ${notProved.length} kanji the graph can't place, ${byStrokeKinds.length} placed by stroke kinds, ${partial.length} whose parts leave strokes out`
   );
 }
+
+// ---------------------------------------------------------------------------
+// Data files: the graph, with Type I fitted to the KH parts
+// ---------------------------------------------------------------------------
+
+fs.mkdirSync(DATA_DIR, { recursive: true });
+const written = new Set();
+for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
+  const file = fileOf(kanji);
+  written.add(file);
+  fs.writeFileSync(
+    path.join(DATA_DIR, file),
+    `${JSON.stringify(compact(kanji, graph))}\n`
+  );
+}
+// A kanji no longer built loses its file.
+for (const file of fs.readdirSync(DATA_DIR)) {
+  if (file.endsWith(".json") && !written.has(file)) {
+    fs.rmSync(path.join(DATA_DIR, file));
+  }
+}
+console.log(`data/: ${written.size} kanji`);
+
+// { kanji: strokes }, in the list's order, one line per kanji.
+fs.writeFileSync(
+  COUNTS_PATH,
+  `{\n${kanjiList
+    .map((kanji) => `  ${JSON.stringify(kanji)}: ${strokesOfKanji(kanji)}`)
+    .join(",\n")}\n}\n`
+);
 
 // One line per kanji, so a change to the rules shows as a readable diff:
 // "場": ["agreement", ["土", "旦", "勿"], "kv"].

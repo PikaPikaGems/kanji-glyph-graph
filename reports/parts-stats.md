@@ -43,7 +43,7 @@ How many parts are used by how many kanji: the kanji whose KH parts list the par
 | KH parts: single stroke | 0 | 3 | 2 | 0 | 0 | 5 | 2 | 0 | 0 | 0 |
 | KH parts: shared with WaniKani | 0 | 4 | 3 | 5 | 6 | 13 | 2 | 3 | 0 | 0 |
 | KH parts: unique | 0 | 5 | 12 | 3 | 7 | 6 | 2 | 0 | 0 | 0 |
-| Unique WaniKani parts (glyph graph) | 7 | 2 | 0 | 4 | 4 | 4 | 1 | 0 | 0 | 0 |
+| Unique WaniKani parts (glyph graph) | 8 | 1 | 0 | 4 | 4 | 4 | 1 | 0 | 0 | 0 |
 
 ## Shipped kanji by number of distinct parts
 
@@ -137,7 +137,7 @@ Part, then the number of kanji whose KH parts list it:
 
 WaniKani radicals that are not a KH part, a shipped kanji or a radical. Part, then the number of kanji whose glyph graph has it (0: our breakdowns never name it):
 
-𡗗 10 · 兌 6 · 夋 6 · 圣 5 · 复 5 · 喿 4 · 爰 4 · 禺 4 · 辟 4 · 壴 3 · 扁 3 · 敝 3 · 苟 3 · 丆 1 · 坴 1 · L 0 · ホ 0 · 巩 0 · 离 0 · 龸 0 · 𠫓 0 · 𭕄 0
+𡗗 10 · 兌 6 · 夋 6 · 圣 5 · 复 5 · 喿 4 · 爰 4 · 禺 4 · 辟 4 · 壴 3 · 扁 3 · 敝 3 · 苟 3 · 坴 1 · L 0 · ホ 0 · 丆 0 · 巩 0 · 离 0 · 龸 0 · 𠫓 0 · 𭕄 0
 
 ## Parts shared with WaniKani (36)
 

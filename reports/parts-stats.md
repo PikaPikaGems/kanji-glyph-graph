@@ -20,6 +20,16 @@ Each KH part is in the first category that applies.
 
 **Unique WaniKani parts:** 22: WaniKani radicals that are not a KH part, a shipped kanji or a radical (list below).
 
+### Reuse of unique and WaniKani-shared parts
+
+How many of these parts are used by 1, 2, 3 or 4+ kanji (the kanji whose KH parts list them).
+
+| Parts | Total | 1 kanji | 2 kanji | 3 kanji | 4+ kanji |
+| --- | --- | --- | --- | --- | --- |
+| unique | 35 | 5 | 12 | 3 | 15 |
+| shared with WaniKani | 36 | 4 | 3 | 5 | 24 |
+| unique + shared with WaniKani | 71 | 9 | 15 | 8 | 39 |
+
 ## Histograms
 
 How many parts are used by how many kanji: the kanji whose KH parts list the part. Unique WaniKani parts are never KH parts, so they count the kanji whose glyph graph has them at any depth.
@@ -34,6 +44,46 @@ How many parts are used by how many kanji: the kanji whose KH parts list the par
 | KH parts: shared with WaniKani | 0 | 4 | 3 | 5 | 6 | 13 | 2 | 3 | 0 | 0 |
 | KH parts: unique | 0 | 5 | 12 | 3 | 7 | 6 | 2 | 0 | 0 | 0 |
 | Unique WaniKani parts (glyph graph) | 7 | 2 | 0 | 4 | 4 | 4 | 1 | 0 | 0 | 0 |
+
+## Shipped kanji by number of distinct parts
+
+All 2426 shipped kanji, exceptions included. A part listed more than once counts once (品 has 1).
+
+| Distinct parts | Kanji | Share |
+| --- | --- | --- |
+| 1 | 17 | 0.7% |
+| 2 | 1722 | 71.0% |
+| 3 | 497 | 20.5% |
+| 4 | 167 | 6.9% |
+| 5+ | 23 | 0.9% |
+
+The 23 kanji with 5+ distinct parts:
+
+| Kanji | Parts |
+| --- | --- |
+| 楽 | 白 冫 ノ 丶 木 |
+| 面 | 一 ノ 囗 丨 丨 二 |
+| 承 | 了 三 フ ノ ㇏ |
+| 寝 | 宀 丬 ヨ 冖 又 |
+| 率 | 玄 冫 ノ 丶 十 |
+| 極 | 木 二 ㇉ 口 又 |
+| 寒 | 宀 井 一 八 ⺀ |
+| 渋 | 氵 止 冫 ノ 丶 |
+| 龍 | 立 月 一 ㇉ 一 乚 三 |
+| 薦 | 艹 广 罒* 丂 灬 |
+| 獣 | ⺍ 田 一 口 犬 |
+| 鬱 | 缶 木 木 冖 鬯 彡 |
+| 摂 | 扌 耳 冫 ノ 丶 |
+| 慶 | 广 罒* 乛 心 夂 |
+| 塁 | 田 冫 ノ 丶 土 |
+| 葛 | 艹 日 勹 人 𠃊 |
+| 塞 | 宀 井 一 八 土 |
+| 瓦 | 一 丨 ノ 乙 丶 |
+| 喩 | 口 入 一 月 巜 |
+| 烏 | ノ 口 一 ㇆ 灬 |
+| 叡 | 卜 冖 一 人 八 目 又 |
+| 燦 | 火 卜 夕 又 米 |
+| 黎 | 禾 勹 ノ 人 氺 |
 
 ## KH parts
 

@@ -228,6 +228,26 @@ const histogram = (keys, use) =>
     ])
   );
 
+// How many unique and WaniKani-shared parts are used by 1, 2, 3 or 4+ kanji.
+const REUSE_BINS = [
+  ["1", 1, 1],
+  ["2", 2, 2],
+  ["3", 3, 3],
+  ["4+", 4, Infinity],
+];
+const reuse = (keys) =>
+  Object.fromEntries(
+    REUSE_BINS.map(([name, lo, hi]) => [
+      name,
+      keys.filter((k) => khUse(k) >= lo && khUse(k) <= hi).length,
+    ])
+  );
+const reuseRows = [
+  ["unique", uniqueKhParts],
+  [SHARED, sharedPieces],
+  ["unique + shared with WaniKani", [...uniqueKhParts, ...sharedPieces]],
+];
+
 const khKinds = [
   "shipped kanji",
   "radical",
@@ -261,6 +281,21 @@ const kanjiWith = (test) =>
     .reduce((sum, [, count]) => sum + count, 0);
 const percent = (n, of) => `${((100 * n) / of).toFixed(1)}%`;
 const fivePlus = analysed.filter((kanji) => partCount(kanji) >= 5);
+
+// All shipped kanji (exceptions included) by their number of distinct parts.
+const PER_KANJI_BINS = [
+  ["1", 1, 1],
+  ["2", 2, 2],
+  ["3", 3, 3],
+  ["4", 4, 4],
+  ["5+", 5, Infinity],
+];
+const kanjiByPartCount = Object.fromEntries(
+  PER_KANJI_BINS.map(([name, lo, hi]) => [
+    name,
+    kanjiList.filter((k) => partCount(k) >= lo && partCount(k) <= hi),
+  ])
+);
 
 // Where a piece's character is in Unicode, which says whether phones draw it.
 const blockOf = (char) => {
@@ -332,6 +367,9 @@ const stats = {
   kanji: kanjiList.length,
   exceptions,
   partsPerKanji,
+  allKanjiByPartCount: Object.fromEntries(
+    Object.entries(kanjiByPartCount).map(([name, list]) => [name, list.length])
+  ),
   khParts: {
     distinct: khKeys.length,
     byKind: countBy(khKeys, categoryOf),
@@ -342,6 +380,9 @@ const stats = {
       ),
     },
   },
+  reuse: Object.fromEntries(
+    reuseRows.map(([name, keys]) => [name, reuse(keys)])
+  ),
   uniqueKhParts: {
     count: uniqueKhParts.length,
     histogram: histogram(uniqueKhParts, khUse),
@@ -440,6 +481,19 @@ ${table(
 
 **Unique WaniKani parts:** ${wkOnlyPieces.length}: WaniKani radicals that are not a KH part, a shipped kanji or a radical (list below).
 
+### Reuse of unique and WaniKani-shared parts
+
+How many of these parts are used by 1, 2, 3 or 4+ kanji (the kanji whose KH parts list them).
+
+${table(
+  ["Parts", "Total", ...REUSE_BINS.map(([name]) => `${name} kanji`)],
+  reuseRows.map(([name, keys]) => [
+    name,
+    keys.length,
+    ...REUSE_BINS.map(([bin]) => stats.reuse[name][bin]),
+  ])
+)}
+
 ## Histograms
 
 How many parts are used by how many kanji: the kanji whose KH parts list the part. Unique WaniKani parts are never KH parts, so they count the kanji whose glyph graph has them at any depth.
@@ -459,6 +513,26 @@ ${table(
       ),
     ],
   ]
+)}
+
+## Shipped kanji by number of distinct parts
+
+All ${kanjiList.length} shipped kanji, exceptions included. A part listed more than once counts once (品 has 1).
+
+${table(
+  ["Distinct parts", "Kanji", "Share"],
+  PER_KANJI_BINS.map(([name]) => [
+    name,
+    kanjiByPartCount[name].length,
+    percent(kanjiByPartCount[name].length, kanjiList.length),
+  ])
+)}
+
+The ${kanjiByPartCount["5+"].length} kanji with 5+ distinct parts:
+
+${table(
+  ["Kanji", "Parts"],
+  kanjiByPartCount["5+"].map((k) => [k, khParts[k][1].join(" ")])
 )}
 
 ## KH parts

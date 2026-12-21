@@ -540,7 +540,7 @@
     "習": ["KanjiVG",["羽","白"],"kv"],
     "存": ["KanjiVG",["一","亻","子"],"kv"],
     "権": ["KanjiVG, with small pieces",["木","𠂉","一","隹"],"kv"],
-    "門": ["override",["日","日"],"ours"],
+    "門": ["override",["日*","日*"],"ours"],
     "専": ["KanjiVG",["一","由","寸"],"kv"],
     "治": ["KanjiVG",["氵","台"],"kv"],
     "例": ["KanjiVG",["亻","列"],"kv"],

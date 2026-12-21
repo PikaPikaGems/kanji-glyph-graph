@@ -66,7 +66,7 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
       strokes ("KanjiVG coarsest cut").
    4. Otherwise no parts. A kanji with 7+ strokes needs an override or
       kept parts. `noParts` is empty on purpose: every kanji shows parts
-      (user, 2026-12-21), so 門 is `日 日` and 羽 is `习 习`.
+      (user, 2026-12-21), so 門 is `日* 日*` and 羽 is `习 习`.
    - A one-piece cut is never shown (巳 `己`, 才 `扌`: lookalikes), and
      cuts made only of bare strokes (`strokeChars` and the CJK Strokes
      block) show no parts (口, 二, 川). 乙 is a part, so 九 `丿 乙` shows.
@@ -216,6 +216,8 @@ take it out of this file. A kanji is never in both this file and
   察 際 擦). KanjiVG names it 月 (user, 2026-12-20).
 - `罒*` 4: 罒 (5) without its left vertical: 广's sweep is its left side.
   The deer head of 鹿 慶 薦 (and so 麓 麗) (user, 2026-12-20, #7).
+- `日*` 4: 日's strokes (㇑ ㇕ ㇐ ㇐) on a long left leg, each half of 門
+  (user, 2026-12-21; revisit in #44).
 - `冎` 6: its count in 骨 (10 strokes, less 月's 4). KanjiVG has no drawing
   of it alone, and Unihan's 5 is the mainland form.
 

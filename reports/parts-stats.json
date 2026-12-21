@@ -2,8 +2,8 @@
   "definitions": "See build/parts-stats.mjs. Counts are from our KH parts and glyph graphs, never WaniKani's breakdowns. A kanji's parts are its distinct parts.",
   "kanji": 2426,
   "partsPerKanji": {
-    "0": 47,
-    "1": 10,
+    "0": 45,
+    "1": 12,
     "2": 1696,
     "3": 485,
     "4": 167,
@@ -12,16 +12,16 @@
     "7": 1
   },
   "khParts": {
-    "distinct": 747,
+    "distinct": 748,
     "byKind": {
       "kanji": 567,
       "radical": 95,
-      "piece": 85
+      "piece": 86
     },
     "histogram": {
       "all": {
         "0": 0,
-        "1": 215,
+        "1": 216,
         "2": 138,
         "3": 79,
         "4": 52,
@@ -57,7 +57,7 @@
       },
       "piece": {
         "0": 0,
-        "1": 18,
+        "1": 19,
         "2": 16,
         "3": 11,
         "4": 12,
@@ -70,10 +70,10 @@
     }
   },
   "khOnlyPieces": {
-    "count": 49,
+    "count": 50,
     "histogram": {
       "0": 0,
-      "1": 14,
+      "1": 15,
       "2": 13,
       "3": 5,
       "4": 7,
@@ -86,7 +86,7 @@
     "byUnicodeBlock": {
       "CJK Ext A": 2,
       "CJK Ext B or later": 6,
-      "CJK main block": 29,
+      "CJK main block": 30,
       "CJK Strokes": 4,
       "starred variant": 5,
       "kana": 3
@@ -250,6 +250,10 @@
       },
       {
         "part": "乑",
+        "kanji": 1
+      },
+      {
+        "part": "习",
         "kanji": 1
       },
       {
@@ -740,16 +744,15 @@
   },
   "strokeOrder": {
     "orderNotProved": 75,
-    "orderByStrokeKinds": 21,
+    "orderByStrokeKinds": 22,
     "orderPartsLeaveStrokesOut": 4
   },
   "decidedBy": {
     "KanjiVG": 2037,
     "kept": 176,
-    "override": 92,
+    "override": 94,
     "KanjiVG, with small pieces": 69,
     "no parts": 41,
-    "KanjiVG coarsest cut": 9,
-    "no parts (ours)": 2
+    "KanjiVG coarsest cut": 9
   }
 }

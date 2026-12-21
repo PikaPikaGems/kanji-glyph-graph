@@ -132,15 +132,17 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      other show as the part they make together. A drop then a left sweep
      side by side is 丷 (立 半 米 平 幸 商 南 帝 益 金 釜). A stroke is
      loose when no element KanjiVG names around it is one of the kanji's
-     other parts. A left sweep then a drop stays two strokes: stacked in
-     率 塁 渋 摂 兆, far apart in 亦 赤.
+     other parts. A left sweep then a drop is not paired here: stacked
+     (楽 率 塁 渋 摂 兆 飛) it is the part 冫* "flipped 冫", given by
+     overrides (user, 2026-12-21, #71); far apart (亦 赤) it stays two
+     strokes.
 8. **Writing order, proved on the glyph graph** (user, 2026-12-14). Parts
    show in the order they are first written (週 `周 ⻌`, 米 `丷 木`). The
    graph has every stroke's number, so `build/kh-order.mjs` finds each
    part's strokes there: a part of the graph with that name, a single
    stroke of that type, a part of the graph with the same strokes under
    another name (右's 丆 is ナ), or strokes in a row drawn the way the part
-   is drawn elsewhere, or as `partDrawings` in `ours.json` says (侵*,
+   is drawn elsewhere, or as `partDrawings` in `ours.json` says (侵*, 冫*,
    亲, 臤, 㐱: parts the graph never draws on their own). A name counts
    only with the part's stroke count (KanjiVG names 5 of 粛's strokes 米).
    The parts must cover every stroke (two may share up to two: 哉's 土 and 戈 share the long 一). Overrides are written in this

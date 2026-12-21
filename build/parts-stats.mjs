@@ -15,9 +15,13 @@
  *   any depth) has a part with that character. This is how WaniKani parts
  *   that are not KH parts are counted.
  * - A kanji's number of parts is its distinct parts: 品 has 1 (口).
+ * - Exceptions: a kanji that had no parts before the #32 audit and now has
+ *   5+ (瓦: one stroke each) is listed apart and left out of the
+ *   parts-per-kanji counts (noPartsBefore in raw-data/parts-stats/ours.json).
  *
- * Each part is one of three kinds, the first that applies:
+ * Each part is one of four kinds, the first that applies:
  *
+ * - single stroke: one stroke (一 丨 丶 ノ 亅 乚 ㇆ 𠃍 レ).
  * - kanji: one of our kanji (raw-data/external/filtered_kanji.json).
  * - radical: one of the 214 Kangxi radicals or one of their forms in the
  *   CJK Radicals Supplement, or the ideograph Unicode calls the same shape
@@ -56,7 +60,7 @@ const {
 } = readJson("raw-data", "kh-parts", "ours.json");
 const kanjiStrokes = readJson("stroke-counts.json");
 const unihanStrokes = readJson("raw-data", "external", "unihan-strokes.json");
-const { wanikaniSameAs, radicalForms } = readJson(
+const { wanikaniSameAs, radicalForms, noPartsBefore } = readJson(
   "raw-data",
   "parts-stats",
   "ours.json"
@@ -91,7 +95,21 @@ for (const [radical, [ideograph, number]] of Object.entries(unicodeRadicals)) {
 }
 const radicalChars = new Set(radicalNumber.keys());
 
+// Single-stroke parts: a part that is one stroke (一 丨 丶 ノ 亅 乚 ㇆ 𠃍 レ).
+// One stroke when it is a stroke character (strokeChars, the CJK Strokes
+// block), or, shown as another character, its source is (丿 → ノ); else by
+// its stroke count: KanjiVG's for a kanji, ours, then Unihan's.
+const strokeCharSet = new Set(Object.values(strokeChars));
+const isSingleStroke = (char) =>
+  [...groupOf(char)].some((c) => {
+    const code = c.codePointAt(0);
+    if (strokeCharSet.has(c)) return true;
+    if (code >= 0x31c0 && code <= 0x31ef) return true;
+    const count = kanjiStrokes[c] ?? ourStrokes[c] ?? unihanStrokes[c];
+    return count === 1;
+  });
 const kindOf = (char) => {
+  if (isSingleStroke(char)) return "single stroke";
   const group = [...groupOf(char)];
   if (group.some((c) => ourKanji.has(c))) return "kanji";
   if (group.some((c) => radicalChars.has(c))) return "radical";
@@ -188,16 +206,24 @@ const histogram = (keys, use) =>
     ])
   );
 
-const khKinds = ["kanji", "radical", "piece"];
+const khKinds = ["kanji", "radical", "piece", "single stroke"];
 const khOfKind = (kind) => khKeys.filter((k) => kindOf(k) === kind);
 
 // ---------------------------------------------------------------------------
 // Other numbers
 // ---------------------------------------------------------------------------
 
+// Exceptions: no parts before the #32 audit, 5+ parts now (see the top).
+const partCount = (kanji) => new Set(khParts[kanji]?.[1] ?? []).size;
+const exceptions = [...noPartsBefore].filter(
+  (kanji) => ourKanji.has(kanji) && partCount(kanji) >= 5
+);
+const exceptionSet = new Set(exceptions);
+const analysed = kanjiList.filter((kanji) => !exceptionSet.has(kanji));
+
 const partsPerKanji = {};
-for (const kanji of kanjiList) {
-  const n = new Set(khParts[kanji]?.[1] ?? []).size;
+for (const kanji of analysed) {
+  const n = partCount(kanji);
   partsPerKanji[n] = (partsPerKanji[n] ?? 0) + 1;
 }
 const kanjiWith = (test) =>
@@ -205,9 +231,7 @@ const kanjiWith = (test) =>
     .filter(([n]) => test(Number(n)))
     .reduce((sum, [, count]) => sum + count, 0);
 const percent = (n, of) => `${((100 * n) / of).toFixed(1)}%`;
-const fivePlus = kanjiList.filter(
-  (kanji) => new Set(khParts[kanji]?.[1] ?? []).size >= 5
-);
+const fivePlus = analysed.filter((kanji) => partCount(kanji) >= 5);
 
 // Where a piece's character is in Unicode, which says whether phones draw it.
 const blockOf = (char) => {
@@ -243,19 +267,6 @@ const kangxiUsed = kangxi.filter(({ number }) => numbersUsed.has(number));
 
 const wkKinds = countBy(wkKeys, kindOf);
 
-// Single-stroke parts: a part that is one stroke (一 丨 丶 ノ 亅 乚 ㇆ 𠃍 レ).
-// One stroke when it is a stroke character (strokeChars, the CJK Strokes
-// block), or, shown as another character, its source is (丿 → ノ); else by
-// its stroke count: KanjiVG's for a kanji, ours, then Unihan's.
-const strokeCharSet = new Set(Object.values(strokeChars));
-const isSingleStroke = (char) =>
-  [...groupOf(char)].some((c) => {
-    const code = c.codePointAt(0);
-    if (strokeCharSet.has(c)) return true;
-    if (code >= 0x31c0 && code <= 0x31ef) return true;
-    const count = kanjiStrokes[c] ?? ourStrokes[c] ?? unihanStrokes[c];
-    return count === 1;
-  });
 const singleStroke = khKeys.filter(isSingleStroke).sort(byUse(khUse));
 const singleStrokesPerKanji = {};
 for (const kanji of kanjiList) {
@@ -290,6 +301,7 @@ const stats = {
   definitions:
     "See build/parts-stats.mjs. Counts are from our KH parts and glyph graphs, never WaniKani's breakdowns. A kanji's parts are its distinct parts.",
   kanji: kanjiList.length,
+  exceptions,
   partsPerKanji,
   khParts: {
     distinct: khKeys.length,
@@ -370,7 +382,7 @@ const md = `# KH parts statistics
 
 Generated by \`build/parts-stats.mjs\` from \`reports/kh-parts.json\` and \`data/\`. Counts come from our own breakdowns. A kanji's parts are its distinct parts (品 has 1).
 
-- **Kinds:** kanji = one of our ${kanjiList.length} kanji; radical = a Kangxi radical or one of its forms in Unicode's radical blocks (氵 亻 ⻌, and also ク ⺀ 乛 㔾); piece = anything else (𠂉 丷 メ).
+- **Kinds:** single stroke = one stroke (一 丨 丶 ノ ㇆); kanji = one of our ${kanjiList.length} kanji; radical = a Kangxi radical or one of its forms in Unicode's radical blocks (氵 亻 ⻌, and also ク ⺀ 乛 㔾); piece = anything else (𠂉 丷 メ).
 - **Pieces** are compared with WaniKani's radicals by character (ｲ is 亻: \`raw-data/parts-stats/ours.json\`).
 
 ## The three piece sets
@@ -394,10 +406,6 @@ ${table(
       ...binNames.map((b) => stats.khParts.histogram[kind][b]),
     ]),
     [
-      "KH parts: single stroke",
-      ...binNames.map((b) => stats.singleStroke.histogram[b]),
-    ],
-    [
       "1. KH-only pieces",
       ...binNames.map((b) => stats.khOnlyPieces.histogram[b]),
     ],
@@ -417,12 +425,15 @@ ${table(
 ## KH parts
 
 - **Distinct parts:** ${khKeys.length}: ${khKinds.map((kind) => `${stats.khParts.byKind[kind] ?? 0} ${kind}`).join(", ")}.
-- **Parts per kanji:** ${Object.entries(partsPerKanji)
+- **Exceptions:** ${exceptions.join(" ") || "none"}: no parts before the #32 audit, 5+ parts now (mostly single strokes). Left out of the counts below.
+- **Parts per kanji** (${analysed.length} kanji): ${Object.entries(
+  partsPerKanji
+)
   .map(([n, count]) => `${n}: ${count}`)
   .join(", ")}.
 - **3 or fewer parts:** ${kanjiWith((n) => n <= 3)} kanji (${percent(
   kanjiWith((n) => n <= 3),
-  kanjiList.length
+  analysed.length
 )}), of which ${kanjiWith((n) => n === 0)} have none. **4:** ${kanjiWith((n) => n === 4)}. **5+:** ${fivePlus.length}: ${fivePlus.join(" ")}.
 - **Stroke order:** ${orderLists.map((name) => `${name} ${stats.strokeOrder[name]}`).join(", ")} (see \`reports/kh-parts.json\`).
 - **Single-stroke parts:** ${singleStroke.length} distinct parts, in ${kanjiWithSingleStroke} kanji (${percent(kanjiWithSingleStroke, kanjiList.length)}). Single-stroke parts per kanji: ${Object.entries(

@@ -13,5 +13,7 @@
     "釒": 167,
     "戸": 63,
     "黒": 203
-  }
+  },
+  "whyNoPartsBefore": "The 45 kanji that had no parts before the #32 audit (2026-12-21). Most now list single strokes, so one of them with 5+ parts is an exception: it is listed apart and left out of the parts-per-kanji counts (user, 2026-12-21).",
+  "noPartsBefore": "人一入用表手力月心女水川二口工万了十由氏母与毛八夕又丁己衣耳竹才皿寸乙刀弓舟瓦臼牙斤巳卯丑"
 }

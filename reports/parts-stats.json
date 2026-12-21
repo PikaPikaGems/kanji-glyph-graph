@@ -12,16 +12,16 @@
     "7": 1
   },
   "khParts": {
-    "distinct": 748,
+    "distinct": 749,
     "byKind": {
       "kanji": 567,
       "radical": 95,
-      "piece": 86
+      "piece": 87
     },
     "histogram": {
       "all": {
         "0": 0,
-        "1": 216,
+        "1": 217,
         "2": 138,
         "3": 79,
         "4": 52,
@@ -57,7 +57,7 @@
       },
       "piece": {
         "0": 0,
-        "1": 19,
+        "1": 20,
         "2": 16,
         "3": 11,
         "4": 12,
@@ -70,10 +70,10 @@
     }
   },
   "khOnlyPieces": {
-    "count": 50,
+    "count": 51,
     "histogram": {
       "0": 0,
-      "1": 15,
+      "1": 16,
       "2": 13,
       "3": 5,
       "4": 7,
@@ -88,7 +88,7 @@
       "CJK Ext B or later": 6,
       "CJK main block": 30,
       "CJK Strokes": 4,
-      "starred variant": 5,
+      "starred variant": 6,
       "kana": 3
     },
     "parts": [
@@ -270,6 +270,10 @@
       },
       {
         "part": "戈*",
+        "kanji": 1
+      },
+      {
+        "part": "日*",
         "kanji": 1
       },
       {
@@ -685,8 +689,8 @@
     ]
   },
   "starred": {
-    "parts": 5,
-    "kanji": 12,
+    "parts": 6,
+    "kanji": 13,
     "list": [
       {
         "part": "𧘇*",
@@ -703,6 +707,10 @@
       {
         "part": "戈*",
         "kanji": "我"
+      },
+      {
+        "part": "日*",
+        "kanji": "門"
       },
       {
         "part": "臣*",

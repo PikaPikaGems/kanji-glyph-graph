@@ -3,13 +3,13 @@
  * drawings. The reference card and the game popovers show it.
  *
  *   KanjiVG part trees                         ─┐
- *   raw-data/kh-parts/ours.json, kept-parts    ├─▶ buildKhParts → { partsOf, report, problems }
+ *   raw-data/kh-parts/ours.json                ├─▶ buildKhParts → { partsOf, report, problems }
  *   raw-data/kh-parts/known-parts, aliases     ─┘
  *
  * The rules, in order (details in raw-data/kh-parts/README.md):
  *
- * 1. An override or kept parts win. An override must pass the stroke check,
- *    or ours.json says why it can't.
+ * 1. An override wins. It must pass the stroke check, or ours.json says
+ *    why it can't.
  * 2. Candidates: every depth of KanjiVG's tree, a part drawn in two pieces
  *    around another joined into one.
  * 3. Stroke check, for overrides: the parts add up to the kanji's strokes.
@@ -38,9 +38,6 @@ export const readKhPartsSources = (rawDir) => ({
   ours: JSON.parse(
     fs.readFileSync(path.join(rawDir, "kh-parts", "ours.json"), "utf8")
   ),
-  keptParts: JSON.parse(
-    fs.readFileSync(path.join(rawDir, "kh-parts", "kept-parts.json"), "utf8")
-  ).parts,
   kanjivg: JSON.parse(
     fs.readFileSync(path.join(rawDir, "external", "kanjivg.json"), "utf8")
   ),
@@ -96,7 +93,6 @@ const FIRST_RARE_CHAR = 0x20000;
  * @param {string[]} input.knownParts  raw-data/kh-parts/known-parts.json
  * @param {object} input.ours     raw-data/kh-parts/ours.json
  * @param {object} input.kanjivg  raw-data/external/kanjivg.json
- * @param {Record<string, string[]>} input.keptParts  raw-data/kh-parts/kept-parts.json
  * @param {Record<string, number>} input.unihanStrokes  Unihan kTotalStrokes
  */
 export const buildKhParts = ({
@@ -106,7 +102,6 @@ export const buildKhParts = ({
   knownParts,
   ours,
   kanjivg,
-  keptParts = {},
   unihanStrokes,
 }) => {
   const problems = [];
@@ -958,23 +953,9 @@ export const buildKhParts = ({
     });
   };
 
-  /**
-   * A kept list with a copy of each part written more than once (雨 一 巾
-   * 丶 → 一 巾 丶 丶 丶 丶), when the stroke check finds them; the kept
-   * order stands, so copies that would reorder it are left out (傘).
-   */
-  const keptWithCopies = (kanji, kept) => {
-    const counted = inWritingOrder(kanji, kept);
-    const sameOrder =
-      counted != null &&
-      JSON.stringify(unique(counted)) === JSON.stringify(unique(kept));
-    return sameOrder ? counted : [...kept];
-  };
-
   const partsOf = {};
   const kanjiReport = {};
   const needsOverride = [];
-  const keptSameAsRules = [];
   for (const kanji of kanjiList) {
     const decided = decideKh(kanji);
     // A first guess from KanjiVG; build/kh-order.mjs then proves the order
@@ -983,25 +964,10 @@ export const buildKhParts = ({
       overrides[kanji] != null && overrideOrder.has(kanji)
         ? decided.parts
         : inWritingOrder(kanji, decided.parts);
-    const ruled = {
+    const result = {
       ...decided,
       parts: finish(kanji, ordered ?? decided.parts),
     };
-    // Kept parts (kept-parts.json) are shown as they are: already in the
-    // form and order they show in. One the rules now give by themselves can
-    // leave the list.
-    const kept = keptParts[kanji];
-    if (
-      kept != null &&
-      ruled.how !== "needs an override" &&
-      JSON.stringify(kept) === JSON.stringify(ruled.parts)
-    ) {
-      keptSameAsRules.push(kanji);
-    }
-    const result =
-      kept != null
-        ? { how: "kept", parts: keptWithCopies(kanji, kept), from: "kept" }
-        : ruled;
     partsOf[kanji] = result.parts;
     kanjiReport[kanji] = {
       ...result,
@@ -1074,21 +1040,12 @@ export const buildKhParts = ({
       ].sort((a, b) => b[1] - a[1])
     ),
     needsOverride,
-    keptSameAsRules,
     overridesFailingCheck,
     kanji: kanjiReport,
   };
   for (const kanji of Object.keys(overrides)) {
     if (!isKanji.has(kanji))
       problems.push(`kh-parts: override for ${kanji}, which is not a kanji`);
-  }
-  for (const kanji of Object.keys(keptParts)) {
-    if (!isKanji.has(kanji))
-      problems.push(`kh-parts: kept parts for ${kanji}, which is not a kanji`);
-    if (overrides[kanji] != null || noParts[kanji] != null)
-      problems.push(
-        `kh-parts: ${kanji} is in kept-parts.json and has an override or noParts`
-      );
   }
   // Shared with the glyph graph (build/glyph-graph.mjs).
   const helpers = {

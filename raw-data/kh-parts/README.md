@@ -66,7 +66,8 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
       strokes ("KanjiVG coarsest cut").
    4. Otherwise no parts. A kanji with 7+ strokes needs an override or
       kept parts. `noParts` is empty on purpose: every kanji shows parts
-      (user, 2026-12-21), so 門 is `日* 日*` and 羽 is `习 习`.
+      (user, 2026-12-21), so 門 is `日* 日*` and 羽 is `㇆ 冫 ㇆ 冫`
+      (existing parts, not a new 习).
    - A one-piece cut is never shown (巳 `己`, 才 `扌`: lookalikes), and
      cuts made only of bare strokes (`strokeChars` and the CJK Strokes
      block) show no parts (口, 二, 川). 乙 is a part, so 九 `丿 乙` shows.

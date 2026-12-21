@@ -444,6 +444,24 @@ const table = (columns, rows) =>
     `| ${columns.map(() => "---").join(" | ")} |`,
     ...rows.map((row) => `| ${row.join(" | ")} |`),
   ].join("\n");
+// Parts grouped by how many kanji use them: "10: 䒑 龶", most used first.
+const byCount = (keys) => {
+  const groups = new Map();
+  for (const key of [...keys].sort(byUse(khUse))) {
+    const n = khUse(key);
+    if (!groups.has(n)) groups.set(n, []);
+    groups.get(n).push(khShown.get(key) ?? key);
+  }
+  return (
+    [...groups].map(([n, parts]) => `- ${n}: ${parts.join(" ")}`).join("\n") ||
+    "none"
+  );
+};
+const notShippedKanji = khKeys.filter((k) => categoryOf(k) !== "shipped kanji");
+const notKanjiOrRadical = notShippedKanji.filter(
+  (k) => categoryOf(k) !== "radical"
+);
+
 const inline = (items) =>
   items.map(({ part, kanji }) => `${part} ${kanji}`).join(" · ") || "none";
 
@@ -593,6 +611,18 @@ ${inline(stats.wanikaniOnlyPieces.parts)}
 Part, then the number of kanji whose KH parts list it:
 
 ${inline(stats.sharedPieces.parts)}
+
+## Parts that are not a shipped kanji or a radical (${notKanjiOrRadical.length})
+
+Starred, single-stroke, WaniKani-shared and unique parts, grouped by how many kanji use each (the kanji whose KH parts list them).
+
+${byCount(notKanjiOrRadical)}
+
+## Parts that are not a shipped kanji (${notShippedKanji.length})
+
+The parts above plus the radicals, grouped by how many kanji use each.
+
+${byCount(notShippedKanji)}
 
 ## WaniKani
 

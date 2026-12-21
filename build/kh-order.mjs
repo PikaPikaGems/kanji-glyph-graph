@@ -9,8 +9,8 @@
  *      "strokePairs")
  *   2. a part of the graph with another name, or none, but the same strokes
  *      (右's top is 丆 in the graph, ナ in KH parts), or strokes in a row drawn the
- *      way the part is drawn (its own drawing, or how the graph draws it in
- *      another kanji)
+ *      way the part is drawn (its own drawing, how the graph draws it in
+ *      another kanji, or ours.json "partDrawings": 冫* is ㇒㇔)
  *   3. strokes in a row of the same kinds (ours.json "strokeKinds")
  *
  * The parts must cover every stroke. A part may be listed once per copy
@@ -106,9 +106,15 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
   }
   const leaves = (node) =>
     Array.isArray(node) ? node.slice(3).flatMap(leaves) : [node];
-  /** Every way the part is drawn: KanjiVG's, its graph file's, the graph's. */
+  /**
+   * Every way the part is drawn: KanjiVG's, its graph file's, the graph's,
+   * and ours.json "partDrawings" (a starred part, 冫*: ㇒㇔).
+   */
   const drawingsOf = (part) => {
-    const found = new Set(drawnInGraph.get(key(part)) ?? []);
+    const found = new Set([
+      ...(drawnInGraph.get(key(part)) ?? []),
+      ...(ours.partDrawings?.parts?.[part] ?? []),
+    ]);
     for (const char of new Set([part, ...(shownFrom[part] ?? []), key(part)])) {
       if (char == null) continue;
       if (kanjivg[char] != null) found.add(leaves(kanjivg[char]).join(""));

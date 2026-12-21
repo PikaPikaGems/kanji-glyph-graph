@@ -113,9 +113,10 @@ draw();
 
 The data is adapted from these sources (parts chosen, checked against the
 strokes and combined into trees), with credit to each. KH parts are picked
-from KanjiVG; the parts lists below (no longer in this repo) took part in the
-reviewed KH parts kept in `raw-data/kh-parts/kept-parts.json`, and Scott
-Oglesby's list gives the demo's "C" badge:
+from KanjiVG; the parts lists below (no longer in this repo) took part in
+the KH parts reviewed in 2026-12, now overrides in
+`raw-data/kh-parts/ours.json`, and Scott Oglesby's list gives the demo's "C"
+badge:
 
 - [KanjiVG](https://kanjivg.tagaini.net/) by Ulrich Apel: stroke order,
   drawings and parts. CC BY-SA 3.0.

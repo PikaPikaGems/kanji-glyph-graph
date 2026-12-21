@@ -4,17 +4,18 @@
 `build/kh-parts.mjs` from KanjiVG's drawings. `pnpm run build:data` writes:
 
 - `reports/kh-parts.json`: how each kanji was decided and its KH parts, one
-  line per kanji; plus the kanji that still need an override, the overrides
-  that fail the stroke check with no reason given, and the kept kanji the
-  rules now give by themselves (`keptSameAsRules`).
+  line per kanji; plus the kanji that still need an override and the
+  overrides that fail the stroke check with no reason given (the build
+  fails on both).
 - `output/kh-parts-review.html` (not committed): one card per kanji with its
   KH parts, keywords and KanjiVG's cuts, built for a phone. It shows the
   comments in `review-notes.json` (`{"notes": {"那": "…"}}`, one per kanji,
   from a review pass) and lets the reader flag kanji and copy the list.
 
 The outside part lists (TopoKanji, yagays, Scott, hlorenzi, kanjium) are not
-used (user, 2026-12-15): they are not a source of truth. The kanji whose
-reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
+used (user, 2026-12-15): they are not a source of truth. The parts reviewed
+while they still took part (Rounds 1–3, 2026-12) were audited one by one in
+#32 (2026-12-21) and are now overrides in `ours.json`.
 
 ## Inputs
 
@@ -27,16 +28,14 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
 | `known-parts.json`                | The parts Kanji Heatmap names, besides the kanji (below)           |
 | `aliases.json`                    | The same part at another code point (below)                        |
 | `ours.json`                       | Our choices (below)                                                |
-| `kept-parts.json`                 | Reviewed KH parts KanjiVG alone doesn't give (below)               |
 
 ## The rules
 
-1. **Overrides and kept parts win** (`overrides`, `kept-parts.json`). An
-   override lists each copy of a repeated part (華 `艹 一 艹 干`), in the
+1. **Overrides win** (`overrides`). An override lists each copy of a repeated part (華 `艹 一 艹 干`), in the
    form it shows (冬 `夂 ⺀`, 兼 `… 八`): `formsByStrokes` doesn't apply to
    it. It must pass the stroke check (rule 3), or say why not in
-   `overrideStrokeExceptions` (巨: its 匚 is written in 3 strokes). Until KH
-   parts ship, a failing one is a warning.
+   `overrideStrokeExceptions` (巨: its 匚 is written in 3 strokes); else
+   the build fails.
 2. **Candidates: every depth of KanjiVG's tree** (場: `土 昜`, `土 旦 勿`,
    `土 日 一 勿`). A KanjiVG piece only counts if it has as many strokes as
    the character it is named after (研's two "干" halves have 2 strokes
@@ -64,13 +63,15 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
       small pieces").
    3. KanjiVG's coarsest cut with 2+ named parts and at most 2 single
       strokes ("KanjiVG coarsest cut").
-   4. Otherwise no parts. A kanji with 7+ strokes needs an override or
-      kept parts. `noParts` is empty on purpose: every kanji shows parts
-      (user, 2026-12-21), so 門 is `日* 日*` and 羽 is `㇆ 冫 ㇆ 冫`
-      (existing parts, not a new 习).
-   - A one-piece cut is never shown (巳 `己`, 才 `扌`: lookalikes), and
-     cuts made only of bare strokes (`strokeChars` and the CJK Strokes
-     block) show no parts (口, 二, 川). 乙 is a part, so 九 `丿 乙` shows.
+   4. Otherwise no parts, and the build fails: every kanji has parts
+      (user, 2026-12-21), so it needs an override. 門 is `日* 日*` and 羽
+      is `㇆ 冫 ㇆ 冫` (existing parts, not a new 习).
+   - A one-piece cut is never used (巳 `己`, 才 `扌`: lookalikes), nor a
+     cut made only of bare strokes (`strokeChars` and the CJK Strokes
+     block). Those kanji have overrides instead: 口 `丨 𠃍 一`, 十 `一 丨`,
+     川 `ノ 丨 丨` (#49; the less sure ones are in #61).
+     Only 一 乙 人 入 八 list themselves as their one part; any other
+     one-part list fails the build. 乙 is a part, so 九 `丿 乙` shows.
 5. **Display:** each part as KanjiVG names it, in writing order. A part
    written more than once is listed once per copy, where each copy is
    written (林 `木 木`, 器 `口 口 大 口 口`, 雨 `一 巾 丶 丶 丶 丶`; user,
@@ -168,7 +169,6 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
   "overrides": { "果": ["日", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "巨": "its 匚 is written in 3 strokes" },
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
-  "noParts": {}, // empty: every kanji shows parts
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
   "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)
 }
@@ -180,22 +180,6 @@ KanjiVG doesn't break down well. Every stroke is in exactly one part (果
 may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 in
 重). A part drawn more than once is listed once per copy (兼 `䒑 ⺕ 丨 丨
 八`) and shows once.
-
-## `kept-parts.json`
-
-```jsonc
-{ "parts": { "三": ["一", "二"], "表": [] } }
-```
-
-The KH parts of the kanji (176 now) as they were reviewed (Rounds 1–3, 2026-12) when
-the outside lists still took part, for the kanji KanjiVG's cuts alone give
-other parts (user, 2026-12-15: worst case, keep them). Each shows exactly as
-listed, in that form and order; `[]` is no parts. A part written more than
-once also gets its copies (rule 5), but only when that keeps the listed
-order (傘 doesn't). When the rules give the
-same parts by themselves, the report lists the kanji in `keptSameAsRules`:
-take it out of this file. A kanji is never in both this file and
-`overrides` or `noParts`.
 
 `strokes` (user, 2026-12-15, with the switch to KanjiVG's counts):
 
@@ -219,6 +203,14 @@ take it out of this file. A kanji is never in both this file and
   The deer head of 鹿 慶 薦 (and so 麓 麗) (user, 2026-12-20, #7).
 - `日*` 4: 日's strokes (㇑ ㇕ ㇐ ㇐) on a long left leg, each half of 門
   (user, 2026-12-21; revisit in #44).
+- `良*` 6 and `艮*` 5: 良 and 艮 as drawn on the left of 朗 郎 (良 with a
+  dot tail) and in 即 郷 爵 既 (艮 without its last sweep) (user,
+  2026-12-21, #32).
+- `𧘇**` 4: 亻 then ノ ㇏, the bottom right of 旅 and the bottom of 衆
+  (with two short ノ inside it). A stand-in name (user, 2026-12-21; revisit
+  in #60).
+- `㦮` 6, `𦰩` 10, `旡` 5: as drawn in 銭 践 浅 残 桟, in 漢 難 嘆, and on the
+  right of 既 (Unihan: 5, 11, 4).
 - `冎` 6: its count in 骨 (10 strokes, less 月's 4). KanjiVG has no drawing
   of it alone, and Unihan's 5 is the mainland form.
 

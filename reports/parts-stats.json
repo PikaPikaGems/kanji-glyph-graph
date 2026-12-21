@@ -97,7 +97,7 @@
       }
     }
   },
-  "khOnlyPieces": {
+  "uniqueKhParts": {
     "count": 35,
     "histogram": {
       "0": 0,

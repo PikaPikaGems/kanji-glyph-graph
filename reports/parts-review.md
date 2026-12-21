@@ -36,12 +36,12 @@ Hard to remember as a list. Could two of the parts be one known part?
 | 燦 | 火 卜 夕 又 米 |
 | 黎 | 禾 勹 ノ 人 氺 |
 
-## Kanji with 4 distinct parts (167)
+## Kanji with 4 distinct parts (163)
 
 The goal is 3 or fewer for most kanji.
 
 ```
-事年無様覧長探水愛流島観備象夜権護段援馬修展遊為氏師飛母南離熱藤築印興聴深呼復夢激複散勢遣舞鳥監挙蔵婦疑腹勧奥倉徴傷革壊皮塩候壁微薄樹隠慢那漫暖避徳妻歓掃懐弊豪寧潟獲鬼臣憲帝兼誇簿棄亭浸侵卸緩唐尋潔穫憂膨垂璧斉癖綾穏稽兆悠噴誉傍壇膝凹媛鷹穀硫衰敢戚呉喪擁濁漆藻凸遷陵臼衡顎牙爵璃墳幣粛憤勃塀賓蔽傲繭逓昂亮巴菫凜毅捷琉檀稜胤亥寅爾勁崚脩
+事年無様覧長探水愛流島観備象夜権護段援馬修展遊為氏師飛母南離熱藤築印興聴深呼復夢激複散勢遣舞鳥監挙蔵婦疑腹勧奥倉徴傷革壊皮塩候壁微薄樹隠慢那漫暖避徳妻歓掃懐弊豪寧潟獲鬼臣憲帝兼誇簿棄亭浸侵卸緩唐尋潔穫憂膨垂璧斉癖穏稽兆悠噴誉傍壇膝凹媛鷹穀硫衰敢戚呉喪擁濁漆藻凸遷臼衡顎牙爵璃墳幣粛憤勃塀賓蔽傲繭逓昂亮巴菫凜毅捷琉檀胤亥寅爾勁脩
 ```
 
 | Kanji | Parts |
@@ -152,7 +152,6 @@ The goal is 3 or fewer for most kanji.
 | 璧 | 尸 口 辛 玉 |
 | 斉 | 文 ノ 二 丨 |
 | 癖 | 疒 尸 口 辛 |
-| 綾 | 糸 土 八 夂 |
 | 穏 | 禾 ⺤ ヨ 心 |
 | 稽 | 禾 尢 丶 旨 |
 | 兆 | 儿 冫 ノ 丶 |
@@ -178,7 +177,6 @@ The goal is 3 or fewer for most kanji.
 | 藻 | 艹 氵 品 木 |
 | 凸 | 一 丨 ㇅ 凵 |
 | 遷 | 覀 大 巳 ⻌ |
-| 陵 | ⻖ 土 儿 夂 |
 | 臼 | ノ 丨 一 コ 一 |
 | 衡 | 行 ク 田 大 |
 | 顎 | 口 二 ㇉ 頁 |
@@ -205,13 +203,11 @@ The goal is 3 or fewer for most kanji.
 | 捷 | 扌 一 ヨ 龰 |
 | 琉 | 王 亠 厶 川 |
 | 檀 | 木 亠 回 旦 |
-| 稜 | 禾 土 八 夂 |
 | 胤 | ノ 幺 月 乚 |
 | 亥 | 亠 く ノ 人 |
 | 寅 | 宀 一 由 八 |
 | 爾 | 一 八 巾 爻 爻 |
 | 勁 | 一 巛 工 力 |
-| 崚 | 山 土 八 夂 |
 | 脩 | 亻 丨 攵 月 |
 
 ## Kanji made only of single strokes (23)
@@ -324,17 +320,16 @@ Loose strokes are harder to remember than a named part.
 | 亥 | 亠 く ノ 人 |
 | 丑 | 𠃍 丨 二 |
 
-## Kanji with a non-kanji part that only 1 kanji uses (20)
+## Kanji with a non-kanji part that only 1 kanji uses (18)
 
 A part learners meet this rarely is little help. The part in question is in brackets.
 
 ```
-高心帰門降氏我興属麗髪既骨犯鬱乃捗喩凌熙
+心帰門降氏我興属麗髪既骨犯鬱乃捗喩熙
 ```
 
 | Kanji | Parts |
 | --- | --- |
-| 高 | 亠 口 [冋] |
 | 心 | 丶 [㇃] 丶 丶 |
 | 帰 | 刂 [帚] |
 | 門 | [日*] [日*] |
@@ -352,7 +347,6 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 乃 | ノ [𠄎] |
 | 捗 | 扌 [步] |
 | 喩 | 口 入 一 月 [巜] |
-| 凌 | 冫 [夌] |
 | 熙 | [臣*] 巳 灬 |
 
 ## Kanji with a non-kanji part that only 2 kanji use (56)
@@ -460,7 +454,7 @@ The same radical listed as different characters (卩 in 氾, 㔾 in 犯). Learne
 
 | Radical no. | Form | Kanji |
 | --- | --- | --- |
-| 10 | 儿 | 見発先売探元境熱四深児勢免党陸兄鏡鬼匹虎克睨兆貌陵睦亮允 |
+| 10 | 儿 | 見発先売探元境熱四深児勢免党陸兄鏡鬼匹虎克睨兆貌睦亮允 |
 | 10 | 兀 | 光西微尭 |
 | 58 | ヨ | 事当録急君寝婦争伊雪緑隠妻掃兼浸侵唐尋穏剥粛禄庸捷彗 |
 | 58 | 彑 | 互縁彙 |
@@ -479,7 +473,7 @@ The same radical listed as different characters (卩 in 氾, 㔾 in 犯). Learne
 | 5 | 乚 | 札毛礼乳己七乱龍也孔巴巳胤 |
 | 5 | 乛 | 皮慶 |
 
-## Parts rare in KH parts but common inside kanji (6)
+## Parts rare in KH parts but common inside kanji (4)
 
 Listed by 1–2 kanji, but drawn inside many more (inside another part, like 旡 inside 既 in 概). Learners do meet them.
 
@@ -487,7 +481,5 @@ Listed by 1–2 kanji, but drawn inside many more (inside another part, like 旡
 | --- | --- | --- |
 | 屮 | 屯雛 | 9: 逆純鈍頓遡屯塑雛朔 |
 | 㐄 | 降 | 7: 降舞隣瞬傑麟舜 |
-| 冋 | 高 | 7: 高稿橋尚矯嵩喬 |
-| 夌 | 凌 | 5: 綾陵凌稜崚 |
 | 釆 | 番釈 | 5: 番審釈翻藩 |
 | 屰 | 逆朔 | 4: 逆遡塑朔 |

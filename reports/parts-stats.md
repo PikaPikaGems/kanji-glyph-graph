@@ -14,9 +14,9 @@ Each KH part is in the first category that applies.
 | radical | 94 | 5 | a traditional (Kangxi) radical or one of its forms (氵 亻 ⻌) |
 | starred | 9 | 3 | a variant we name ourselves (戈* 𧘇**) |
 | single stroke | 12 | 3 | one stroke, not a shipped kanji or radical (ノ ㇆ 𠃍) |
-| shared with WaniKani | 36 | 4 | any other part WaniKani also has (𠂉 丷 メ) |
+| shared with WaniKani | 36 | 2 | any other part WaniKani also has (𠂉 丷 メ) |
 | unique | 35 | 5 | everything else (䒑 龶 𢦏) |
-| **All** | 749 | 207 |  |
+| **All** | 749 | 205 |  |
 
 **Unique WaniKani parts:** 22: WaniKani radicals that are not a KH part, a shipped kanji or a radical (list below).
 
@@ -27,8 +27,8 @@ How many of these parts are used by 1, 2, 3 or 4+ kanji (the kanji whose KH part
 | Parts | Total | 1 kanji | 2 kanji | 3 kanji | 4+ kanji |
 | --- | --- | --- | --- | --- | --- |
 | unique | 35 | 5 | 12 | 3 | 15 |
-| shared with WaniKani | 36 | 4 | 3 | 5 | 24 |
-| unique + shared with WaniKani | 71 | 9 | 15 | 8 | 39 |
+| shared with WaniKani | 36 | 2 | 3 | 6 | 25 |
+| unique + shared with WaniKani | 71 | 7 | 15 | 9 | 40 |
 
 ## Histograms
 
@@ -36,12 +36,12 @@ How many parts are used by how many kanji: the kanji whose KH parts list the par
 
 | Used by N kanji | 0 | 1 | 2 | 3 | 4 | 5–9 | 10–19 | 20–49 | 50–99 | 100+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All KH parts | 0 | 207 | 143 | 80 | 53 | 130 | 71 | 48 | 12 | 5 |
+| All KH parts | 0 | 205 | 143 | 81 | 53 | 131 | 71 | 48 | 12 | 5 |
 | KH parts: shipped kanji | 0 | 187 | 115 | 63 | 33 | 92 | 41 | 22 | 7 | 3 |
 | KH parts: radical | 0 | 5 | 8 | 8 | 6 | 13 | 24 | 23 | 5 | 2 |
 | KH parts: starred | 0 | 3 | 3 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | KH parts: single stroke | 0 | 3 | 2 | 0 | 0 | 5 | 2 | 0 | 0 | 0 |
-| KH parts: shared with WaniKani | 0 | 4 | 3 | 5 | 6 | 13 | 2 | 3 | 0 | 0 |
+| KH parts: shared with WaniKani | 0 | 2 | 3 | 6 | 6 | 14 | 2 | 3 | 0 | 0 |
 | KH parts: unique | 0 | 5 | 12 | 3 | 7 | 6 | 2 | 0 | 0 | 0 |
 | Unique WaniKani parts (glyph graph) | 8 | 1 | 0 | 4 | 4 | 4 | 1 | 0 | 0 | 0 |
 
@@ -52,9 +52,9 @@ All 2426 shipped kanji, exceptions included. A part listed more than once counts
 | Distinct parts | Kanji | Share |
 | --- | --- | --- |
 | 1 | 17 | 0.7% |
-| 2 | 1722 | 71.0% |
-| 3 | 497 | 20.5% |
-| 4 | 167 | 6.9% |
+| 2 | 1728 | 71.2% |
+| 3 | 495 | 20.4% |
+| 4 | 163 | 6.7% |
 | 5+ | 23 | 0.9% |
 
 The 23 kanji with 5+ distinct parts:
@@ -89,8 +89,8 @@ The 23 kanji with 5+ distinct parts:
 
 - **Distinct parts:** 749: 563 shipped kanji, 94 radical, 9 starred, 12 single stroke, 36 shared with WaniKani, 35 unique.
 - **Exceptions:** 瓦: no parts before the #32 audit, 5+ parts now (mostly single strokes). Left out of the counts below.
-- **Parts per kanji** (2425 kanji): 1: 17, 2: 1722, 3: 497, 4: 167, 5: 20, 6: 1, 7: 1.
-- **3 or fewer parts:** 2236 kanji (92.2%), of which 0 have none. **4:** 167. **5+:** 22: 楽 面 承 寝 率 極 寒 渋 龍 薦 獣 鬱 摂 慶 塁 葛 塞 喩 烏 叡 燦 黎.
+- **Parts per kanji** (2425 kanji): 1: 17, 2: 1728, 3: 495, 4: 163, 5: 20, 6: 1, 7: 1.
+- **3 or fewer parts:** 2240 kanji (92.4%), of which 0 have none. **4:** 163. **5+:** 22: 楽 面 承 寝 率 極 寒 渋 龍 薦 獣 鬱 摂 慶 塁 葛 塞 喩 烏 叡 燦 黎.
 - **Stroke order:** orderNotProved 72, orderByStrokeKinds 36, orderPartsLeaveStrokesOut 5 (see `reports/kh-parts.json`).
 - **One-stroke parts** (any category, 一 丨 丶 included): 20 distinct parts, in 321 kanji (13.2%). Single-stroke parts per kanji: 0: 2105, 1: 236, 2: 64, 3: 16, 4: 4, 5: 1. Each one: see "One-stroke parts" below.
 - **Starred parts** (a character drawn with a stroke more or less): 9 parts in 21 kanji: 𧘇* (長展喪辰畏), 艮* (即既郷爵), 罒* (鹿薦慶), 夕* (然祭), 良* (郎朗), 𧘇** (旅衆), 戈* (我), 日* (門), 臣* (熙).
@@ -143,7 +143,7 @@ WaniKani radicals that are not a KH part, a shipped kanji or a radical. Part, th
 
 Part, then the number of kanji whose KH parts list it:
 
-丷 35 · 𠂉 29 · 𠆢 20 · メ 14 · ナ 10 · 业 8 · 开 8 · 莫 8 · マ 7 · 㠯 6 · 咅 6 · 尞 6 · 𠔉 6 · 㐮 5 · 㑒 5 · 㦮 5 · 乍 5 · 啇 5 · 丩 4 · 冓 4 · 夆 4 · 戌 4 · 畐 4 · 𠦝 4 · 卬 3 · 堇 3 · 袁 3 · 龷 3 · 𦰩 3 · ユ 2 · 冘 2 · 弗 2 · 冋 1 · 夌 1 · 帚 1 · 禹 1
+丷 35 · 𠂉 29 · 𠆢 20 · メ 14 · ナ 10 · 业 8 · 开 8 · 莫 8 · マ 7 · 㠯 6 · 咅 6 · 尞 6 · 𠔉 6 · 㐮 5 · 㑒 5 · 㦮 5 · 乍 5 · 啇 5 · 夌 5 · 丩 4 · 冓 4 · 夆 4 · 戌 4 · 畐 4 · 𠦝 4 · 冋 3 · 卬 3 · 堇 3 · 袁 3 · 龷 3 · 𦰩 3 · ユ 2 · 冘 2 · 弗 2 · 帚 1 · 禹 1
 
 ## Non-kanji parts by how many kanji use them
 
@@ -151,11 +151,11 @@ Every part that is not a shipped kanji: 186. Each column adds up to its total.
 
 | Used by | All non-kanji parts | Radicals | Not a radical |
 | --- | --- | --- | --- |
-| 1 kanji | 20 | 5 | 15 |
+| 1 kanji | 18 | 5 | 13 |
 | 2 kanji | 28 | 8 | 20 |
-| 3 kanji | 17 | 8 | 9 |
+| 3 kanji | 18 | 8 | 10 |
 | 4 kanji | 20 | 6 | 14 |
-| 5–9 kanji | 38 | 13 | 25 |
+| 5–9 kanji | 39 | 13 | 26 |
 | 10–19 kanji | 30 | 24 | 6 |
 | 20+ kanji | 33 | 30 | 3 |
 | **Total** | **186** | **94** | **92** |
@@ -173,11 +173,11 @@ Starred, single-stroke, WaniKani-shared and unique parts, grouped by how many ka
 - 8: ㇉ 业 开 莫
 - 7: マ ㇏
 - 6: フ レ 㠯 咅 尞 廿 𠔉 𢦏
-- 5: コ 㐮 㑒 㦮 丂 乍 啇 夭 电 𧘇*
+- 5: コ 㐮 㑒 㦮 丂 乍 啇 夌 夭 电 𧘇*
 - 4: 丩 侖 俞 冓 咼 壬 夆 戌 氐 畐 艮* 龰 𠦝 𧘇
-- 3: 丰 亢 卬 堇 夹 罒* 袁 龷 𦰩
+- 3: 丰 亢 冋 卬 堇 夹 罒* 袁 龷 𦰩
 - 2: く ユ ㇅ 丗 乡 冏 冘 卌 叚 咸 夕* 奐 屰 弗 睘 粦 良* 菐 𠂢 𧘇**
-- 1: ㇂ ㇃ 㐄 丽 冋 冎 夌 巜 帚 戈* 日* 步 禹 臣* 𠄎
+- 1: ㇂ ㇃ 㐄 丽 冎 巜 帚 戈* 日* 步 禹 臣* 𠄎
 
 ## Parts that are not a shipped kanji (186)
 
@@ -199,11 +199,12 @@ The parts above plus the radicals, grouped by how many kanji use each.
 - 35: 丷 忄
 - 32: ⻖
 - 29: 刂 𠂉
-- 28: 儿 厶 頁
-- 27: 尸
-- 26: ヨ 夂 广
-- 25: 冂 灬
-- 23: ⺤
+- 28: 厶 頁
+- 27: 儿 尸
+- 26: ヨ 广
+- 25: 灬
+- 23: ⺤ 冂
+- 22: 夂
 - 21: 罒
 - 20: 厂 彳 𠆢
 - 19: 冫 勹
@@ -219,11 +220,11 @@ The parts above plus the radicals, grouped by how many kanji use each.
 - 8: ⺀ ㇉ 业 凵 匚 开 莫 虍 覀
 - 7: マ ㇏ 疋
 - 6: フ レ 㠯 咅 尞 廿 歹 禸 聿 辶 𠔉 𢦏
-- 5: ⺌ コ 㐮 㑒 㦮 丂 丬 乍 啇 夭 电 韋 𧘇*
+- 5: ⺌ コ 㐮 㑒 㦮 丂 丬 乍 啇 夌 夭 电 韋 𧘇*
 - 4: 丩 侖 俞 兀 冓 咼 壬 夆 巛 廴 弋 戌 氐 畐 耂 而 艮* 龰 𠦝 𧘇
-- 3: ⺗ 丰 亢 卬 堇 夹 彑 毋 癶 罒* 耒 舛 袁 豸 隶 龷 𦰩
+- 3: ⺗ 丰 亢 冋 卬 堇 夹 彑 毋 癶 罒* 耒 舛 袁 豸 隶 龷 𦰩
 - 2: く ユ ㇅ 丗 乛 乡 冏 冘 卌 叚 咸 夕* 奐 尢 屮 屰 弗 气 爻 瓜 睘 粦 良* 菐 釆 鬲 𠂢 𧘇**
-- 1: ㇂ ㇃ 㐄 㔾 丽 冋 冎 夌 巜 帚 戈* 旡 日* 步 禹 臣* 髟 鬯 𠄎 𦥑
+- 1: ㇂ ㇃ 㐄 㔾 丽 冎 巜 帚 戈* 旡 日* 步 禹 臣* 髟 鬯 𠄎 𦥑
 
 ## WaniKani
 

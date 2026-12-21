@@ -64,9 +64,9 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
       small pieces").
    3. KanjiVG's coarsest cut with 2+ named parts and at most 2 single
       strokes ("KanjiVG coarsest cut").
-   4. Otherwise no parts. A kanji with 7+ strokes needs an override, kept
-      parts, or a reason in `noParts` to show none (門: a basic shape whose
-      halves have no character of their own).
+   4. Otherwise no parts. A kanji with 7+ strokes needs an override or
+      kept parts. `noParts` is empty on purpose: every kanji shows parts
+      (user, 2026-12-21), so 門 is `日 日` and 羽 is `习 习`.
    - A one-piece cut is never shown (巳 `己`, 才 `扌`: lookalikes), and
      cuts made only of bare strokes (`strokeChars` and the CJK Strokes
      block) show no parts (口, 二, 川). 乙 is a part, so 九 `丿 乙` shows.
@@ -167,9 +167,7 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
   "overrides": { "果": ["日", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "巨": "its 匚 is written in 3 strokes" },
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
-  "noParts": {
-    "門": "a basic shape: its two halves have no character of their own",
-  },
+  "noParts": {}, // empty: every kanji shows parts
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
   "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)
 }

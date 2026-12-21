@@ -116,7 +116,6 @@ export const buildKhParts = ({
   // Overrides shown in the order they are written in ours.json: the
   // writing-order search can't see a part drawn around another one there.
   const overrideOrder = new Set([...(ours.overrideOrder?.kanji ?? "")]);
-  const noParts = ours.noParts ?? {};
   const sameStrokes = ours.sameStrokes ?? {};
   const displayAs = ours.displayAs ?? {};
   const formsByStrokes = ours.formsByStrokes ?? {};
@@ -788,10 +787,6 @@ export const buildKhParts = ({
         from: "ours",
       };
     }
-    // A basic shape we chose to show without parts (門), with its reason.
-    if (noParts[kanji] != null) {
-      return { how: "no parts (ours)", parts: [], from: "ours" };
-    }
     // A cut with a part a phone may not draw is left out, and on the second
     // try (decideKh) a cut with a part learners wouldn't know. A one-piece
     // cut is a lookalike (巳 drawn as 己, 才 as 扌).
@@ -975,6 +970,17 @@ export const buildKhParts = ({
       inKanjivg: kanjivg[kanji] != null,
     };
     if (result.how === "needs an override") needsOverride.push(kanji);
+    // Every kanji has parts. Only a kanji that is a single basic shape
+    // (一 乙 人 入 八) lists itself as its one part.
+    if (result.parts.length === 0) {
+      problems.push(
+        `kh-parts: ${kanji} has no parts (${result.how}): add an override`
+      );
+    } else if (result.parts.length === 1 && result.parts[0] !== kanji) {
+      problems.push(
+        `kh-parts: ${kanji} has one part, ${result.parts[0]}: list at least two, or the kanji itself`
+      );
+    }
     const unseen = result.parts.filter((part) => !seenOnPhones(part));
     if (unseen.length > 0) {
       problems.push(
@@ -1011,16 +1017,6 @@ export const buildKhParts = ({
     const status = strokeCheck(kanji, list, strokesOfKanji(kanji)).status;
     if (status !== "ok" && overrideExceptions[kanji] == null) {
       overridesFailingCheck[kanji] = status;
-    }
-  }
-  for (const kanji of Object.keys(noParts)) {
-    if (!isKanji.has(kanji)) {
-      problems.push(
-        `kh-parts: noParts entry for ${kanji}, which is not a kanji`
-      );
-    }
-    if (overrides[kanji] != null) {
-      problems.push(`kh-parts: ${kanji} has both an override and noParts`);
     }
   }
   for (const kanji of Object.keys(overrideExceptions)) {

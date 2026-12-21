@@ -14,7 +14,6 @@ const ORDER = [
   "override",
   "no parts",
   "no parts (rare pieces)",
-  "no parts (ours)",
 ];
 
 const SOURCE_NAMES = {

@@ -76,14 +76,11 @@ const khParts = buildKhParts({
   ...khSources,
 });
 problems.push(...khParts.problems);
-if (khParts.report.needsOverride.length > 0) {
-  console.warn(
-    `kh-parts: ${khParts.report.needsOverride.length} kanji with 7+ strokes need an override: ${khParts.report.needsOverride.join(" ")}`
-  );
-}
+// Every list must add up, unless ours.json says why it can't
+// (overrideStrokeExceptions).
 const failingOverrides = Object.keys(khParts.report.overridesFailingCheck);
 if (failingOverrides.length > 0) {
-  console.warn(
+  problems.push(
     `kh-parts: overrides whose strokes don't add up: ${failingOverrides.join(" ")}`
   );
 }

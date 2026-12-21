@@ -4,3 +4,4 @@ output/
 *.yml
 site/
 reports/parts-stats.md
+reports/parts-review.md

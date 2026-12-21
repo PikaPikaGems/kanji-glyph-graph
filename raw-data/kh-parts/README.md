@@ -32,10 +32,11 @@ reviewed parts KanjiVG alone doesn't give keep them in `kept-parts.json`.
 ## The rules
 
 1. **Overrides and kept parts win** (`overrides`, `kept-parts.json`). An
-   override lists each copy of a repeated part (華 `艹 一 艹 干`). It must
-   pass the stroke check (rule 3), or say why not in
-   `overrideStrokeExceptions` (巨: its 匚 is written in 3 strokes). Until
-   KH parts ship, a failing one is a warning.
+   override lists each copy of a repeated part (華 `艹 一 艹 干`), in the
+   form it shows (冬 `夂 ⺀`, 兼 `… 八`): `formsByStrokes` doesn't apply to
+   it. It must pass the stroke check (rule 3), or say why not in
+   `overrideStrokeExceptions` (巨: its 匚 is written in 3 strokes). Until KH
+   parts ship, a failing one is a warning.
 2. **Candidates: every depth of KanjiVG's tree** (場: `土 昜`, `土 旦 勿`,
    `土 日 一 勿`). A KanjiVG piece only counts if it has as many strokes as
    the character it is named after (研's two "干" halves have 2 strokes
@@ -187,7 +188,7 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
 { "parts": { "三": ["一", "二"], "表": [] } }
 ```
 
-The KH parts of the kanji (181 now) as they were reviewed (Rounds 1–3, 2026-12) when
+The KH parts of the kanji (176 now) as they were reviewed (Rounds 1–3, 2026-12) when
 the outside lists still took part, for the kanji KanjiVG's cuts alone give
 other parts (user, 2026-12-15: worst case, keep them). Each shows exactly as
 listed, in that form and order; `[]` is no parts. A part written more than

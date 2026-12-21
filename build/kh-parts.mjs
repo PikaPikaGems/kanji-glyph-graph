@@ -783,13 +783,13 @@ export const buildKhParts = ({
   const decide = (kanji, onlyKnownParts = false) => {
     const totalStrokes = strokesOfKanji(kanji);
     // An override lists each copy of a repeated part (華 艹 一 艹 干), so
-    // its copies stay even where KanjiVG names the part once.
+    // its copies stay even where KanjiVG names the part once. It is taken as
+    // written: formsByStrokes doesn't apply, because it looks at the first
+    // node with that name (兼's top 八 is drawn 丷, its bottom 八 is not).
     if (overrides[kanji] != null) {
       return {
         how: "override",
-        parts: overrides[kanji]
-          .map((part) => placedForm(kanji, part))
-          .map((part) => displayAs[part] ?? part),
+        parts: overrides[kanji].map((part) => displayAs[part] ?? part),
         from: "ours",
       };
     }

@@ -97,8 +97,9 @@ draw();
 - `reports/kh-parts.json`: KH parts, our parts breakdown per kanji (see
   `raw-data/kh-parts/README.md`).
 - `reports/parts-stats.md` (and `.json`): statistics on KH parts: parts per
-  kanji, how many kanji reuse each part, and how our pieces compare with the
-  standard radicals and WaniKani's radicals. `pnpm run stats:parts` writes it
+  kanji, how many kanji reuse each part, the parts to learn by group, the
+  sound parts, and how our pieces compare with the standard radicals and
+  WaniKani's radicals. `pnpm run stats:parts` writes it
   (`build:data` runs it too); `build/parts-stats.mjs` says how each number is
   counted.
 - `pnpm run build:data` rebuilds them from `raw-data/`. The build reads only

@@ -117,6 +117,1537 @@
       }
     }
   },
+  "partsToLearn": {
+    "traditional radicals": {
+      "parts": 94,
+      "kanji": 1390,
+      "usedBy1": 5,
+      "usedBy2": 10,
+      "list": [
+        {
+          "part": "氵",
+          "kanji": 134
+        },
+        {
+          "part": "亻",
+          "kanji": 106
+        },
+        {
+          "part": "扌",
+          "kanji": 91
+        },
+        {
+          "part": "ノ",
+          "kanji": 86
+        },
+        {
+          "part": "艹",
+          "kanji": 82
+        },
+        {
+          "part": "丨",
+          "kanji": 61
+        },
+        {
+          "part": "⻌",
+          "kanji": 56
+        },
+        {
+          "part": "宀",
+          "kanji": 45
+        },
+        {
+          "part": "亠",
+          "kanji": 40
+        },
+        {
+          "part": "冖",
+          "kanji": 38
+        },
+        {
+          "part": "隹",
+          "kanji": 38
+        },
+        {
+          "part": "禾",
+          "kanji": 37
+        },
+        {
+          "part": "忄",
+          "kanji": 35
+        },
+        {
+          "part": "丶",
+          "kanji": 34
+        },
+        {
+          "part": "攵",
+          "kanji": 33
+        },
+        {
+          "part": "⻖",
+          "kanji": 32
+        },
+        {
+          "part": "刂",
+          "kanji": 29
+        },
+        {
+          "part": "厶",
+          "kanji": 28
+        },
+        {
+          "part": "頁",
+          "kanji": 28
+        },
+        {
+          "part": "广",
+          "kanji": 26
+        },
+        {
+          "part": "儿",
+          "kanji": 25
+        },
+        {
+          "part": "灬",
+          "kanji": 25
+        },
+        {
+          "part": "ヨ",
+          "kanji": 23
+        },
+        {
+          "part": "尸",
+          "kanji": 23
+        },
+        {
+          "part": "罒",
+          "kanji": 21
+        },
+        {
+          "part": "彳",
+          "kanji": 20
+        },
+        {
+          "part": "冂",
+          "kanji": 20
+        },
+        {
+          "part": "厂",
+          "kanji": 20
+        },
+        {
+          "part": "冫",
+          "kanji": 19
+        },
+        {
+          "part": "⺤",
+          "kanji": 19
+        },
+        {
+          "part": "勹",
+          "kanji": 19
+        },
+        {
+          "part": "殳",
+          "kanji": 17
+        },
+        {
+          "part": "⺍",
+          "kanji": 16
+        },
+        {
+          "part": "卩",
+          "kanji": 15
+        },
+        {
+          "part": "囗",
+          "kanji": 15
+        },
+        {
+          "part": "礻",
+          "kanji": 15
+        },
+        {
+          "part": "匕",
+          "kanji": 15
+        },
+        {
+          "part": "ク",
+          "kanji": 15
+        },
+        {
+          "part": "疒",
+          "kanji": 15
+        },
+        {
+          "part": "⺨",
+          "kanji": 15
+        },
+        {
+          "part": "卜",
+          "kanji": 14
+        },
+        {
+          "part": "⻏",
+          "kanji": 14
+        },
+        {
+          "part": "戈",
+          "kanji": 14
+        },
+        {
+          "part": "彡",
+          "kanji": 14
+        },
+        {
+          "part": "廾",
+          "kanji": 14
+        },
+        {
+          "part": "夂",
+          "kanji": 13
+        },
+        {
+          "part": "豕",
+          "kanji": 13
+        },
+        {
+          "part": "乚",
+          "kanji": 13
+        },
+        {
+          "part": "亅",
+          "kanji": 12
+        },
+        {
+          "part": "氺",
+          "kanji": 12
+        },
+        {
+          "part": "衤",
+          "kanji": 11
+        },
+        {
+          "part": "艮",
+          "kanji": 10
+        },
+        {
+          "part": "几",
+          "kanji": 10
+        },
+        {
+          "part": "幺",
+          "kanji": 9
+        },
+        {
+          "part": "凵",
+          "kanji": 8
+        },
+        {
+          "part": "覀",
+          "kanji": 8
+        },
+        {
+          "part": "⺀",
+          "kanji": 8
+        },
+        {
+          "part": "匚",
+          "kanji": 8
+        },
+        {
+          "part": "虍",
+          "kanji": 8
+        },
+        {
+          "part": "疋",
+          "kanji": 7
+        },
+        {
+          "part": "聿",
+          "kanji": 6
+        },
+        {
+          "part": "歹",
+          "kanji": 6
+        },
+        {
+          "part": "辶",
+          "kanji": 6
+        },
+        {
+          "part": "⺌",
+          "kanji": 5
+        },
+        {
+          "part": "丬",
+          "kanji": 5
+        },
+        {
+          "part": "韋",
+          "kanji": 5
+        },
+        {
+          "part": "耂",
+          "kanji": 4
+        },
+        {
+          "part": "弋",
+          "kanji": 4
+        },
+        {
+          "part": "兀",
+          "kanji": 4
+        },
+        {
+          "part": "廴",
+          "kanji": 4
+        },
+        {
+          "part": "而",
+          "kanji": 4
+        },
+        {
+          "part": "巛",
+          "kanji": 4
+        },
+        {
+          "part": "癶",
+          "kanji": 3
+        },
+        {
+          "part": "毋",
+          "kanji": 3
+        },
+        {
+          "part": "隶",
+          "kanji": 3
+        },
+        {
+          "part": "耒",
+          "kanji": 3
+        },
+        {
+          "part": "舛",
+          "kanji": 3
+        },
+        {
+          "part": "⺗",
+          "kanji": 3
+        },
+        {
+          "part": "豸",
+          "kanji": 3
+        },
+        {
+          "part": "气",
+          "kanji": 2
+        },
+        {
+          "part": "釆",
+          "kanji": 2
+        },
+        {
+          "part": "禸",
+          "kanji": 2
+        },
+        {
+          "part": "鬲",
+          "kanji": 2
+        },
+        {
+          "part": "彑",
+          "kanji": 2
+        },
+        {
+          "part": "尢",
+          "kanji": 2
+        },
+        {
+          "part": "乛",
+          "kanji": 2
+        },
+        {
+          "part": "爻",
+          "kanji": 2
+        },
+        {
+          "part": "瓜",
+          "kanji": 2
+        },
+        {
+          "part": "屮",
+          "kanji": 2
+        },
+        {
+          "part": "𦥑",
+          "kanji": 1
+        },
+        {
+          "part": "髟",
+          "kanji": 1
+        },
+        {
+          "part": "旡",
+          "kanji": 1
+        },
+        {
+          "part": "㔾",
+          "kanji": 1
+        },
+        {
+          "part": "鬯",
+          "kanji": 1
+        }
+      ]
+    },
+    "with an asterisk": {
+      "parts": 14,
+      "kanji": 47,
+      "usedBy1": 3,
+      "usedBy2": 3,
+      "list": [
+        {
+          "part": "食*",
+          "kanji": 8
+        },
+        {
+          "part": "冫*",
+          "kanji": 7
+        },
+        {
+          "part": "𧘇*",
+          "kanji": 5
+        },
+        {
+          "part": "権*",
+          "kanji": 4
+        },
+        {
+          "part": "艮*",
+          "kanji": 4
+        },
+        {
+          "part": "揺*",
+          "kanji": 4
+        },
+        {
+          "part": "侵*",
+          "kanji": 3
+        },
+        {
+          "part": "罒*",
+          "kanji": 3
+        },
+        {
+          "part": "𧘇**",
+          "kanji": 2
+        },
+        {
+          "part": "夕*",
+          "kanji": 2
+        },
+        {
+          "part": "良*",
+          "kanji": 2
+        },
+        {
+          "part": "日*",
+          "kanji": 1
+        },
+        {
+          "part": "戈*",
+          "kanji": 1
+        },
+        {
+          "part": "臣*",
+          "kanji": 1
+        }
+      ]
+    },
+    "single strokes": {
+      "parts": 12,
+      "kanji": 62,
+      "usedBy1": 3,
+      "usedBy2": 2,
+      "list": [
+        {
+          "part": "㇆",
+          "kanji": 14
+        },
+        {
+          "part": "𠃍",
+          "kanji": 10
+        },
+        {
+          "part": "𠃊",
+          "kanji": 9
+        },
+        {
+          "part": "㇉",
+          "kanji": 8
+        },
+        {
+          "part": "㇏",
+          "kanji": 7
+        },
+        {
+          "part": "フ",
+          "kanji": 6
+        },
+        {
+          "part": "レ",
+          "kanji": 6
+        },
+        {
+          "part": "く",
+          "kanji": 2
+        },
+        {
+          "part": "㇅",
+          "kanji": 2
+        },
+        {
+          "part": "㇃",
+          "kanji": 1
+        },
+        {
+          "part": "㇂",
+          "kanji": 1
+        },
+        {
+          "part": "𠄎",
+          "kanji": 1
+        }
+      ]
+    },
+    "WaniKani parts": {
+      "parts": 44,
+      "kanji": 257,
+      "usedBy1": 2,
+      "usedBy2": 3,
+      "list": [
+        {
+          "part": "丷",
+          "kanji": 36
+        },
+        {
+          "part": "𠂉",
+          "kanji": 22
+        },
+        {
+          "part": "𠆢",
+          "kanji": 18
+        },
+        {
+          "part": "メ",
+          "kanji": 14
+        },
+        {
+          "part": "ナ",
+          "kanji": 10
+        },
+        {
+          "part": "业",
+          "kanji": 8
+        },
+        {
+          "part": "开",
+          "kanji": 8
+        },
+        {
+          "part": "莫",
+          "kanji": 8
+        },
+        {
+          "part": "咅",
+          "kanji": 6
+        },
+        {
+          "part": "㠯",
+          "kanji": 6
+        },
+        {
+          "part": "𠔉",
+          "kanji": 6
+        },
+        {
+          "part": "尞",
+          "kanji": 6
+        },
+        {
+          "part": "夋",
+          "kanji": 6
+        },
+        {
+          "part": "乍",
+          "kanji": 5
+        },
+        {
+          "part": "㑒",
+          "kanji": 5
+        },
+        {
+          "part": "圣",
+          "kanji": 5
+        },
+        {
+          "part": "㦮",
+          "kanji": 5
+        },
+        {
+          "part": "啇",
+          "kanji": 5
+        },
+        {
+          "part": "㐮",
+          "kanji": 5
+        },
+        {
+          "part": "夌",
+          "kanji": 5
+        },
+        {
+          "part": "マ",
+          "kanji": 4
+        },
+        {
+          "part": "冓",
+          "kanji": 4
+        },
+        {
+          "part": "𠦝",
+          "kanji": 4
+        },
+        {
+          "part": "丩",
+          "kanji": 4
+        },
+        {
+          "part": "畐",
+          "kanji": 4
+        },
+        {
+          "part": "戌",
+          "kanji": 4
+        },
+        {
+          "part": "喿",
+          "kanji": 4
+        },
+        {
+          "part": "辟",
+          "kanji": 4
+        },
+        {
+          "part": "禺",
+          "kanji": 4
+        },
+        {
+          "part": "夆",
+          "kanji": 4
+        },
+        {
+          "part": "冋",
+          "kanji": 3
+        },
+        {
+          "part": "龷",
+          "kanji": 3
+        },
+        {
+          "part": "扁",
+          "kanji": 3
+        },
+        {
+          "part": "袁",
+          "kanji": 3
+        },
+        {
+          "part": "𦰩",
+          "kanji": 3
+        },
+        {
+          "part": "复",
+          "kanji": 3
+        },
+        {
+          "part": "堇",
+          "kanji": 3
+        },
+        {
+          "part": "卬",
+          "kanji": 3
+        },
+        {
+          "part": "敝",
+          "kanji": 3
+        },
+        {
+          "part": "弗",
+          "kanji": 2
+        },
+        {
+          "part": "ユ",
+          "kanji": 2
+        },
+        {
+          "part": "冘",
+          "kanji": 2
+        },
+        {
+          "part": "帚",
+          "kanji": 1
+        },
+        {
+          "part": "禹",
+          "kanji": 1
+        }
+      ]
+    },
+    "sound parts not above": {
+      "parts": 17,
+      "kanji": 52,
+      "usedBy1": 0,
+      "usedBy2": 5,
+      "list": [
+        {
+          "part": "咼",
+          "kanji": 4
+        },
+        {
+          "part": "侖",
+          "kanji": 4
+        },
+        {
+          "part": "壬",
+          "kanji": 4
+        },
+        {
+          "part": "氐",
+          "kanji": 4
+        },
+        {
+          "part": "俞",
+          "kanji": 4
+        },
+        {
+          "part": "臤",
+          "kanji": 4
+        },
+        {
+          "part": "甬",
+          "kanji": 3
+        },
+        {
+          "part": "戠",
+          "kanji": 3
+        },
+        {
+          "part": "亢",
+          "kanji": 3
+        },
+        {
+          "part": "夹",
+          "kanji": 3
+        },
+        {
+          "part": "兹",
+          "kanji": 3
+        },
+        {
+          "part": "賁",
+          "kanji": 3
+        },
+        {
+          "part": "亲",
+          "kanji": 2
+        },
+        {
+          "part": "竟",
+          "kanji": 2
+        },
+        {
+          "part": "宓",
+          "kanji": 2
+        },
+        {
+          "part": "㐱",
+          "kanji": 2
+        },
+        {
+          "part": "粦",
+          "kanji": 2
+        }
+      ]
+    },
+    "others": {
+      "parts": 27,
+      "kanji": 89,
+      "usedBy1": 5,
+      "usedBy2": 11,
+      "list": [
+        {
+          "part": "龶",
+          "kanji": 10
+        },
+        {
+          "part": "䒑",
+          "kanji": 10
+        },
+        {
+          "part": "廿",
+          "kanji": 6
+        },
+        {
+          "part": "𢦏",
+          "kanji": 6
+        },
+        {
+          "part": "コ",
+          "kanji": 6
+        },
+        {
+          "part": "丂",
+          "kanji": 5
+        },
+        {
+          "part": "电",
+          "kanji": 5
+        },
+        {
+          "part": "夭",
+          "kanji": 5
+        },
+        {
+          "part": "𧘇",
+          "kanji": 4
+        },
+        {
+          "part": "龰",
+          "kanji": 4
+        },
+        {
+          "part": "丰",
+          "kanji": 3
+        },
+        {
+          "part": "冏",
+          "kanji": 2
+        },
+        {
+          "part": "卌",
+          "kanji": 2
+        },
+        {
+          "part": "咸",
+          "kanji": 2
+        },
+        {
+          "part": "丗",
+          "kanji": 2
+        },
+        {
+          "part": "奐",
+          "kanji": 2
+        },
+        {
+          "part": "睘",
+          "kanji": 2
+        },
+        {
+          "part": "菐",
+          "kanji": 2
+        },
+        {
+          "part": "𠂢",
+          "kanji": 2
+        },
+        {
+          "part": "屰",
+          "kanji": 2
+        },
+        {
+          "part": "叚",
+          "kanji": 2
+        },
+        {
+          "part": "乡",
+          "kanji": 2
+        },
+        {
+          "part": "㐄",
+          "kanji": 1
+        },
+        {
+          "part": "丽",
+          "kanji": 1
+        },
+        {
+          "part": "冎",
+          "kanji": 1
+        },
+        {
+          "part": "步",
+          "kanji": 1
+        },
+        {
+          "part": "巜",
+          "kanji": 1
+        }
+      ]
+    }
+  },
+  "soundParts": {
+    "parts": 160,
+    "shippedKanji": 112,
+    "aKhPart": 158,
+    "kanji": 518,
+    "kanjiThatListIt": 481,
+    "list": [
+      {
+        "part": "方",
+        "kanji": "放防訪房坊肪芳傍妨紡倣"
+      },
+      {
+        "part": "令",
+        "kanji": "冷齢鈴零澪玲怜嶺伶"
+      },
+      {
+        "part": "工",
+        "kanji": "項攻江功紅控貢虹巧"
+      },
+      {
+        "part": "莫",
+        "kanji": "募暮模幕墓膜漠慕"
+      },
+      {
+        "part": "古",
+        "kanji": "個故固湖箇枯錮"
+      },
+      {
+        "part": "各",
+        "kanji": "格落絡略閣酪賂"
+      },
+      {
+        "part": "甫",
+        "kanji": "舗補浦捕哺輔蒲"
+      },
+      {
+        "part": "且",
+        "kanji": "組狙祖粗阻租"
+      },
+      {
+        "part": "反",
+        "kanji": "販版板阪飯坂"
+      },
+      {
+        "part": "召",
+        "kanji": "紹照昭招沼詔"
+      },
+      {
+        "part": "尞",
+        "kanji": "療僚寮瞭遼燎"
+      },
+      {
+        "part": "青",
+        "kanji": "請精晴静清靖"
+      },
+      {
+        "part": "非",
+        "kanji": "悲排俳扉斐緋"
+      },
+      {
+        "part": "𠦝",
+        "kanji": "朝韓乾幹潮嘲"
+      },
+      {
+        "part": "㐮",
+        "kanji": "譲嬢醸壌穣"
+      },
+      {
+        "part": "㑒",
+        "kanji": "検験険剣倹"
+      },
+      {
+        "part": "五",
+        "kanji": "語悟吾伍梧"
+      },
+      {
+        "part": "亡",
+        "kanji": "望忘忙妄盲"
+      },
+      {
+        "part": "包",
+        "kanji": "抱飽胞泡砲"
+      },
+      {
+        "part": "可",
+        "kanji": "何歌荷河苛"
+      },
+      {
+        "part": "同",
+        "kanji": "洞筒桐銅胴"
+      },
+      {
+        "part": "啇",
+        "kanji": "適敵摘滴嫡"
+      },
+      {
+        "part": "夋",
+        "kanji": "酸俊駿峻竣"
+      },
+      {
+        "part": "奇",
+        "kanji": "寄崎綺埼騎"
+      },
+      {
+        "part": "曽",
+        "kanji": "増層贈僧憎"
+      },
+      {
+        "part": "生",
+        "kanji": "性星姓牲醒"
+      },
+      {
+        "part": "白",
+        "kanji": "泊迫拍伯舶"
+      },
+      {
+        "part": "艮",
+        "kanji": "根懇恨痕墾"
+      },
+      {
+        "part": "良",
+        "kanji": "郎浪朗狼廊"
+      },
+      {
+        "part": "中",
+        "kanji": "仲沖虫忠"
+      },
+      {
+        "part": "乍",
+        "kanji": "作昨酢搾"
+      },
+      {
+        "part": "交",
+        "kanji": "校効絞郊"
+      },
+      {
+        "part": "付",
+        "kanji": "府腐附符"
+      },
+      {
+        "part": "俞",
+        "kanji": "輸癒愉諭"
+      },
+      {
+        "part": "元",
+        "kanji": "完頑冠玩"
+      },
+      {
+        "part": "其",
+        "kanji": "期基旗棋"
+      },
+      {
+        "part": "冓",
+        "kanji": "購構講溝"
+      },
+      {
+        "part": "司",
+        "kanji": "詞飼伺嗣"
+      },
+      {
+        "part": "周",
+        "kanji": "調週彫鯛"
+      },
+      {
+        "part": "咅",
+        "kanji": "倍培賠陪"
+      },
+      {
+        "part": "咼",
+        "kanji": "過鍋渦禍"
+      },
+      {
+        "part": "喿",
+        "kanji": "操繰燥藻"
+      },
+      {
+        "part": "圣",
+        "kanji": "経軽径茎"
+      },
+      {
+        "part": "夆",
+        "kanji": "峰逢縫蜂"
+      },
+      {
+        "part": "复",
+        "kanji": "復複腹覆"
+      },
+      {
+        "part": "己",
+        "kanji": "記起紀忌"
+      },
+      {
+        "part": "戈",
+        "kanji": "載裁栽哉"
+      },
+      {
+        "part": "成",
+        "kanji": "城盛誠晟"
+      },
+      {
+        "part": "揺*",
+        "kanji": "揺謡遥瑶"
+      },
+      {
+        "part": "権*",
+        "kanji": "観権勧歓"
+      },
+      {
+        "part": "次",
+        "kanji": "資姿諮恣"
+      },
+      {
+        "part": "正",
+        "kanji": "政証整征"
+      },
+      {
+        "part": "氐",
+        "kanji": "低底抵邸"
+      },
+      {
+        "part": "玄",
+        "kanji": "呟弦舷絃"
+      },
+      {
+        "part": "皮",
+        "kanji": "彼疲被披"
+      },
+      {
+        "part": "監",
+        "kanji": "鑑艦藍濫"
+      },
+      {
+        "part": "肖",
+        "kanji": "消宵硝梢"
+      },
+      {
+        "part": "豆",
+        "kanji": "登頭闘痘"
+      },
+      {
+        "part": "辰",
+        "kanji": "振震娠唇"
+      },
+      {
+        "part": "門",
+        "kanji": "間関簡閑"
+      },
+      {
+        "part": "𠔉",
+        "kanji": "巻券圏拳"
+      },
+      {
+        "part": "㦮",
+        "kanji": "浅践銭"
+      },
+      {
+        "part": "丁",
+        "kanji": "停亭訂"
+      },
+      {
+        "part": "亢",
+        "kanji": "航抗坑"
+      },
+      {
+        "part": "侖",
+        "kanji": "輪倫綸"
+      },
+      {
+        "part": "侵*",
+        "kanji": "寝浸侵"
+      },
+      {
+        "part": "倉",
+        "kanji": "創槍蒼"
+      },
+      {
+        "part": "兆",
+        "kanji": "挑眺跳"
+      },
+      {
+        "part": "兹",
+        "kanji": "磁滋慈"
+      },
+      {
+        "part": "几",
+        "kanji": "肌机飢"
+      },
+      {
+        "part": "加",
+        "kanji": "賀架嘉"
+      },
+      {
+        "part": "化",
+        "kanji": "花貨靴"
+      },
+      {
+        "part": "半",
+        "kanji": "判伴畔"
+      },
+      {
+        "part": "堇",
+        "kanji": "勤僅謹"
+      },
+      {
+        "part": "士",
+        "kanji": "仕誌志"
+      },
+      {
+        "part": "央",
+        "kanji": "映英瑛"
+      },
+      {
+        "part": "夹",
+        "kanji": "狭挟峡"
+      },
+      {
+        "part": "官",
+        "kanji": "管館棺"
+      },
+      {
+        "part": "寺",
+        "kanji": "時持侍"
+      },
+      {
+        "part": "屈",
+        "kanji": "堀掘窟"
+      },
+      {
+        "part": "市",
+        "kanji": "姉肺柿"
+      },
+      {
+        "part": "干",
+        "kanji": "刊汗肝"
+      },
+      {
+        "part": "意",
+        "kanji": "憶億臆"
+      },
+      {
+        "part": "戠",
+        "kanji": "職識織"
+      },
+      {
+        "part": "扁",
+        "kanji": "編偏遍"
+      },
+      {
+        "part": "敝",
+        "kanji": "弊幣蔽"
+      },
+      {
+        "part": "斉",
+        "kanji": "済剤斎"
+      },
+      {
+        "part": "旦",
+        "kanji": "担但胆"
+      },
+      {
+        "part": "昌",
+        "kanji": "晶唱菖"
+      },
+      {
+        "part": "朱",
+        "kanji": "株殊珠"
+      },
+      {
+        "part": "求",
+        "kanji": "球救毬"
+      },
+      {
+        "part": "申",
+        "kanji": "神伸紳"
+      },
+      {
+        "part": "畐",
+        "kanji": "福幅副"
+      },
+      {
+        "part": "皆",
+        "kanji": "階諧楷"
+      },
+      {
+        "part": "禺",
+        "kanji": "遇偶隅"
+      },
+      {
+        "part": "義",
+        "kanji": "議儀犠"
+      },
+      {
+        "part": "袁",
+        "kanji": "園遠猿"
+      },
+      {
+        "part": "賁",
+        "kanji": "噴墳憤"
+      },
+      {
+        "part": "辟",
+        "kanji": "壁璧癖"
+      },
+      {
+        "part": "長",
+        "kanji": "張帳脹"
+      },
+      {
+        "part": "麻",
+        "kanji": "魔磨摩"
+      },
+      {
+        "part": "主",
+        "kanji": "注駐"
+      },
+      {
+        "part": "亲",
+        "kanji": "新親"
+      },
+      {
+        "part": "分",
+        "kanji": "粉紛"
+      },
+      {
+        "part": "則",
+        "kanji": "側測"
+      },
+      {
+        "part": "及",
+        "kanji": "級吸"
+      },
+      {
+        "part": "呉",
+        "kanji": "誤娯"
+      },
+      {
+        "part": "善",
+        "kanji": "膳繕"
+      },
+      {
+        "part": "壬",
+        "kanji": "任妊"
+      },
+      {
+        "part": "壮",
+        "kanji": "装荘"
+      },
+      {
+        "part": "奴",
+        "kanji": "努怒"
+      },
+      {
+        "part": "宓",
+        "kanji": "密蜜"
+      },
+      {
+        "part": "小",
+        "kanji": "少省"
+      },
+      {
+        "part": "左",
+        "kanji": "差佐"
+      },
+      {
+        "part": "巨",
+        "kanji": "距拒"
+      },
+      {
+        "part": "廷",
+        "kanji": "庭艇"
+      },
+      {
+        "part": "必",
+        "kanji": "秘泌"
+      },
+      {
+        "part": "才",
+        "kanji": "材財"
+      },
+      {
+        "part": "支",
+        "kanji": "枝肢"
+      },
+      {
+        "part": "旨",
+        "kanji": "指脂"
+      },
+      {
+        "part": "曹",
+        "kanji": "槽遭"
+      },
+      {
+        "part": "未",
+        "kanji": "味魅"
+      },
+      {
+        "part": "果",
+        "kanji": "課菓"
+      },
+      {
+        "part": "永",
+        "kanji": "泳詠"
+      },
+      {
+        "part": "泉",
+        "kanji": "線腺"
+      },
+      {
+        "part": "甬",
+        "kanji": "通痛"
+      },
+      {
+        "part": "直",
+        "kanji": "植殖"
+      },
+      {
+        "part": "真",
+        "kanji": "慎槙"
+      },
+      {
+        "part": "知",
+        "kanji": "智痴"
+      },
+      {
+        "part": "竟",
+        "kanji": "境鏡"
+      },
+      {
+        "part": "章",
+        "kanji": "障彰"
+      },
+      {
+        "part": "粦",
+        "kanji": "隣麟"
+      },
+      {
+        "part": "羊",
+        "kanji": "洋養"
+      },
+      {
+        "part": "臤",
+        "kanji": "賢堅"
+      },
+      {
+        "part": "路",
+        "kanji": "露蕗"
+      },
+      {
+        "part": "采",
+        "kanji": "菜彩"
+      },
+      {
+        "part": "里",
+        "kanji": "理鯉"
+      },
+      {
+        "part": "㐱",
+        "kanji": "診"
+      },
+      {
+        "part": "兪",
+        "kanji": "喩"
+      },
+      {
+        "part": "原",
+        "kanji": "源"
+      },
+      {
+        "part": "参",
+        "kanji": "惨"
+      },
+      {
+        "part": "名",
+        "kanji": "銘"
+      },
+      {
+        "part": "奉",
+        "kanji": "俸"
+      },
+      {
+        "part": "孝",
+        "kanji": "酵"
+      },
+      {
+        "part": "察",
+        "kanji": "擦"
+      },
+      {
+        "part": "弟",
+        "kanji": "第"
+      },
+      {
+        "part": "忍",
+        "kanji": "認"
+      },
+      {
+        "part": "我",
+        "kanji": "餓"
+      },
+      {
+        "part": "敬",
+        "kanji": "警"
+      },
+      {
+        "part": "旬",
+        "kanji": "殉"
+      },
+      {
+        "part": "明",
+        "kanji": "盟"
+      },
+      {
+        "part": "洪",
+        "kanji": "港"
+      },
+      {
+        "part": "相",
+        "kanji": "想"
+      },
+      {
+        "part": "県",
+        "kanji": "懸"
+      },
+      {
+        "part": "祭",
+        "kanji": "際"
+      },
+      {
+        "part": "童",
+        "kanji": "瞳"
+      },
+      {
+        "part": "系",
+        "kanji": "係"
+      },
+      {
+        "part": "耂",
+        "kanji": "考"
+      },
+      {
+        "part": "面",
+        "kanji": "麺"
+      },
+      {
+        "part": "高",
+        "kanji": "稿"
+      }
+    ]
+  },
   "reuse": {
     "unique": {
       "1": 5,

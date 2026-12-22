@@ -808,10 +808,14 @@
     },
     "sound parts not above": {
       "parts": 17,
-      "kanji": 52,
+      "kanji": 56,
       "usedBy1": 0,
-      "usedBy2": 5,
+      "usedBy2": 4,
       "list": [
+        {
+          "part": "𢦏",
+          "kanji": 6
+        },
         {
           "part": "咼",
           "kanji": 4
@@ -873,10 +877,6 @@
           "kanji": 2
         },
         {
-          "part": "㐱",
-          "kanji": 2
-        },
-        {
           "part": "粦",
           "kanji": 2
         }
@@ -884,9 +884,9 @@
     },
     "others": {
       "parts": 27,
-      "kanji": 89,
+      "kanji": 85,
       "usedBy1": 5,
-      "usedBy2": 11,
+      "usedBy2": 12,
       "list": [
         {
           "part": "龶",
@@ -898,10 +898,6 @@
         },
         {
           "part": "廿",
-          "kanji": 6
-        },
-        {
-          "part": "𢦏",
           "kanji": 6
         },
         {
@@ -965,6 +961,10 @@
           "kanji": 2
         },
         {
+          "part": "㐱",
+          "kanji": 2
+        },
+        {
           "part": "屰",
           "kanji": 2
         },
@@ -1000,11 +1000,11 @@
     }
   },
   "soundParts": {
-    "parts": 160,
-    "shippedKanji": 112,
-    "aKhPart": 158,
-    "kanji": 518,
-    "kanjiThatListIt": 481,
+    "parts": 122,
+    "shippedKanji": 78,
+    "aKhPart": 122,
+    "kanji": 449,
+    "kanjiThatListIt": 423,
     "list": [
       {
         "part": "方",
@@ -1095,10 +1095,6 @@
         "kanji": "適敵摘滴嫡"
       },
       {
-        "part": "夋",
-        "kanji": "酸俊駿峻竣"
-      },
-      {
         "part": "奇",
         "kanji": "寄崎綺埼騎"
       },
@@ -1109,10 +1105,6 @@
       {
         "part": "生",
         "kanji": "性星姓牲醒"
-      },
-      {
-        "part": "白",
-        "kanji": "泊迫拍伯舶"
       },
       {
         "part": "艮",
@@ -1183,16 +1175,12 @@
         "kanji": "峰逢縫蜂"
       },
       {
+        "part": "夋",
+        "kanji": "俊駿峻竣"
+      },
+      {
         "part": "复",
         "kanji": "復複腹覆"
-      },
-      {
-        "part": "己",
-        "kanji": "記起紀忌"
-      },
-      {
-        "part": "戈",
-        "kanji": "載裁栽哉"
       },
       {
         "part": "成",
@@ -1235,28 +1223,20 @@
         "kanji": "消宵硝梢"
       },
       {
-        "part": "豆",
-        "kanji": "登頭闘痘"
-      },
-      {
         "part": "辰",
         "kanji": "振震娠唇"
-      },
-      {
-        "part": "門",
-        "kanji": "間関簡閑"
       },
       {
         "part": "𠔉",
         "kanji": "巻券圏拳"
       },
       {
-        "part": "㦮",
-        "kanji": "浅践銭"
+        "part": "𢦏",
+        "kanji": "載裁栽哉"
       },
       {
-        "part": "丁",
-        "kanji": "停亭訂"
+        "part": "㦮",
+        "kanji": "浅践銭"
       },
       {
         "part": "亢",
@@ -1283,10 +1263,6 @@
         "kanji": "磁滋慈"
       },
       {
-        "part": "几",
-        "kanji": "肌机飢"
-      },
-      {
         "part": "加",
         "kanji": "賀架嘉"
       },
@@ -1301,10 +1277,6 @@
       {
         "part": "堇",
         "kanji": "勤僅謹"
-      },
-      {
-        "part": "士",
-        "kanji": "仕誌志"
       },
       {
         "part": "央",
@@ -1327,14 +1299,6 @@
         "kanji": "堀掘窟"
       },
       {
-        "part": "市",
-        "kanji": "姉肺柿"
-      },
-      {
-        "part": "干",
-        "kanji": "刊汗肝"
-      },
-      {
         "part": "意",
         "kanji": "憶億臆"
       },
@@ -1353,10 +1317,6 @@
       {
         "part": "斉",
         "kanji": "済剤斎"
-      },
-      {
-        "part": "旦",
-        "kanji": "担但胆"
       },
       {
         "part": "昌",
@@ -1455,16 +1415,16 @@
         "kanji": "密蜜"
       },
       {
-        "part": "小",
-        "kanji": "少省"
-      },
-      {
         "part": "左",
         "kanji": "差佐"
       },
       {
         "part": "巨",
         "kanji": "距拒"
+      },
+      {
+        "part": "市",
+        "kanji": "姉柿"
       },
       {
         "part": "廷",
@@ -1479,24 +1439,12 @@
         "kanji": "材財"
       },
       {
-        "part": "支",
-        "kanji": "枝肢"
-      },
-      {
         "part": "旨",
         "kanji": "指脂"
       },
       {
         "part": "曹",
         "kanji": "槽遭"
-      },
-      {
-        "part": "未",
-        "kanji": "味魅"
-      },
-      {
-        "part": "果",
-        "kanji": "課菓"
       },
       {
         "part": "永",
@@ -1507,12 +1455,12 @@
         "kanji": "線腺"
       },
       {
-        "part": "甬",
-        "kanji": "通痛"
+        "part": "牙",
+        "kanji": "雅芽"
       },
       {
-        "part": "直",
-        "kanji": "植殖"
+        "part": "甬",
+        "kanji": "通痛"
       },
       {
         "part": "真",
@@ -1535,10 +1483,6 @@
         "kanji": "隣麟"
       },
       {
-        "part": "羊",
-        "kanji": "洋養"
-      },
-      {
         "part": "臤",
         "kanji": "賢堅"
       },
@@ -1549,102 +1493,6 @@
       {
         "part": "采",
         "kanji": "菜彩"
-      },
-      {
-        "part": "里",
-        "kanji": "理鯉"
-      },
-      {
-        "part": "㐱",
-        "kanji": "診"
-      },
-      {
-        "part": "兪",
-        "kanji": "喩"
-      },
-      {
-        "part": "原",
-        "kanji": "源"
-      },
-      {
-        "part": "参",
-        "kanji": "惨"
-      },
-      {
-        "part": "名",
-        "kanji": "銘"
-      },
-      {
-        "part": "奉",
-        "kanji": "俸"
-      },
-      {
-        "part": "孝",
-        "kanji": "酵"
-      },
-      {
-        "part": "察",
-        "kanji": "擦"
-      },
-      {
-        "part": "弟",
-        "kanji": "第"
-      },
-      {
-        "part": "忍",
-        "kanji": "認"
-      },
-      {
-        "part": "我",
-        "kanji": "餓"
-      },
-      {
-        "part": "敬",
-        "kanji": "警"
-      },
-      {
-        "part": "旬",
-        "kanji": "殉"
-      },
-      {
-        "part": "明",
-        "kanji": "盟"
-      },
-      {
-        "part": "洪",
-        "kanji": "港"
-      },
-      {
-        "part": "相",
-        "kanji": "想"
-      },
-      {
-        "part": "県",
-        "kanji": "懸"
-      },
-      {
-        "part": "祭",
-        "kanji": "際"
-      },
-      {
-        "part": "童",
-        "kanji": "瞳"
-      },
-      {
-        "part": "系",
-        "kanji": "係"
-      },
-      {
-        "part": "耂",
-        "kanji": "考"
-      },
-      {
-        "part": "面",
-        "kanji": "麺"
-      },
-      {
-        "part": "高",
-        "kanji": "稿"
       }
     ]
   },

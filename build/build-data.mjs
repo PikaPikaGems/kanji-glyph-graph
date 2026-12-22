@@ -162,8 +162,17 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const typeINotFitted = [];
   const typeIOpened = [];
   const typeIShared = [];
+  const copiesAdded = [];
   for (const [kanji, entry] of Object.entries(khParts.report.kanji)) {
     if (entry.parts.length < 2) continue;
+    // An override lists its copies itself.
+    if (entry.how !== "override") {
+      const copies = writingOrder.withCopies(kanji, entry.parts);
+      if (copies != null) {
+        copiesAdded.push(`${kanji} ${copies.join(" ")}`);
+        entry.parts = copies;
+      }
+    }
     const found = writingOrder(kanji, entry.parts);
     if (!asWritten.has(kanji)) {
       if (found == null) notProved.push(kanji);
@@ -202,6 +211,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     typeIOpenedGroups: typeIOpened,
     typeISharedStrokes: typeIShared,
   });
+  console.log(`Copies added: ${copiesAdded.join(", ")}`);
   console.log(
     `Type I: ${typeINotFitted.length} kanji not fitted to their KH parts, ${typeIOpened.length} with a graph group opened, ${typeIShared.length} with parts that share a stroke`
   );

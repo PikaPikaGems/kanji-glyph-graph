@@ -23,25 +23,8 @@
 
 const MAX_SHARED = 2;
 const MAX_COVERS = 50;
-
-/** Data file part ([name, wraps, kids] or a stroke index) → its strokes. */
-const strokesOf = (node) =>
-  typeof node === "number"
-    ? [node]
-    : node[2].flatMap(strokesOf).sort((a, b) => a - b);
-
-/** Every part in a data file's trees: [[name or 0, strokes], …]. */
-const graphParts = ({ a, b }) => {
-  const found = [];
-  const walk = (node) => {
-    if (typeof node === "number") return;
-    found.push([node[0], strokesOf(node)]);
-    node[2].forEach(walk);
-  };
-  walk(a);
-  if (b != null) walk(b);
-  return found;
-};
+/** How many copies withCopies may add of one part (雨 has four 丶). */
+const MAX_EXTRA_COPIES = 3;
 
 /**
  * @param {object} input
@@ -256,7 +239,7 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
    * "partial" (every part found, but they leave strokes out or overlap
    * more), or null when the graph can't place them.
    */
-  return (kanji, parts) => {
+  const writingOrder = (kanji, parts) => {
     if (parts.length < 2 || graphs[kanji] == null) return null;
     const strokeCount = [...graphs[kanji].t].length;
     for (const level of [1, 2, 3, 4]) {
@@ -287,4 +270,40 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
     }
     return null;
   };
+
+  /**
+   * The parts with every copy of a part the graph draws more than once (協 十
+   * 力 is 十 力 力 力), or null when nothing is missing. Copies are added only
+   * when the strokes then add up exactly and the graph proves each copy's
+   * own strokes. The fewest copies win.
+   */
+  writingOrder.withCopies = (kanji, parts) => {
+    if (graphs[kanji] == null) return null;
+    const counts = parts.map(strokes);
+    if (counts.includes(null)) return null;
+    const missing =
+      [...graphs[kanji].t].length - counts.reduce((a, b) => a + b, 0);
+    if (missing <= 0) return null;
+    const distinct = [...new Set(parts)];
+    const options = [];
+    const add = (index, left, extra) => {
+      if (left === 0) options.push(extra);
+      if (left <= 0 || index === distinct.length) return;
+      const size = strokes(distinct[index]);
+      for (let n = 0; n <= MAX_EXTRA_COPIES && n * size <= left; n++) {
+        add(index + 1, left - n * size, [
+          ...extra,
+          ...new Array(n).fill(distinct[index]),
+        ]);
+      }
+    };
+    add(0, missing, []);
+    options.sort((a, b) => a.length - b.length);
+    for (const extra of options) {
+      const found = writingOrder(kanji, [...parts, ...extra]);
+      if (found?.sure === "graph") return found.parts;
+    }
+    return null;
+  };
+  return writingOrder;
 };

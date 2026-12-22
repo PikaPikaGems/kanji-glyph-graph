@@ -203,6 +203,14 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     if (fitted.opened) typeIOpened.push(kanji);
     if (fitted.shared.length > 0) typeIShared.push(kanji);
   }
+  // Type I must show every KH part (not strictly: a bigger group may be above
+  // it), and the parts must cover every stroke.
+  for (const kanji of new Set([...notProved, ...partial, ...typeINotFitted])) {
+    const parts = khParts.report.kanji[kanji].parts.join(" ");
+    problems.push(
+      `kh-parts: Type I can't show ${kanji}'s parts (${parts}): add a part's drawing to partDrawings, or the kanji's strokes to partStrokes, in raw-data/kh-parts/ours.json`
+    );
+  }
   Object.assign(khParts.report, {
     orderNotProved: notProved,
     orderByStrokeKinds: byStrokeKinds,

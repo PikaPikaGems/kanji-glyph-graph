@@ -29,19 +29,19 @@ Part, then the number of kanji whose KH parts list it:
 
 ## Sound parts (122)
 
-They give a sound hint to 449 kanji (18.5%). A kanji that is its own sound part (五) is not counted. Chosen in jp-misc-data, not here: see `raw-data/external/README.md`.
+They give a sound hint to 467 kanji (19.2%). A kanji that is its own sound part (五) is not counted. Chosen in jp-misc-data, not here: see `raw-data/external/README.md`.
 
 | Helps | Sound parts | Kanji helped |
 | --- | --- | --- |
 | only 1 kanji | 0 | 0 |
-| only 2 kanji | 31 | 62 |
-| 3 or more kanji | 91 | 387 |
-| **total** | 122 | 449 |
+| only 2 kanji | 28 | 56 |
+| 3 or more kanji | 94 | 411 |
+| **total** | 122 | 467 |
 
 - **Shipped kanji:** 78. The other 44 are not.
 - **KH parts:** 122 are a KH part of some kanji. Not a KH part: none.
-- **Listed in the kanji itself:** 423 of the 449 kanji list their sound part among their KH parts. In the others it is usually inside a listed part (五 in 語's 吾).
-- **Help only 1 or 2 kanji:** 31, of which 7 are not a shipped kanji: 亲 (新親), 壬 (任妊), 宓 (密蜜), 甬 (通痛), 竟 (境鏡), 粦 (隣麟), 臤 (賢堅).
+- **Listed in the kanji itself:** 441 of the 467 kanji list their sound part among their KH parts. In the others it is usually inside a listed part (五 in 語's 吾).
+- **Help only 1 or 2 kanji:** 28, of which 7 are not a shipped kanji: 亲 (新親), 壬 (任妊), 宓 (密蜜), 甬 (通痛), 竟 (境鏡), 粦 (隣麟), 臤 (賢堅).
 
 ## KH parts by category
 

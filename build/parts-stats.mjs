@@ -19,6 +19,16 @@
  *   5+ (瓦: one stroke each) is listed apart and left out of the
  *   parts-per-kanji counts (noPartsBefore in raw-data/parts-stats/ours.json).
  *
+ * To compare with an older version, name a commit of this repo; it prints
+ * the parts to learn then and now, and writes nothing more:
+ *
+ *   node build/parts-stats.mjs --since e03887c
+ *
+ * Parts to learn (user, 2026-12-22): the KH parts that are not a shipped
+ * kanji, in six groups, the first that applies: the categories below, with
+ * "unique" split into sound parts (raw-data/external/sound-parts.json) and
+ * others.
+ *
  * Each KH part is in one of six categories, the first that applies
  * (user, 2026-12-21):
  *
@@ -47,6 +57,7 @@
  * radical when any character it is the same as is one.
  */
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,6 +81,7 @@ const {
   strokeChars,
   strokes: ourStrokes,
 } = readJson("raw-data", "kh-parts", "ours.json");
+const { soundPartOf } = readJson("raw-data", "external", "sound-parts.json");
 const kanjiStrokes = readJson("stroke-counts.json");
 const unihanStrokes = readJson("raw-data", "external", "unihan-strokes.json");
 const { wanikaniSameAs, radicalForms, noPartsBefore } = readJson(
@@ -210,6 +222,56 @@ const wkOnlyPieces = wkKeys
     (k) => !khKeySet.has(k) && !["shipped kanji", "radical"].includes(kindOf(k))
   )
   .sort(byUse(graphUse));
+
+// ---------------------------------------------------------------------------
+// Sound parts, and the parts to learn (not a shipped kanji) in six groups
+// ---------------------------------------------------------------------------
+
+// Sound part → the kanji it gives a hint for, not counting itself (五 → 五).
+const soundUsers = new Map();
+for (const kanji of kanjiList) {
+  const soundPart = soundPartOf[kanji];
+  if (soundPart == null) continue;
+  const key = keyOf(soundPart);
+  if (!soundUsers.has(key)) soundUsers.set(key, []);
+  if (key !== keyOf(kanji)) soundUsers.get(key).push(kanji);
+}
+const soundUse = (key) => soundUsers.get(key)?.length ?? 0;
+const soundKeys = [...soundUsers.keys()].sort(byUse(soundUse));
+const kanjiWithSoundPart = soundKeys.flatMap((key) => soundUsers.get(key));
+const soundPartListed = kanjiWithSoundPart.filter((kanji) =>
+  (khParts[kanji]?.[1] ?? []).map(keyOf).includes(keyOf(soundPartOf[kanji]))
+);
+
+const LEARN_GROUPS = [
+  ["traditional radicals", (key, kind) => kind === "radical"],
+  ["with an asterisk", (key, kind) => kind === "starred"],
+  ["single strokes", (key, kind) => kind === "single stroke"],
+  ["WaniKani parts", (key, kind) => kind === SHARED],
+  ["sound parts not above", (key) => soundUsers.has(key)],
+  ["others", () => true],
+];
+/** The parts to learn of a kanji → KH parts map, by group: part → its kanji. */
+const partsToLearn = (parts) => {
+  const users = new Map();
+  for (const kanji of kanjiList) {
+    for (const key of new Set((parts[kanji]?.[1] ?? []).map(keyOf))) {
+      if (!users.has(key)) users.set(key, []);
+      users.get(key).push(kanji);
+    }
+  }
+  const groups = Object.fromEntries(
+    LEARN_GROUPS.map(([name]) => [name, new Map()])
+  );
+  for (const [key, kanji] of users) {
+    const kind = categoryOf(key);
+    if (kind === "shipped kanji") continue;
+    const [name] = LEARN_GROUPS.find(([, test]) => test(key, kind));
+    groups[name].set(key, kanji);
+  }
+  return groups;
+};
+const learnGroups = partsToLearn(khParts);
 
 // ---------------------------------------------------------------------------
 // Histograms
@@ -388,6 +450,35 @@ const stats = {
       ),
     },
   },
+  partsToLearn: Object.fromEntries(
+    Object.entries(learnGroups).map(([name, users]) => [
+      name,
+      {
+        parts: users.size,
+        kanji: new Set([...users.values()].flat()).size,
+        usedBy1: [...users.values()].filter((l) => l.length === 1).length,
+        usedBy2: [...users.values()].filter((l) => l.length === 2).length,
+        list: [...users]
+          .sort(([, a], [, b]) => b.length - a.length)
+          .map(([key, kanji]) => ({
+            part: khShown.get(key) ?? key,
+            kanji: kanji.length,
+          })),
+      },
+    ])
+  ),
+  soundParts: {
+    parts: soundKeys.length,
+    shippedKanji: soundKeys.filter((k) => categoryOf(k) === "shipped kanji")
+      .length,
+    aKhPart: soundKeys.filter((k) => khKeySet.has(k)).length,
+    kanji: kanjiWithSoundPart.length,
+    kanjiThatListIt: soundPartListed.length,
+    list: soundKeys.map((k) => ({
+      part: khShown.get(k) ?? k,
+      kanji: soundUsers.get(k).join(""),
+    })),
+  },
   reuse: Object.fromEntries(
     reuseRows.map(([name, keys]) => [name, reuse(keys)])
   ),
@@ -500,11 +591,85 @@ const CATEGORY_NOTES = {
   [SHARED]: "any other part WaniKani also has (𠂉 丷 メ)",
   unique: "everything else (䒑 龶 𢦏)",
 };
+const learnTotal = (field) =>
+  Object.values(stats.partsToLearn).reduce((sum, g) => sum + g[field], 0);
+const soundRow = (name, keys) => [
+  name,
+  keys.length,
+  keys.reduce((sum, k) => sum + soundUse(k), 0),
+];
+const fewSound = soundKeys.filter((k) => soundUse(k) <= 2);
+const fewSoundToLearn = fewSound.filter(
+  (k) => categoryOf(k) !== "shipped kanji"
+);
 const md = `# KH parts statistics
 
 Generated by \`build/parts-stats.mjs\` from \`reports/kh-parts.json\` and \`data/\`. Counts come from our own breakdowns. A kanji's parts are its distinct parts (品 has 1).
 
 - **Pieces** are compared with WaniKani's radicals by character (ｲ is 亻: \`raw-data/parts-stats/ours.json\`).
+
+## Parts to learn (${learnTotal("parts")})
+
+KH parts that are not a shipped kanji. Each part is counted once, in the first group it fits.
+
+${table(
+  ["Group", "Parts", "Kanji using them", "Used by only 1", "Used by only 2"],
+  [
+    ...Object.entries(stats.partsToLearn).map(([name, g]) => [
+      name,
+      g.parts,
+      g.kanji,
+      g.usedBy1,
+      g.usedBy2,
+    ]),
+    [
+      "**total**",
+      learnTotal("parts"),
+      "",
+      learnTotal("usedBy1"),
+      learnTotal("usedBy2"),
+    ],
+  ]
+)}
+
+Part, then the number of kanji whose KH parts list it:
+
+${Object.entries(stats.partsToLearn)
+  .map(([name, g]) => `- **${name} (${g.parts}):** ${inline(g.list)}`)
+  .join("\n")}
+
+## Sound parts (${soundKeys.length})
+
+They give a sound hint to ${kanjiWithSoundPart.length} kanji (${percent(kanjiWithSoundPart.length, kanjiList.length)}). A kanji that is its own sound part (五) is not counted. Chosen in jp-misc-data, not here: see \`raw-data/external/README.md\`.
+
+${table(
+  ["Helps", "Sound parts", "Kanji helped"],
+  [
+    soundRow(
+      "only 1 kanji",
+      soundKeys.filter((k) => soundUse(k) === 1)
+    ),
+    soundRow(
+      "only 2 kanji",
+      soundKeys.filter((k) => soundUse(k) === 2)
+    ),
+    soundRow(
+      "3 or more kanji",
+      soundKeys.filter((k) => soundUse(k) >= 3)
+    ),
+    soundRow("**total**", soundKeys),
+  ]
+)}
+
+- **Shipped kanji:** ${stats.soundParts.shippedKanji}. The other ${soundKeys.length - stats.soundParts.shippedKanji} are not.
+- **KH parts:** ${stats.soundParts.aKhPart} are a KH part of some kanji. Not a KH part: ${
+  soundKeys
+    .filter((k) => !khKeySet.has(k))
+    .map((k) => `${k} (${soundUsers.get(k).join("")})`)
+    .join(", ") || "none"
+}.
+- **Listed in the kanji itself:** ${soundPartListed.length} of the ${kanjiWithSoundPart.length} kanji list their sound part among their KH parts. In the others it is usually inside a listed part (五 in 語's 吾).
+- **Help only 1 or 2 kanji:** ${fewSound.length}, of which ${fewSoundToLearn.length} are not a shipped kanji: ${fewSoundToLearn.map((k) => `${k} (${soundUsers.get(k).join("")})`).join(", ")}.
 
 ## KH parts by category
 
@@ -826,4 +991,42 @@ Generated by \`build/parts-stats.mjs\` (\`npm run stats:review\`). Each check li
 ${reviewChecks.join("\n\n")}
 `;
 fs.writeFileSync(path.join(ROOT, "reports", "parts-review.md"), review);
-console.log(process.argv.includes("--review") ? review : md);
+
+// --since <commit>: the parts to learn then and now, sorted by today's rules.
+const sinceAt = process.argv.indexOf("--since");
+const since = sinceAt === -1 ? null : (process.argv[sinceAt + 1] ?? "");
+const sinceTable = () => {
+  const old = JSON.parse(
+    execFileSync("git", ["show", `${since}:reports/kh-parts.json`], {
+      cwd: ROOT,
+      encoding: "utf8",
+      maxBuffer: 1e9,
+    })
+  );
+  const before = partsToLearn(old.kanji);
+  const all = (groups) =>
+    new Set(Object.values(groups).flatMap((g) => [...g.keys()]));
+  const [was, is] = [all(before), all(learnGroups)];
+  const only = (a, b) => [...a].filter((k) => !b.has(k)).join(" ") || "none";
+  return [
+    `## Parts to learn since ${since}`,
+    "",
+    table(
+      ["Group", since, "Now"],
+      [
+        ...LEARN_GROUPS.map(([name]) => [
+          name,
+          before[name].size,
+          learnGroups[name].size,
+        ]),
+        ["**total**", was.size, is.size],
+      ]
+    ),
+    "",
+    `- **Added:** ${only(is, was)}`,
+    `- **Dropped:** ${only(was, is)}`,
+  ].join("\n");
+};
+
+if (since != null) console.log(sinceTable());
+else console.log(process.argv.includes("--review") ? review : md);

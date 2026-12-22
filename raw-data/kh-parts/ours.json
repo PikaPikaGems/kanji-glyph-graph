@@ -32,7 +32,8 @@
     "亲": 9,
     "臤": 9,
     "㐱": 5,
-    "揺*": 9
+    "揺*": 9,
+    "食*": 8
   },
   "strokeChars": {
     "㇐": "一",
@@ -494,6 +495,7 @@
     "why": "人 drawn as a roof shows as 𠆢 \"person roof\" (user, 2026-12-14). 傘 has its own override: its roof is 𠆢, the four small ones are 人. 勹 shows as ク (𠂊) where its second stroke is ク's, not 勹's hooked corner (user, 2026-12-14).",
     "forms": {
       "人": { "𠆢": "金食会茶全倉余介舎企幹谷" },
+      "食": { "食*": "館飲飯飼飾飽飢餓" },
       "勹": { "𠂊": "色角象危免衡欠" }
     }
   },
@@ -591,16 +593,13 @@
     "収": "丩 is drawn in 2 strokes here, not 3: same shape, kept as 丩 又 (user, 2026-12-21, issue #51)",
     "僅": "堇 is drawn in 11 strokes here (廿 on top), 10 in 勤 謹: kept as 堇, its sound part (user, 2026-12-21)"
   },
-  "partOtherStrokes": {
-    "why": "Parts written with another number of strokes in some kanji, still shown as the same part. 食 has 8 strokes on the left of 館 飲 飯 飼 飾 飽 飢 餓 (飠), 9 in 餌 餅. In any other kanji each part has its own number of strokes, or the build fails (user, 2026-12-22).",
-    "parts": { "食": [8] }
-  },
   "partDrawings": {
-    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 㐱 is the right side of 診 珍. 臤 is the top of 緊 賢 堅 腎. 揺* is the right side of 揺 謡 瑶, read よう (user, 2026-12-22).",
+    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 㐱 is the right side of 診 珍. 臤 is the top of 緊 賢 堅 腎. 揺* is the right side of 揺 謡 瑶, read よう (user, 2026-12-22). 食* is the left side of 館 飲 飯 飼 飾 飽 飢 餓 (user, 2026-12-22).",
     "parts": {
       "冫*": ["㇒㇔"],
       "侵*": ["㇕㇐㇐㇔㇖㇇㇏"],
       "揺*": ["㇒㇔㇔㇒㇐㇐㇑㇄㇑"],
+      "食*": ["㇒㇔㇑㇕㇐㇐㇙㇔"],
       "亲": ["㇑㇐㇔㇒㇐㇐㇑㇒㇔"],
       "㐱": ["㇒㇏㇒㇒㇒"],
       "臤": ["㇑㇐㇑㇕㇐㇑㇐㇇㇏"],

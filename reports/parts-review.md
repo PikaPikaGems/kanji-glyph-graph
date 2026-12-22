@@ -398,12 +398,12 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 亥 | 亠 [く] ノ 人 |
 | 爾 | 一 八 巾 [爻] [爻] |
 
-## Kanji with a starred part (39)
+## Kanji with a starred part (47)
 
 Shapes we named ourselves: are they worth learning?
 
 ```
-楽長旅然観権門展飛寝率我郎祭勧即鹿既歓渋郷薦衆揺浸侵摂慶朗塁兆謡遥喪辰爵畏熙瑶
+楽長旅然観館権門飲展飛寝率我郎祭飯勧即鹿既飼飾歓渋郷薦衆揺飽浸侵摂慶朗塁兆謡遥喪辰飢爵餓畏熙瑶
 ```
 
 | Kanji | Parts |
@@ -413,8 +413,10 @@ Shapes we named ourselves: are they worth learning?
 | 旅 | 方 𠂉 𧘇** |
 | 然 | 夕* 犬 灬 |
 | 観 | 権* 見 |
+| 館 | 食* 官 |
 | 権 | 木 権* |
 | 門 | 日* 日* |
+| 飲 | 食* 欠 |
 | 展 | 尸 廾 一 𧘇* |
 | 飛 | 乙 冫* 升 冫* |
 | 寝 | 宀 丬 侵* |
@@ -422,16 +424,20 @@ Shapes we named ourselves: are they worth learning?
 | 我 | 手 戈* |
 | 郎 | 良* ⻏ |
 | 祭 | 夕* 又 示 |
+| 飯 | 食* 反 |
 | 勧 | 権* 力 |
 | 即 | 艮* 卩 |
 | 鹿 | 广 罒* 比 |
 | 既 | 艮* 旡 |
+| 飼 | 食* 司 |
+| 飾 | 食* 𠂉 巾 |
 | 歓 | 権* 欠 |
 | 渋 | 氵 止 冫 冫* |
 | 郷 | 乡 艮* ⻏ |
 | 薦 | 艹 广 罒* 丂 灬 |
 | 衆 | 血 𧘇** ノ ノ |
 | 揺 | 扌 揺* |
+| 飽 | 食* 包 |
 | 浸 | 氵 侵* |
 | 侵 | 亻 侵* |
 | 摂 | 扌 耳 冫 冫* |
@@ -443,7 +449,9 @@ Shapes we named ourselves: are they worth learning?
 | 遥 | 揺* ⻌ |
 | 喪 | 十 口 口 一 𧘇* |
 | 辰 | 厂 二 𧘇* |
+| 飢 | 食* 几 |
 | 爵 | ⺤ 罒 艮* 寸 |
+| 餓 | 食* 我 |
 | 畏 | 田 一 𧘇* |
 | 熙 | 臣* 巳 灬 |
 | 瑶 | 王 揺* |

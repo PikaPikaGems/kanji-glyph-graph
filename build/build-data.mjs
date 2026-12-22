@@ -149,7 +149,6 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const notProved = [];
   const byStrokeKinds = [];
   const wrongStrokes = [];
-  const otherStrokes = khSources.ours.partOtherStrokes?.parts ?? {};
   const exceptions = khSources.ours.overrideStrokeExceptions ?? {};
   // Overrides in ours.json's overrideOrder keep the order they are written in.
   const asWritten = new Set([...(khSources.ours.overrideOrder?.kanji ?? "")]);
@@ -176,13 +175,10 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
       entry.parts = found.parts;
     }
     // Each part has its own number of strokes (立 is 5 strokes, never 4),
-    // unless ours.json says otherwise.
-    const wrong = found.parts.filter((part, i) => {
-      const n = found.strokes[i].length;
-      return (
-        n !== khParts.helpers.strokes(part) && !otherStrokes[part]?.includes(n)
-      );
-    });
+    // unless overrideStrokeExceptions says why not.
+    const wrong = found.parts.filter(
+      (part, i) => found.strokes[i].length !== khParts.helpers.strokes(part)
+    );
     if (wrong.length > 0 && exceptions[kanji] == null) {
       wrongStrokes.push([kanji, wrong]);
     }
@@ -206,7 +202,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   }
   for (const [kanji, parts] of wrongStrokes) {
     problems.push(
-      `kh-parts: ${kanji} has ${parts.join(" ")} with another number of strokes: fix the parts, or add it to partOtherStrokes in raw-data/kh-parts/ours.json`
+      `kh-parts: ${kanji} has ${parts.join(" ")} with another number of strokes: fix the parts in raw-data/kh-parts/ours.json`
     );
   }
   Object.assign(khParts.report, {

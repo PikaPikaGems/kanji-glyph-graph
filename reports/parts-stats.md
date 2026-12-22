@@ -12,11 +12,11 @@ Each KH part is in the first category that applies.
 | --- | --- | --- | --- |
 | shipped kanji | 563 | 189 | one of the 2426 kanji the app ships; other kanji (丽 步) are counted with the other parts |
 | radical | 94 | 5 | a traditional (Kangxi) radical or one of its forms (氵 亻 ⻌) |
-| starred | 13 | 3 | a variant we name ourselves (戈* 𧘇**) |
+| starred | 14 | 3 | a variant we name ourselves (戈* 𧘇**) |
 | single stroke | 12 | 3 | one stroke, not a shipped kanji or radical (ノ ㇆ 𠃍) |
 | shared with WaniKani | 44 | 2 | any other part WaniKani also has (𠂉 丷 メ) |
 | unique | 44 | 5 | everything else (䒑 龶 𢦏) |
-| **All** | 770 | 207 |  |
+| **All** | 771 | 207 |  |
 
 **Unique WaniKani parts:** 14: WaniKani radicals that are not a KH part, a shipped kanji or a radical (list below).
 
@@ -36,10 +36,10 @@ How many parts are used by how many kanji: the kanji whose KH parts list the par
 
 | Used by N kanji | 0 | 1 | 2 | 3 | 4 | 5–9 | 10–19 | 20–49 | 50–99 | 100+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All KH parts | 0 | 207 | 152 | 89 | 61 | 127 | 72 | 45 | 12 | 5 |
-| KH parts: shipped kanji | 0 | 189 | 118 | 64 | 34 | 86 | 40 | 22 | 7 | 3 |
+| All KH parts | 0 | 207 | 152 | 89 | 62 | 128 | 71 | 45 | 12 | 5 |
+| KH parts: shipped kanji | 0 | 189 | 118 | 64 | 35 | 86 | 39 | 22 | 7 | 3 |
 | KH parts: radical | 0 | 5 | 10 | 7 | 6 | 13 | 25 | 21 | 5 | 2 |
-| KH parts: starred | 0 | 3 | 3 | 2 | 3 | 2 | 0 | 0 | 0 | 0 |
+| KH parts: starred | 0 | 3 | 3 | 2 | 3 | 3 | 0 | 0 | 0 | 0 |
 | KH parts: single stroke | 0 | 3 | 2 | 0 | 0 | 5 | 2 | 0 | 0 | 0 |
 | KH parts: shared with WaniKani | 0 | 2 | 3 | 9 | 10 | 15 | 3 | 2 | 0 | 0 |
 | KH parts: unique | 0 | 5 | 16 | 7 | 8 | 6 | 2 | 0 | 0 | 0 |
@@ -81,13 +81,13 @@ The 17 kanji with 5+ distinct parts:
 
 ## KH parts
 
-- **Distinct parts:** 770: 563 shipped kanji, 94 radical, 13 starred, 12 single stroke, 44 shared with WaniKani, 44 unique.
+- **Distinct parts:** 771: 563 shipped kanji, 94 radical, 14 starred, 12 single stroke, 44 shared with WaniKani, 44 unique.
 - **Exceptions:** 瓦: no parts before the #32 audit, 5+ parts now (mostly single strokes). Left out of the counts below.
 - **Parts per kanji** (2425 kanji): 1: 17, 2: 1791, 3: 455, 4: 146, 5: 14, 6: 1, 7: 1.
 - **3 or fewer parts:** 2263 kanji (93.3%), of which 0 have none. **4:** 146. **5+:** 16: 面 承 極 寒 龍 薦 獣 鬱 慶 葛 傍 喩 烏 叡 燦 黎.
 - **Stroke order:** orderNotProved 0, orderByStrokeKinds 33 (see `reports/kh-parts.json`).
 - **One-stroke parts** (any category, 一 丨 丶 included): 20 distinct parts, in 309 kanji (12.7%). Single-stroke parts per kanji: 0: 2117, 1: 231, 2: 58, 3: 15, 4: 4, 5: 1. Each one: see "One-stroke parts" below.
-- **Starred parts** (a character drawn with a stroke more or less): 13 parts in 39 kanji: 冫* (楽飛率渋摂塁兆), 𧘇* (長展喪辰畏), 揺* (揺謡遥瑶), 権* (観権勧歓), 艮* (即既郷爵), 侵* (寝浸侵), 罒* (鹿薦慶), 夕* (然祭), 良* (郎朗), 𧘇** (旅衆), 戈* (我), 日* (門), 臣* (熙).
+- **Starred parts** (a character drawn with a stroke more or less): 14 parts in 47 kanji: 食* (館飲飯飼飾飽飢餓), 冫* (楽飛率渋摂塁兆), 𧘇* (長展喪辰畏), 揺* (揺謡遥瑶), 権* (観権勧歓), 艮* (即既郷爵), 侵* (寝浸侵), 罒* (鹿薦慶), 夕* (然祭), 良* (郎朗), 𧘇** (旅衆), 戈* (我), 日* (門), 臣* (熙).
 - **Kangxi radicals:** 198 of 214 are a KH part, themselves or in one of their forms (氵 for 水). Not a KH part: 匸 夊 曰 韭 飛 鬥 鹵 黍 黹 黽 鼎 鼓 鼠 鼻 龜 龠.
 
 ## One-stroke parts (20)
@@ -141,7 +141,7 @@ Part, then the number of kanji whose KH parts list it:
 
 ## Non-kanji parts by how many kanji use them
 
-Every part that is not a shipped kanji: 207. Each column adds up to its total.
+Every part that is not a shipped kanji: 208. Each column adds up to its total.
 
 | Used by | All non-kanji parts | Radicals | Not a radical |
 | --- | --- | --- | --- |
@@ -149,12 +149,12 @@ Every part that is not a shipped kanji: 207. Each column adds up to its total.
 | 2 kanji | 34 | 10 | 24 |
 | 3 kanji | 25 | 7 | 18 |
 | 4 kanji | 27 | 6 | 21 |
-| 5–9 kanji | 41 | 13 | 28 |
+| 5–9 kanji | 42 | 13 | 29 |
 | 10–19 kanji | 32 | 25 | 7 |
 | 20+ kanji | 30 | 28 | 2 |
-| **Total** | **207** | **94** | **113** |
+| **Total** | **208** | **94** | **114** |
 
-## Parts that are not a shipped kanji or a radical (113)
+## Parts that are not a shipped kanji or a radical (114)
 
 Starred, single-stroke, WaniKani-shared and unique parts, grouped by how many kanji use each (the kanji whose KH parts list them).
 
@@ -164,7 +164,7 @@ Starred, single-stroke, WaniKani-shared and unique parts, grouped by how many ka
 - 14: メ ㇆
 - 10: ナ 䒑 龶 𠃍
 - 9: 𠃊
-- 8: ㇉ 业 开 莫
+- 8: ㇉ 业 开 莫 食*
 - 7: ㇏ 冫*
 - 6: コ フ レ 㠯 咅 夋 尞 廿 𠔉 𢦏
 - 5: 㐮 㑒 㦮 丂 乍 啇 圣 夌 夭 电 𧘇*
@@ -173,7 +173,7 @@ Starred, single-stroke, WaniKani-shared and unique parts, grouped by how many ka
 - 2: く ユ ㇅ 㐱 丗 乡 亲 冏 冘 卌 叚 咸 夕* 奐 宓 屰 弗 睘 竟 粦 良* 菐 𠂢 𧘇**
 - 1: ㇂ ㇃ 㐄 丽 冎 巜 帚 戈* 日* 步 禹 臣* 𠄎
 
-## Parts that are not a shipped kanji (207)
+## Parts that are not a shipped kanji (208)
 
 The parts above plus the radicals, grouped by how many kanji use each.
 
@@ -212,7 +212,7 @@ The parts above plus the radicals, grouped by how many kanji use each.
 - 11: 衤
 - 10: ナ 䒑 几 艮 龶 𠃍
 - 9: 幺 𠃊
-- 8: ⺀ ㇉ 业 凵 匚 开 莫 虍 覀
+- 8: ⺀ ㇉ 业 凵 匚 开 莫 虍 覀 食*
 - 7: ㇏ 冫* 疋
 - 6: コ フ レ 㠯 咅 夋 尞 廿 歹 聿 辶 𠔉 𢦏
 - 5: ⺌ 㐮 㑒 㦮 丂 丬 乍 啇 圣 夌 夭 电 韋 𧘇*

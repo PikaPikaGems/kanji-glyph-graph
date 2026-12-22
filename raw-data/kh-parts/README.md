@@ -100,8 +100,9 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      卄 → 艹 (垂), 𠃌 → ㇆ (幻: the same stroke as in 鳥 馬), ⺦ → 丬 (寝:
      the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't), 丿 → ノ
      and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A radical form of a kanji learners
-     know shows as that kanji: 釒 → 金 (銭), 飠 and 𩙿 → 食 (飲 館 餌 …)
-     (user, 2026-12-20, #27). Other radical forms (氵 扌 忄) stay. A part shown as kana
+     know shows as that kanji: 釒 → 金 (銭), 飠 and 𩙿 → 食 (餌 餅)
+     (user, 2026-12-20, #27); written with 8 strokes, not 9, it is 食* (飲 館
+     飯 …; `formsInKanji`; user, 2026-12-22). Other radical forms (氵 扌 忄) stay. A part shown as kana
      keeps the strokes of the character it stands for.
    - A `*` after a character is that character drawn with a stroke more
      or less, for a shape that has no character of its own (user,
@@ -150,8 +151,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    only with the part's stroke count (KanjiVG names 5 of 粛's strokes 米).
    **Every stroke is in exactly one part** (user, 2026-12-22): no two parts
    share a stroke, and none is left out. Each part also has its own number of
-   strokes (傍 can't have a 4-stroke 立), except those in `partOtherStrokes`
-   (食 on the left of 飲 has 8) and `overrideStrokeExceptions`. The build
+   strokes (傍 can't have a 4-stroke 立), except in `overrideStrokeExceptions` (食 with
+   8 strokes, on the left of 飲, is its own part 食*). The build
    checks every kanji, not only the overrides, and fails otherwise. Where the search can't find a part, `partStrokes` in
    `ours.json` says which strokes it has: a part written around another one
    (衣 around 里 in 裏), or drawn another way (手 in 我). Overrides are written in this
@@ -191,7 +192,6 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "strokePairs": { "pairs": { "㇔㇒": "丷" } }, // rule 7
   "overrides": { "果": ["日", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "巨": "its 匚 is written in 3 strokes" },
-  "partOtherStrokes": { "parts": { "食": [8] } }, // other stroke counts a part may have (rule 8)
   "partDrawings": { "parts": { "㐱": ["㇒㇏㇒㇒㇒"] } }, // stroke types of a part the graph never draws (rule 8)
   "partStrokes": {
     "kanji": {

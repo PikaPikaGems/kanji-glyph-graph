@@ -26,6 +26,32 @@ const MAX_COVERS = 50;
 /** How many copies withCopies may add of one part (雨 has four 丶). */
 const MAX_EXTRA_COPIES = 3;
 
+/** "1-2,5" (numbered from 1, as in ours.json) → [0, 1, 4]. */
+const strokeList = (text) =>
+  text.split(",").flatMap((range) => {
+    const [from, to = from] = range.split("-").map(Number);
+    return Array.from({ length: to - from + 1 }, (_, i) => from - 1 + i);
+  });
+
+/** Data file part ([name, wraps, kids] or a stroke index) → its strokes. */
+const strokesOf = (node) =>
+  typeof node === "number"
+    ? [node]
+    : node[2].flatMap(strokesOf).sort((a, b) => a - b);
+
+/** Every part in a data file's trees: [[name or 0, strokes], …]. */
+const graphParts = ({ a, b }) => {
+  const found = [];
+  const walk = (node) => {
+    if (typeof node === "number") return;
+    found.push([node[0], strokesOf(node)]);
+    node[2].forEach(walk);
+  };
+  walk(a);
+  if (b != null) walk(b);
+  return found;
+};
+
 /**
  * @param {object} input
  * @param {Record<string, {t: string, a: any[], b?: any[]}>} input.graphs
@@ -233,14 +259,47 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
     return found;
   };
 
+  /** Why a kanji's ours.json "partStrokes" can't be right, or null. */
+  const givenProblem = (kanji, given, parts) => {
+    const listed = [...parts].sort().join(" ");
+    const named = given.map(([part]) => part);
+    if ([...named].sort().join(" ") !== listed) {
+      return `lists ${named.join(" ")}, but the KH parts are ${parts.join(" ")}`;
+    }
+    const all = given.flatMap(([, strokes]) => strokeList(strokes));
+    const total = [...graphs[kanji].t].length;
+    const inOnePart =
+      all.length === total &&
+      new Set(all).size === total &&
+      all.every((stroke) => stroke >= 0 && stroke < total);
+    if (!inOnePart) return `the ${total} strokes are not each in one part`;
+    const firsts = given.map(([, strokes]) => strokeList(strokes)[0]);
+    if (firsts.some((first, i) => i > 0 && first < firsts[i - 1])) {
+      return "the parts are not in writing order";
+    }
+    return null;
+  };
+
   /**
    * The parts in writing order, each part's strokes (0-based, in the same
    * order) and how sure that is: "graph" (levels 1-2), "kinds" (level 3),
-   * "partial" (every part found, but they leave strokes out or overlap
+   * "given" (ours.json "partStrokes"), "partial" (every part found, but they leave strokes out or overlap
    * more), or null when the graph can't place them.
    */
   const writingOrder = (kanji, parts) => {
     if (parts.length < 2 || graphs[kanji] == null) return null;
+    const given = ours.partStrokes?.kanji?.[kanji];
+    if (given != null) {
+      const problem = givenProblem(kanji, given, parts);
+      if (problem != null) {
+        throw new Error(`kh-parts: partStrokes ${kanji}: ${problem}`);
+      }
+      return {
+        parts: given.map(([part]) => part),
+        strokes: given.map(([, strokes]) => strokeList(strokes)),
+        sure: "given",
+      };
+    }
     const strokeCount = [...graphs[kanji].t].length;
     for (const level of [1, 2, 3, 4]) {
       const sets = candidates(kanji, parts, level === 4 ? 2 : level);

@@ -1000,11 +1000,11 @@
     }
   },
   "soundParts": {
-    "parts": 122,
-    "shippedKanji": 78,
-    "aKhPart": 122,
-    "kanji": 467,
-    "kanjiThatListIt": 441,
+    "parts": 127,
+    "shippedKanji": 82,
+    "aKhPart": 127,
+    "kanji": 478,
+    "kanjiThatListIt": 451,
     "list": [
       {
         "part": "方",
@@ -1327,6 +1327,10 @@
         "kanji": "済剤斎"
       },
       {
+        "part": "旬",
+        "kanji": "殉詢洵"
+      },
+      {
         "part": "昌",
         "kanji": "晶唱菖"
       },
@@ -1411,6 +1415,10 @@
         "kanji": "装荘"
       },
       {
+        "part": "奉",
+        "kanji": "棒俸"
+      },
+      {
         "part": "奴",
         "kanji": "努怒"
       },
@@ -1433,6 +1441,10 @@
       {
         "part": "廷",
         "kanji": "庭艇"
+      },
+      {
+        "part": "弟",
+        "kanji": "第悌"
       },
       {
         "part": "必",
@@ -1467,6 +1479,10 @@
         "kanji": "通痛"
       },
       {
+        "part": "相",
+        "kanji": "想霜"
+      },
+      {
         "part": "真",
         "kanji": "慎槙"
       },
@@ -1485,6 +1501,10 @@
       {
         "part": "粦",
         "kanji": "隣麟"
+      },
+      {
+        "part": "耂",
+        "kanji": "考孝"
       },
       {
         "part": "臤",

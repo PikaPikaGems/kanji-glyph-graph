@@ -27,21 +27,21 @@ Part, then the number of kanji whose KH parts list it:
 - **sound parts not above (17):** 𢦏 6 · 咼 4 · 侖 4 · 壬 4 · 氐 4 · 俞 4 · 臤 4 · 甬 3 · 戠 3 · 亢 3 · 夹 3 · 兹 3 · 賁 3 · 亲 2 · 竟 2 · 宓 2 · 粦 2
 - **others (27):** 龶 10 · 䒑 10 · 廿 6 · コ 6 · 丂 5 · 电 5 · 夭 5 · 𧘇 4 · 龰 4 · 丰 3 · 冏 2 · 卌 2 · 咸 2 · 丗 2 · 奐 2 · 睘 2 · 菐 2 · 𠂢 2 · 㐱 2 · 屰 2 · 叚 2 · 乡 2 · 㐄 1 · 丽 1 · 冎 1 · 步 1 · 巜 1
 
-## Sound parts (122)
+## Sound parts (127)
 
-They give a sound hint to 467 kanji (19.2%). A kanji that is its own sound part (五) is not counted. Chosen in jp-misc-data, not here: see `raw-data/external/README.md`.
+They give a sound hint to 478 kanji (19.7%). A kanji that is its own sound part (五) is not counted. Chosen in jp-misc-data, not here: see `raw-data/external/README.md`.
 
 | Helps | Sound parts | Kanji helped |
 | --- | --- | --- |
 | only 1 kanji | 0 | 0 |
-| only 2 kanji | 28 | 56 |
-| 3 or more kanji | 94 | 411 |
-| **total** | 122 | 467 |
+| only 2 kanji | 32 | 64 |
+| 3 or more kanji | 95 | 414 |
+| **total** | 127 | 478 |
 
-- **Shipped kanji:** 78. The other 44 are not.
-- **KH parts:** 122 are a KH part of some kanji. Not a KH part: none.
-- **Listed in the kanji itself:** 441 of the 467 kanji list their sound part among their KH parts. In the others it is usually inside a listed part (五 in 語's 吾).
-- **Help only 1 or 2 kanji:** 28, of which 7 are not a shipped kanji: 亲 (新親), 壬 (任妊), 宓 (密蜜), 甬 (通痛), 竟 (境鏡), 粦 (隣麟), 臤 (賢堅).
+- **Shipped kanji:** 82. The other 45 are not.
+- **KH parts:** 127 are a KH part of some kanji. Not a KH part: none.
+- **Listed in the kanji itself:** 451 of the 478 kanji list their sound part among their KH parts. In the others it is usually inside a listed part (五 in 語's 吾).
+- **Help only 1 or 2 kanji:** 32, of which 8 are not a shipped kanji: 亲 (新親), 壬 (任妊), 宓 (密蜜), 甬 (通痛), 竟 (境鏡), 粦 (隣麟), 耂 (考孝), 臤 (賢堅).
 
 ## KH parts by category
 

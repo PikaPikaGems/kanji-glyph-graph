@@ -360,11 +360,7 @@ const starred = khKeys.filter((k) => k.endsWith("*")).sort(byUse(khUse));
 const starredKanji = kanjiList.filter((kanji) =>
   (khParts[kanji]?.[1] ?? []).some((part) => part.endsWith("*"))
 );
-const orderLists = [
-  "orderNotProved",
-  "orderByStrokeKinds",
-  "orderPartsLeaveStrokesOut",
-];
+const orderLists = ["orderNotProved", "orderByStrokeKinds"];
 
 // ---------------------------------------------------------------------------
 // Output

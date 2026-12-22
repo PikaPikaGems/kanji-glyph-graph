@@ -148,65 +148,72 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   });
   const notProved = [];
   const byStrokeKinds = [];
-  const partial = [];
+  const wrongStrokes = [];
+  const exceptions = khSources.ours.overrideStrokeExceptions ?? {};
   // Overrides in ours.json's overrideOrder keep the order they are written in.
   const asWritten = new Set([...(khSources.ours.overrideOrder?.kanji ?? "")]);
-  // Type I fitted to the KH parts (build/kh-type-i.mjs). Two names are one
-  // part when KH parts shows them the same way (𠂊 is ク, ナ is 𠂇).
-  const displayAs = khSources.ours.displayAs ?? {};
-  const shown = (char) => {
-    const canon = khParts.helpers.canon(char.replace(/\*+$/, ""));
-    return displayAs[canon] ?? canon;
-  };
-  const samePart = (a, b) => shown(a) === shown(b);
-  const typeINotFitted = [];
+  // Type I fitted to the KH parts (build/kh-type-i.mjs).
   const typeIOpened = [];
-  const typeIShared = [];
+  const copiesAdded = [];
   for (const [kanji, entry] of Object.entries(khParts.report.kanji)) {
     if (entry.parts.length < 2) continue;
-    const found = writingOrder(kanji, entry.parts);
-    if (!asWritten.has(kanji)) {
-      if (found == null) notProved.push(kanji);
-      else {
-        if (found.sure === "kinds") byStrokeKinds.push(kanji);
-        if (found.sure === "partial") partial.push(kanji);
-        entry.parts = found.parts;
+    // An override lists its copies itself.
+    if (entry.how !== "override") {
+      const copies = writingOrder.withCopies(kanji, entry.parts);
+      if (copies != null) {
+        copiesAdded.push(`${kanji} ${copies.join(" ")}`);
+        entry.parts = copies;
       }
     }
+    const found = writingOrder(kanji, entry.parts);
     if (found == null) {
-      typeINotFitted.push(kanji);
+      notProved.push(kanji);
       continue;
+    }
+    if (!asWritten.has(kanji)) {
+      if (found.sure === "kinds") byStrokeKinds.push(kanji);
+      entry.parts = found.parts;
+    }
+    // Each part has its own number of strokes (立 is 5 strokes, never 4),
+    // unless overrideStrokeExceptions says why not.
+    const wrong = found.parts.filter(
+      (part, i) => found.strokes[i].length !== khParts.helpers.strokes(part)
+    );
+    if (wrong.length > 0 && exceptions[kanji] == null) {
+      wrongStrokes.push([kanji, wrong]);
     }
     const graph = glyphGraph.graphs[kanji];
     const before = structuredClone(graph.a);
     const fitted = fitTypeI(
       graph.a,
-      found.parts.map((part, i) => [part, found.strokes[i]]),
-      found.sure !== "partial",
-      samePart
+      found.parts.map((part, i) => [part, found.strokes[i]])
     );
-    if (!fitted.fitted) {
-      typeINotFitted.push(kanji);
-      continue;
-    }
     // Type II keeps the graph as built: in stroke order.
     graph.b ??= before;
     if (fitted.opened) typeIOpened.push(kanji);
-    if (fitted.shared.length > 0) typeIShared.push(kanji);
+  }
+  // Every kanji, not only the overrides: each stroke is in exactly one part,
+  // and Type I shows every part (not strictly: a bigger group may be above).
+  for (const kanji of notProved) {
+    const parts = khParts.report.kanji[kanji].parts.join(" ");
+    problems.push(
+      `kh-parts: ${kanji}'s strokes can't be given to its parts (${parts}), each stroke to exactly one part: fix the parts, or add partDrawings or partStrokes in raw-data/kh-parts/ours.json`
+    );
+  }
+  for (const [kanji, parts] of wrongStrokes) {
+    problems.push(
+      `kh-parts: ${kanji} has ${parts.join(" ")} with another number of strokes: fix the parts in raw-data/kh-parts/ours.json`
+    );
   }
   Object.assign(khParts.report, {
     orderNotProved: notProved,
     orderByStrokeKinds: byStrokeKinds,
-    orderPartsLeaveStrokesOut: partial,
-    typeINotFitted,
     typeIOpenedGroups: typeIOpened,
-    typeISharedStrokes: typeIShared,
   });
+  console.log(`Copies added: ${copiesAdded.join(", ")}`);
+  console.log(`Type I: ${typeIOpened.length} kanji with a graph group opened`);
   console.log(
-    `Type I: ${typeINotFitted.length} kanji not fitted to their KH parts, ${typeIOpened.length} with a graph group opened, ${typeIShared.length} with parts that share a stroke`
-  );
-  console.log(
-    `KH parts order: ${notProved.length} kanji the graph can't place, ${byStrokeKinds.length} placed by stroke kinds, ${partial.length} whose parts leave strokes out`
+    `KH parts order: ${notProved.length} kanji whose strokes don't fit their parts, ${byStrokeKinds.length} placed by stroke kinds`
   );
 }
 

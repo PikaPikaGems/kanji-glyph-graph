@@ -75,8 +75,11 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
 5. **Display:** each part as KanjiVG names it, in writing order. A part
    written more than once is listed once per copy, where each copy is
    written (林 `木 木`, 器 `口 口 大 口 口`, 雨 `一 巾 丶 丶 丶 丶`; user,
-   2026-12-20, #21), when the stroke check counts the copies and finds each
-   one's strokes; else once. Apps show the copies as one part with a count,
+   2026-12-20, #21). When KanjiVG's names don't show the copies, the graph
+   does: copies are added when the strokes then add up and each copy has
+   its own strokes (琴 `王 王 今`; `withCopies` in `build/kh-order.mjs`; user,
+   2026-12-22). Overrides and `splitPieces` list each copy themselves (劦 is
+   `力 力 力`, so 協 is `十 力 力 力`). Apps show the copies as one part with a count,
    and search and stats count a part once. Then:
    - Strokes show as a stroke shape (`strokeChars`: ㇗ → 𠃊, ㇙ → レ,
      ㇓ → 丿, ㇜ → く, ㇞ → ㇉). Each must be a character phones draw: the
@@ -97,8 +100,9 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      卄 → 艹 (垂), 𠃌 → ㇆ (幻: the same stroke as in 鳥 馬), ⺦ → 丬 (寝:
      the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't), 丿 → ノ
      and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A radical form of a kanji learners
-     know shows as that kanji: 釒 → 金 (銭), 飠 and 𩙿 → 食 (飲 館 餌 …)
-     (user, 2026-12-20, #27). Other radical forms (氵 扌 忄) stay. A part shown as kana
+     know shows as that kanji: 釒 → 金 (銭), 飠 and 𩙿 → 食 (餌 餅)
+     (user, 2026-12-20, #27); written with 8 strokes, not 9, it is 食* (飲 館
+     飯 …; `formsInKanji`; user, 2026-12-22). Other radical forms (氵 扌 忄) stay. A part shown as kana
      keeps the strokes of the character it stands for.
    - A `*` after a character is that character drawn with a stroke more
      or less, for a shape that has no character of its own (user,
@@ -145,17 +149,23 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    is drawn elsewhere, or as `partDrawings` in `ours.json` says (侵*, 冫*,
    亲, 臤, 㐱: parts the graph never draws on their own). A name counts
    only with the part's stroke count (KanjiVG names 5 of 粛's strokes 米).
-   The parts must cover every stroke (two may share up to two: 哉's 土 and 戈 share the long 一). Overrides are written in this
+   **Every stroke is in exactly one part** (user, 2026-12-22): no two parts
+   share a stroke, and none is left out. Each part also has its own number of
+   strokes (傍 can't have a 4-stroke 立), except in `overrideStrokeExceptions` (食 with
+   8 strokes, on the left of 飲, is its own part 食*). The build
+   checks every kanji, not only the overrides, and fails otherwise. Where the search can't find a part, `partStrokes` in
+   `ours.json` says which strokes it has: a part written around another one
+   (衣 around 里 in 裏), or drawn another way (手 in 我). Overrides are written in this
    order too, except those in `overrideOrder`, which keep the order they
    are written in: the search can't see a part drawn around another (倉
-   `𠆢 戸 一 口`: 戸 is drawn around the extra bar). The report lists what the graph can't prove:
-   - `orderNotProved`: a part the graph doesn't have (西 `囗 兀`: the graph
-     cuts 西 as 一 冂 儿 一). These keep KanjiVG's order and need a look.
+   `𠆢 戸 一 口`: 戸 is drawn around the extra bar). The report lists:
    - `orderByStrokeKinds`: placed only by stroke kinds (良 `丶 艮`).
-   - `orderPartsLeaveStrokesOut`: every part found, but they leave strokes
-     out (亀's 电). The order is only
-     checked, never changed, and the parts need a look.
-9. **Type I follows KH parts, not strictly** (user, 2026-12-20, #30).
+   - `orderNotProved`: the strokes can't be given to the parts. Must be
+     empty, or the build fails.
+9. **Type I follows KH parts, not strictly** (user, 2026-12-20, #30), in
+   every kanji (user, 2026-12-22): the build fails when a kanji's Type I
+   can't show its parts. Fix the parts, or add `partDrawings` or
+   `partStrokes`.
    `build/kh-type-i.mjs` fits each kanji's Type I tree to the part strokes
    that rule 8 finds. Type II stays as the graph builds it, in stroke order.
    - Every part of 2+ strokes becomes a node, named as KH parts names it
@@ -164,17 +174,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    - Loose strokes are grouped into the part (身's strokes 2–5 become 月),
      and a group the part cuts across is opened (様's 羊 gives way to
      丷 三).
-   - A tree can't share a stroke, so the part written first keeps it
-     (職's long 一 stays in 音, and 戈 is named on its other strokes).
-   - When parts share strokes or leave strokes out, the match is less
-     sure: the tree is only renamed, and only on groups with no name or
-     the same part's name. Otherwise it is left as it is.
      The report lists:
-   - `typeINotFitted`: Type I left as the graph builds it, because rule 8
-     can't place the parts (`orderNotProved`) or the less sure match
-     doesn't fit (衷, 巨).
    - `typeIOpenedGroups`: a group of the graph was opened. Worth a look.
-   - `typeISharedStrokes`: parts share a stroke.
 
 ## `ours.json`
 
@@ -192,6 +193,14 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "overrides": { "果": ["日", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "巨": "its 匚 is written in 3 strokes" },
   "partDrawings": { "parts": { "㐱": ["㇒㇏㇒㇒㇒"] } }, // stroke types of a part the graph never draws (rule 8)
+  "partStrokes": {
+    "kanji": {
+      "裏": [
+        ["衣", "1-2,10-13"],
+        ["里", "3-9"],
+      ],
+    },
+  }, // each part's strokes, where the search can't find them (rule 8)
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
   "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)

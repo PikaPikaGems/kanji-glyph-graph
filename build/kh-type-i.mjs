@@ -10,17 +10,8 @@
  *   - a group that the part cuts across is opened, and its pieces go to
  *     the parts they belong to ("opened" in the result).
  *
- * The strokes of each part come from build/kh-order.mjs. Two parts may
- * share a stroke there (職: 音 and 戈 share the long 一): a tree can't, so
- * the part written first keeps it ("shared" in the result). A part whose
- * strokes are then all taken is left out.
- *
- * Strokes that are shared, or that leave some of the kanji's strokes out,
- * are a less sure match (衷's 十 is found as its first two strokes, which
- * cut 口). Then the tree is only renamed: every part must already be a
- * group of the graph with no name or the same part's name (亀's 𠂊 is
- * ク), or the tree is left as it is ("fitted" false). 巨's 匚 is not found
- * on its 二.
+ * The strokes of each part come from build/kh-order.mjs: every stroke is in
+ * exactly one part.
  *
  * Type II is not changed: it stays in stroke order.
  */
@@ -34,41 +25,13 @@ const firstStroke = (node) => Math.min(...node.s);
  * @param {object} tree  a Type I tree from build/glyph-graph.mjs (changed)
  * @param {[string, number[]][]} parts  KH parts and their strokes, in
  *        writing order
- * @param {boolean} sure  false when the strokes leave some out
- * @param {(a: string, b: string) => boolean} samePart  are two names one
- *        part (ナ and 𠂇)?
- * @returns {{ fitted: boolean, opened: boolean, shared: string[] }}
+ * @returns {{ opened: boolean }}
  */
-export const fitTypeI = (tree, parts, sure, samePart) => {
-  const result = { fitted: true, opened: false, shared: [] };
-  const taken = new Set();
-  const own = parts.map(([name, strokes]) => {
-    const mine = strokes.filter((s) => !taken.has(s)).sort((a, b) => a - b);
-    if (mine.length < strokes.length) result.shared.push(name);
-    mine.forEach((s) => taken.add(s));
-    return [name, mine];
-  });
-  const fitting = own.filter(
+export const fitTypeI = (tree, parts) => {
+  const result = { opened: false };
+  const fitting = parts.filter(
     ([, strokes]) => strokes.length >= 2 && strokes.length < tree.s.length
   );
-  if (!sure || result.shared.length > 0) {
-    const groups = new Map();
-    const walk = (node) => {
-      if (node.k == null) return;
-      groups.set(node.s.join(), node.n ?? null);
-      node.k.forEach(walk);
-    };
-    walk(tree);
-    const renames = ([name, strokes]) => {
-      const key = strokes.join();
-      if (!groups.has(key)) return false;
-      const was = groups.get(key);
-      return was == null || samePart(was, name);
-    };
-    if (!fitting.every(renames)) {
-      return { ...result, fitted: false };
-    }
-  }
   const fit = (node, strokes, name) => {
     const wanted = new Set(strokes);
     if (node.s.length === strokes.length) {

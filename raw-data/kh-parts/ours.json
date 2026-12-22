@@ -31,7 +31,8 @@
     "権*": 11,
     "亲": 9,
     "臤": 9,
-    "㐱": 5
+    "㐱": 5,
+    "揺*": 9
   },
   "strokeChars": {
     "㇐": "一",
@@ -443,7 +444,13 @@
     "塁": ["田", "冫", "冫*", "土"],
     "兆": ["儿", "冫", "冫*"],
     "縄": ["糸", "日", "电"],
-    "亀": ["ク", "日", "电"]
+    "亀": ["ク", "日", "电"],
+    "揺": ["扌", "揺*"],
+    "謡": ["言", "揺*"],
+    "遥": ["揺*", "⻌"],
+    "瑶": ["王", "揺*"],
+    "縁": ["糸", "コ", "豕"],
+    "傍": ["亻", "亠", "丷", "冖", "方"]
   },
   "sameStrokes": {
     "㇏": "㇔"
@@ -584,11 +591,16 @@
     "収": "丩 is drawn in 2 strokes here, not 3: same shape, kept as 丩 又 (user, 2026-12-21, issue #51)",
     "僅": "堇 is drawn in 11 strokes here (廿 on top), 10 in 勤 謹: kept as 堇, its sound part (user, 2026-12-21)"
   },
+  "partOtherStrokes": {
+    "why": "Parts written with another number of strokes in some kanji, still shown as the same part. 食 has 8 strokes on the left of 館 飲 飯 飼 飾 飽 飢 餓 (飠), 9 in 餌 餅. In any other kanji each part has its own number of strokes, or the build fails (user, 2026-12-22).",
+    "parts": { "食": [8] }
+  },
   "partDrawings": {
-    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 㐱 is the right side of 診 珍. 臤 is the top of 緊 賢 堅 腎.",
+    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 㐱 is the right side of 診 珍. 臤 is the top of 緊 賢 堅 腎. 揺* is the right side of 揺 謡 瑶, read よう (user, 2026-12-22).",
     "parts": {
       "冫*": ["㇒㇔"],
       "侵*": ["㇕㇐㇐㇔㇖㇇㇏"],
+      "揺*": ["㇒㇔㇔㇒㇐㇐㇑㇄㇑"],
       "亲": ["㇑㇐㇔㇒㇐㇐㇑㇒㇔"],
       "㐱": ["㇒㇏㇒㇒㇒"],
       "臤": ["㇑㇐㇑㇕㇐㇑㇐㇇㇏"],
@@ -608,7 +620,7 @@
     }
   },
   "partStrokes": {
-    "why": "Which strokes each part has, for kanji where the writing-order search (build/kh-order.mjs) can't find them: a part written around another one (衣 around 里 in 裏, 者 around its dot in 箸), or drawn another way here (手 on the left of 我). Strokes are numbered from 1, in writing order; every stroke is in exactly one part. Type I shows the parts on these strokes (user, 2026-12-22: Type I and KH parts must agree, not strictly). 傍: 立 and 冖 share a bar (立 冖 方 has one stroke more than 旁), so 冖 keeps it.",
+    "why": "Which strokes each part has, for kanji where the writing-order search (build/kh-order.mjs) can't find them: a part written around another one (衣 around 里 in 裏, 者 around its dot in 箸), or drawn another way here (手 on the left of 我). Strokes are numbered from 1, in writing order; every stroke is in exactly one part. Type I shows the parts on these strokes (user, 2026-12-22: Type I and KH parts must agree, not strictly).",
     "kanji": {
       "以": [["レ", "1-2"], ["丶", "3"], ["人", "4-5"]],
       "金": [["𠆢", "1-2"], ["王", "3-5,8"], ["丷", "6-7"]],
@@ -639,7 +651,6 @@
       "挿": [["扌", "1-3"], ["千", "4-5,10"], ["日", "6-9"]],
       "兆": [["儿", "1,4"], ["冫", "2-3"], ["冫*", "5-6"]],
       "釜": [["父", "1-4"], ["王", "5-7,10"], ["丷", "8-9"]],
-      "傍": [["亻", "1-2"], ["立", "3-6"], ["冖", "7-8"], ["方", "9-12"]],
       "舟": [["ノ", "1"], ["丹", "2-4,6"], ["丨", "5"]],
       "箸": [["竹", "1-6"], ["者", "7-10,12-15"], ["丶", "11"]],
       "賭": [["貝", "1-7"], ["者", "8-11,13-16"], ["丶", "12"]],

@@ -13,15 +13,13 @@
  *      another kanji, or ours.json "partDrawings": 冫* is ㇒㇔)
  *   3. strokes in a row of the same kinds (ours.json "strokeKinds")
  *
- * The parts must cover every stroke. A part may be listed once per copy
- * (林 木 木), each copy with its own strokes; one listed once covers its
- * strokes once. Two parts may share up to two strokes (哉: 土 and 戈 share
- * the long 一); the cover that shares the fewest wins. The first level that
- * covers the kanji decides. When covers give different orders (三 = 一 二
+ * Every stroke is in exactly one part (user, 2026-12-22): no two parts share a
+ * stroke, and none is left out. A part may be listed once per copy (林 木 木),
+ * each copy with its own strokes. The first level that covers the kanji
+ * decides. When covers give different orders (三 = 一 二
  * or 二 一), the list's own order stands if it is one of them.
  */
 
-const MAX_SHARED = 2;
 const MAX_COVERS = 50;
 /** How many copies withCopies may add of one part (雨 has four 丶). */
 const MAX_EXTRA_COPIES = 3;
@@ -198,64 +196,31 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
     });
   };
 
-  /** Covers of every stroke that share the fewest strokes, or []. */
+  /** Ways to give every stroke to exactly one part, every part placed. */
   const covers = (strokeCount, sets) => {
     const chosen = sets.map(() => null);
-    const count = new Array(strokeCount).fill(0);
-    let found = [];
-    let fewest = MAX_SHARED;
-    const search = (shared) => {
+    const taken = new Array(strokeCount).fill(false);
+    const found = [];
+    const search = () => {
       if (found.length > MAX_COVERS) return;
-      const next = count.findIndex((n) => n === 0);
+      const next = taken.indexOf(false);
       if (next === -1) {
-        if (chosen.some((set) => set == null)) return;
-        if (shared < fewest) found = [];
-        fewest = shared;
-        found.push([...chosen]);
+        if (!chosen.includes(null)) found.push([...chosen]);
         return;
       }
       sets.forEach((options, part) => {
+        if (chosen[part] != null) return;
         for (const set of options) {
-          if (!set.includes(next)) continue;
-          const extra = set.filter((i) => count[i] > 0).length;
-          if (shared + extra > fewest) continue;
-          set.forEach((i) => (count[i] += 1));
-          const before = chosen[part];
-          chosen[part] ??= set;
-          search(shared + extra);
-          chosen[part] = before;
-          set.forEach((i) => (count[i] -= 1));
+          if (!set.includes(next) || set.some((i) => taken[i])) continue;
+          set.forEach((i) => (taken[i] = true));
+          chosen[part] = set;
+          search();
+          chosen[part] = null;
+          set.forEach((i) => (taken[i] = false));
         }
       });
     };
-    search(0);
-    return found;
-  };
-
-  /**
-   * Ways to place every part when they don't cover the kanji (龍 立 月
-   * leaves the right side out): parts may share up to two strokes.
-   */
-  const placements = (sets) => {
-    const found = [];
-    const place = (part, chosen, taken, shared) => {
-      if (found.length > MAX_COVERS) return;
-      if (part === sets.length) {
-        found.push([...chosen]);
-        return;
-      }
-      for (const set of sets[part]) {
-        const extra = set.filter((i) => taken.has(i)).length;
-        if (shared + extra > MAX_SHARED) continue;
-        place(
-          part + 1,
-          [...chosen, set],
-          new Set([...taken, ...set]),
-          shared + extra
-        );
-      }
-    };
-    place(0, [], new Set(), 0);
+    search();
     return found;
   };
 
@@ -283,8 +248,7 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
   /**
    * The parts in writing order, each part's strokes (0-based, in the same
    * order) and how sure that is: "graph" (levels 1-2), "kinds" (level 3),
-   * "given" (ours.json "partStrokes"), "partial" (every part found, but they leave strokes out or overlap
-   * more), or null when the graph can't place them.
+   * "given" (ours.json "partStrokes"), or null when the graph can't place them.
    */
   const writingOrder = (kanji, parts) => {
     if (parts.length < 2 || graphs[kanji] == null) return null;
@@ -301,10 +265,10 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
       };
     }
     const strokeCount = [...graphs[kanji].t].length;
-    for (const level of [1, 2, 3, 4]) {
-      const sets = candidates(kanji, parts, level === 4 ? 2 : level);
+    for (const level of [1, 2, 3]) {
+      const sets = candidates(kanji, parts, level);
       if (sets.some((options) => options.length === 0)) continue;
-      const found = level < 4 ? covers(strokeCount, sets) : placements(sets);
+      const found = covers(strokeCount, sets);
       if (found.length === 0) continue;
       // Each cover in writing order: [[part, its strokes], …].
       const placed = found.map((cover) =>
@@ -316,10 +280,7 @@ export const makeWritingOrder = ({ graphs, kanjivg, ours, canon, strokes }) => {
       const asIs = orders.findIndex((order) => order.join() === parts.join());
       const agree = orders.every((order) => order.join() === orders[0].join());
       if (asIs === -1 && !agree) return null;
-      // Partial placements can find a part in the wrong place (鹿's コ):
-      // they only confirm the list's own order, never change it.
-      if (level === 4 && asIs === -1) return null;
-      const sure = ["graph", "graph", "kinds", "partial"][level - 1];
+      const sure = ["graph", "graph", "kinds"][level - 1];
       const chosen = placed[asIs === -1 ? 0 : asIs];
       return {
         parts: chosen.map(([part]) => part),

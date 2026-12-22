@@ -148,17 +148,19 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    is drawn elsewhere, or as `partDrawings` in `ours.json` says (侵*, 冫*,
    亲, 臤, 㐱: parts the graph never draws on their own). A name counts
    only with the part's stroke count (KanjiVG names 5 of 粛's strokes 米).
-   The parts must cover every stroke (two may share up to two: 哉's 土 and
-   戈 share the long 一). Where the search can't find a part, `partStrokes` in
+   **Every stroke is in exactly one part** (user, 2026-12-22): no two parts
+   share a stroke, and none is left out. Each part also has its own number of
+   strokes (傍 can't have a 4-stroke 立), except those in `partOtherStrokes`
+   (食 on the left of 飲 has 8) and `overrideStrokeExceptions`. The build
+   checks every kanji, not only the overrides, and fails otherwise. Where the search can't find a part, `partStrokes` in
    `ours.json` says which strokes it has: a part written around another one
    (衣 around 里 in 裏), or drawn another way (手 in 我). Overrides are written in this
    order too, except those in `overrideOrder`, which keep the order they
    are written in: the search can't see a part drawn around another (倉
    `𠆢 戸 一 口`: 戸 is drawn around the extra bar). The report lists:
    - `orderByStrokeKinds`: placed only by stroke kinds (良 `丶 艮`).
-   - `orderNotProved` (a part the search can't find) and
-     `orderPartsLeaveStrokesOut` (the parts leave strokes out). Both must be
-     empty, or the build fails (rule 9).
+   - `orderNotProved`: the strokes can't be given to the parts. Must be
+     empty, or the build fails.
 9. **Type I follows KH parts, not strictly** (user, 2026-12-20, #30), in
    every kanji (user, 2026-12-22): the build fails when a kanji's Type I
    can't show its parts. Fix the parts, or add `partDrawings` or
@@ -171,15 +173,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    - Loose strokes are grouped into the part (身's strokes 2–5 become 月),
      and a group the part cuts across is opened (様's 羊 gives way to
      丷 三).
-   - A tree can't share a stroke, so the part written first keeps it
-     (職's long 一 stays in 音, and 戈 is named on its other strokes).
-   - When parts share strokes or leave strokes out, the match is less
-     sure: the tree is only renamed, and only on groups with no name or
-     the same part's name. Otherwise it is left as it is.
      The report lists:
-   - `typeINotFitted`: Type I left as the graph builds it. Must be empty.
    - `typeIOpenedGroups`: a group of the graph was opened. Worth a look.
-   - `typeISharedStrokes`: parts share a stroke.
 
 ## `ours.json`
 
@@ -196,6 +191,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "strokePairs": { "pairs": { "㇔㇒": "丷" } }, // rule 7
   "overrides": { "果": ["日", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "巨": "its 匚 is written in 3 strokes" },
+  "partOtherStrokes": { "parts": { "食": [8] } }, // other stroke counts a part may have (rule 8)
   "partDrawings": { "parts": { "㐱": ["㇒㇏㇒㇒㇒"] } }, // stroke types of a part the graph never draws (rule 8)
   "partStrokes": {
     "kanji": {

@@ -124,6 +124,12 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    - No new piece unless other kanji reuse it (user, 2026-12-14): a
      piece used in only one kanji is shown as its smaller parts, even when
      that makes 5+ parts (喩 叡 極 葛 燦 黎).
+   - Traditional radicals and older overrides follow this too (user,
+     2026-12-24): 㔾 旡 𦥑 髟 鬯 丽 步 冎 巜 are no longer parts. 犯 is
+     `⺨ 卩` (drawn like 氾), 既 `艮* 一 丨 尢`, 興 `ノ 丨 二 同 ヨ 一 八`,
+     髪 `丨 三 一 厶 彡 友`, 麗 `一 冂 丶 一 冂 丶 鹿`, 捗 `扌 止 亅 ノ ノ`,
+     骨 `冂 丨 一 冖 月`. Only starred parts and single strokes are still
+     used once (戈* 日* 臣*, ㇂ ㇃ 𠄎).
 7. **Last, our choices on the picked list:**
    - `formsInKanji`: the form a part takes in the kanji listed. 人 drawn
      as a roof (金 会 全) shows as 𠆢 "person roof". 勹 whose second
@@ -174,8 +180,12 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    - Loose strokes are grouped into the part (身's strokes 2–5 become 月),
      and a group the part cuts across is opened (様's 羊 gives way to
      丷 三).
+   - A group only one kanji has, at any depth, is opened in Type I and II
+     (港: 氵 巷 → 共 己 becomes 氵 共 己), unless it is one of our kanji or a
+     KH part (user, 2026-12-24; `build/open-rare-groups.mjs`).
      The report lists:
    - `typeIOpenedGroups`: a group of the graph was opened. Worth a look.
+   - `rareGroupsOpened`: the groups only one kanji had, and that kanji.
 
 ## `ours.json`
 

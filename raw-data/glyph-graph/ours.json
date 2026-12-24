@@ -26,6 +26,10 @@
     "why": "A part's first stroke that is a dot touching nothing at its top, by stroke number from 0. KanjiVG draws 亠's dot as a short vertical, so without this a vertical hanging from a line looked like 亠: inside 工 (左 差 空), 罒 (置 買 夢), 皿 (益 盛 監), 巴 (色) and others. A dot in the kanji that starts on another stroke, or crosses one (the vertical of 土 in 墜 蓋), is not this part's dot.",
     "parts": { "亠": [0] }
   },
+  "notDrawnAs": {
+    "why": "Groups KanjiVG names after a part they are not drawn like: the group is opened, in both types. 網: KanjiVG has 罒 for the historical 网, but it is drawn like the top of 岡 (冂 䒑), not like the 罒 of 罪 買 (issue #79).",
+    "kanji": { "網": ["罒"] }
+  },
   "nestedWraps": {
     "why": "Groups where a part is written around another and KanjiVG draws one of its pieces inside a sibling group. Version A joins the pieces into one wrap and splits the sibling where the piece cuts it; version B keeps KanjiVG's sibling whole. 重: 千 (strokes 1, 2, 7) around 日, then 二; version B 丿 一 里 (user, 2026-12-15: a wrap like 東; other kanji with nested pieces, 37 with a narrower rule and 125 with none, are not reviewed: issue #11).",
     "groups": ["重"]

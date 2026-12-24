@@ -15,17 +15,17 @@ KH parts that are not a shipped kanji. Each part is counted once, in the first g
 | single strokes | 12 | 62 | 3 | 2 |
 | WaniKani parts | 44 | 257 | 2 | 3 |
 | sound parts not above | 17 | 56 | 0 | 4 |
-| others | 27 | 85 | 5 | 12 |
+| others | 27 | 86 | 5 | 12 |
 | **total** | 208 |  | 18 | 34 |
 
 Part, then the number of kanji whose KH parts list it:
 
-- **traditional radicals (94):** 氵 134 · 亻 106 · 扌 91 · ノ 86 · 艹 82 · 丨 61 · ⻌ 56 · 宀 45 · 亠 40 · 冖 38 · 隹 38 · 禾 37 · 忄 35 · 丶 34 · 攵 33 · ⻖ 32 · 刂 29 · 厶 28 · 頁 28 · 广 26 · 儿 25 · 灬 25 · ヨ 23 · 尸 23 · 罒 21 · 彳 20 · 冂 20 · 厂 20 · 冫 19 · ⺤ 19 · 勹 19 · 殳 17 · ⺍ 16 · 卩 15 · 囗 15 · 礻 15 · 匕 15 · ク 15 · 疒 15 · ⺨ 15 · 卜 14 · ⻏ 14 · 戈 14 · 彡 14 · 廾 14 · 夂 13 · 豕 13 · 乚 13 · 亅 12 · 氺 12 · 衤 11 · 艮 10 · 几 10 · 幺 9 · 凵 8 · 覀 8 · ⺀ 8 · 匚 8 · 虍 8 · 疋 7 · 聿 6 · 歹 6 · 辶 6 · ⺌ 5 · 丬 5 · 韋 5 · 耂 4 · 弋 4 · 兀 4 · 廴 4 · 而 4 · 巛 4 · 癶 3 · 毋 3 · 隶 3 · 耒 3 · 舛 3 · ⺗ 3 · 豸 3 · 气 2 · 釆 2 · 禸 2 · 鬲 2 · 彑 2 · 尢 2 · 乛 2 · 爻 2 · 瓜 2 · 屮 2 · 𦥑 1 · 髟 1 · 旡 1 · 㔾 1 · 鬯 1
+- **traditional radicals (94):** 氵 134 · 亻 106 · 扌 91 · ノ 86 · 艹 82 · 丨 61 · ⻌ 56 · 宀 45 · 亠 40 · 冖 38 · 隹 38 · 禾 37 · 忄 35 · 丶 34 · 攵 33 · ⻖ 32 · 刂 29 · 厶 28 · 頁 28 · 广 26 · 儿 25 · 灬 25 · ヨ 23 · 尸 23 · 冂 21 · 彳 20 · 罒 20 · 厂 20 · 冫 19 · ⺤ 19 · 勹 19 · 殳 17 · ⺍ 16 · 卩 15 · 囗 15 · 礻 15 · 匕 15 · ク 15 · 疒 15 · ⺨ 15 · 卜 14 · ⻏ 14 · 戈 14 · 彡 14 · 廾 14 · 夂 13 · 豕 13 · 乚 13 · 亅 12 · 氺 12 · 衤 11 · 艮 10 · 几 10 · 幺 9 · 凵 8 · 覀 8 · ⺀ 8 · 匚 8 · 虍 8 · 疋 7 · 聿 6 · 歹 6 · 辶 6 · ⺌ 5 · 丬 5 · 韋 5 · 耂 4 · 弋 4 · 兀 4 · 廴 4 · 而 4 · 巛 4 · 癶 3 · 毋 3 · 隶 3 · 耒 3 · 舛 3 · ⺗ 3 · 豸 3 · 气 2 · 釆 2 · 禸 2 · 鬲 2 · 彑 2 · 尢 2 · 乛 2 · 爻 2 · 瓜 2 · 屮 2 · 𦥑 1 · 髟 1 · 旡 1 · 㔾 1 · 鬯 1
 - **with an asterisk (14):** 食* 8 · 冫* 7 · 𧘇* 5 · 権* 4 · 艮* 4 · 揺* 4 · 侵* 3 · 罒* 3 · 𧘇** 2 · 夕* 2 · 良* 2 · 日* 1 · 戈* 1 · 臣* 1
 - **single strokes (12):** ㇆ 14 · 𠃍 10 · 𠃊 9 · ㇉ 8 · ㇏ 7 · フ 6 · レ 6 · く 2 · ㇅ 2 · ㇃ 1 · ㇂ 1 · 𠄎 1
 - **WaniKani parts (44):** 丷 36 · 𠂉 22 · 𠆢 18 · メ 14 · ナ 10 · 业 8 · 开 8 · 莫 8 · 咅 6 · 㠯 6 · 𠔉 6 · 尞 6 · 夋 6 · 乍 5 · 㑒 5 · 圣 5 · 㦮 5 · 啇 5 · 㐮 5 · 夌 5 · マ 4 · 冓 4 · 𠦝 4 · 丩 4 · 畐 4 · 戌 4 · 喿 4 · 辟 4 · 禺 4 · 夆 4 · 冋 3 · 龷 3 · 扁 3 · 袁 3 · 𦰩 3 · 复 3 · 堇 3 · 卬 3 · 敝 3 · 弗 2 · ユ 2 · 冘 2 · 帚 1 · 禹 1
 - **sound parts not above (17):** 𢦏 6 · 咼 4 · 侖 4 · 壬 4 · 氐 4 · 俞 4 · 臤 4 · 甬 3 · 戠 3 · 亢 3 · 夹 3 · 兹 3 · 賁 3 · 亲 2 · 竟 2 · 宓 2 · 粦 2
-- **others (27):** 龶 10 · 䒑 10 · 廿 6 · コ 6 · 丂 5 · 电 5 · 夭 5 · 𧘇 4 · 龰 4 · 丰 3 · 冏 2 · 卌 2 · 咸 2 · 丗 2 · 奐 2 · 睘 2 · 菐 2 · 𠂢 2 · 㐱 2 · 屰 2 · 叚 2 · 乡 2 · 㐄 1 · 丽 1 · 冎 1 · 步 1 · 巜 1
+- **others (27):** 䒑 11 · 龶 10 · 廿 6 · コ 6 · 丂 5 · 电 5 · 夭 5 · 𧘇 4 · 龰 4 · 丰 3 · 冏 2 · 卌 2 · 咸 2 · 丗 2 · 奐 2 · 睘 2 · 菐 2 · 𠂢 2 · 㐱 2 · 屰 2 · 叚 2 · 乡 2 · 㐄 1 · 丽 1 · 冎 1 · 步 1 · 巜 1
 
 ## Sound parts (127)
 
@@ -92,8 +92,8 @@ All 2426 shipped kanji, exceptions included. A part listed more than once counts
 | --- | --- | --- |
 | 1 | 17 | 0.7% |
 | 2 | 1791 | 73.8% |
-| 3 | 455 | 18.8% |
-| 4 | 146 | 6.0% |
+| 3 | 454 | 18.7% |
+| 4 | 147 | 6.1% |
 | 5+ | 17 | 0.7% |
 
 The 17 kanji with 5+ distinct parts:
@@ -122,8 +122,8 @@ The 17 kanji with 5+ distinct parts:
 
 - **Distinct parts:** 771: 563 shipped kanji, 94 radical, 14 starred, 12 single stroke, 44 shared with WaniKani, 44 unique.
 - **Exceptions:** 瓦: no parts before the #32 audit, 5+ parts now (mostly single strokes). Left out of the counts below.
-- **Parts per kanji** (2425 kanji): 1: 17, 2: 1791, 3: 455, 4: 146, 5: 14, 6: 1, 7: 1.
-- **3 or fewer parts:** 2263 kanji (93.3%), of which 0 have none. **4:** 146. **5+:** 16: 面 承 極 寒 龍 薦 獣 鬱 慶 葛 傍 喩 烏 叡 燦 黎.
+- **Parts per kanji** (2425 kanji): 1: 17, 2: 1791, 3: 454, 4: 147, 5: 14, 6: 1, 7: 1.
+- **3 or fewer parts:** 2262 kanji (93.3%), of which 0 have none. **4:** 147. **5+:** 16: 面 承 極 寒 龍 薦 獣 鬱 慶 葛 傍 喩 烏 叡 燦 黎.
 - **Stroke order:** orderNotProved 0, orderByStrokeKinds 33 (see `reports/kh-parts.json`).
 - **One-stroke parts** (any category, 一 丨 丶 included): 20 distinct parts, in 309 kanji (12.7%). Single-stroke parts per kanji: 0: 2117, 1: 231, 2: 58, 3: 15, 4: 4, 5: 1. Each one: see "One-stroke parts" below.
 - **Starred parts** (a character drawn with a stroke more or less): 14 parts in 47 kanji: 食* (館飲飯飼飾飽飢餓), 冫* (楽飛率渋摂塁兆), 𧘇* (長展喪辰畏), 揺* (揺謡遥瑶), 権* (観権勧歓), 艮* (即既郷爵), 侵* (寝浸侵), 罒* (鹿薦慶), 夕* (然祭), 良* (郎朗), 𧘇** (旅衆), 戈* (我), 日* (門), 臣* (熙).
@@ -164,7 +164,7 @@ By Unicode block: CJK Ext A 3, CJK main block 37, kana 1, CJK Ext B or later 3.
 
 Part, then the number of kanji whose KH parts list it:
 
-䒑 10 · 龶 10 · コ 6 · 廿 6 · 𢦏 6 · 丂 5 · 夭 5 · 电 5 · 侖 4 · 俞 4 · 咼 4 · 壬 4 · 氐 4 · 臤 4 · 龰 4 · 𧘇 4 · 丰 3 · 亢 3 · 兹 3 · 夹 3 · 戠 3 · 甬 3 · 賁 3 · 㐱 2 · 丗 2 · 乡 2 · 亲 2 · 冏 2 · 卌 2 · 叚 2 · 咸 2 · 奐 2 · 宓 2 · 屰 2 · 睘 2 · 竟 2 · 粦 2 · 菐 2 · 𠂢 2 · 㐄 1 · 丽 1 · 冎 1 · 巜 1 · 步 1
+䒑 11 · 龶 10 · コ 6 · 廿 6 · 𢦏 6 · 丂 5 · 夭 5 · 电 5 · 侖 4 · 俞 4 · 咼 4 · 壬 4 · 氐 4 · 臤 4 · 龰 4 · 𧘇 4 · 丰 3 · 亢 3 · 兹 3 · 夹 3 · 戠 3 · 甬 3 · 賁 3 · 㐱 2 · 丗 2 · 乡 2 · 亲 2 · 冏 2 · 卌 2 · 叚 2 · 咸 2 · 奐 2 · 宓 2 · 屰 2 · 睘 2 · 竟 2 · 粦 2 · 菐 2 · 𠂢 2 · 㐄 1 · 丽 1 · 冎 1 · 巜 1 · 步 1
 
 ## Unique WaniKani parts (14)
 
@@ -201,7 +201,8 @@ Starred, single-stroke, WaniKani-shared and unique parts, grouped by how many ka
 - 22: 𠂉
 - 18: 𠆢
 - 14: メ ㇆
-- 10: ナ 䒑 龶 𠃍
+- 11: 䒑
+- 10: ナ 龶 𠃍
 - 9: 𠃊
 - 8: ㇉ 业 开 莫 食*
 - 7: ㇏ 冫*
@@ -238,8 +239,8 @@ The parts above plus the radicals, grouped by how many kanji use each.
 - 25: 儿 灬
 - 23: ヨ 尸
 - 22: 𠂉
-- 21: 罒
-- 20: 冂 厂 彳
+- 21: 冂
+- 20: 厂 彳 罒
 - 19: ⺤ 冫 勹
 - 18: 𠆢
 - 17: 殳
@@ -248,8 +249,8 @@ The parts above plus the radicals, grouped by how many kanji use each.
 - 14: ⻏ メ ㇆ 卜 廾 彡 戈
 - 13: 乚 夂 豕
 - 12: 亅 氺
-- 11: 衤
-- 10: ナ 䒑 几 艮 龶 𠃍
+- 11: 䒑 衤
+- 10: ナ 几 艮 龶 𠃍
 - 9: 幺 𠃊
 - 8: ⺀ ㇉ 业 凵 匚 开 莫 虍 覀 食*
 - 7: ㇏ 冫* 疋

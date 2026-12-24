@@ -7,8 +7,8 @@
   "partsPerKanji": {
     "1": 17,
     "2": 1791,
-    "3": 455,
-    "4": 146,
+    "3": 454,
+    "4": 147,
     "5": 14,
     "6": 1,
     "7": 1
@@ -16,8 +16,8 @@
   "allKanjiByPartCount": {
     "1": 17,
     "2": 1791,
-    "3": 455,
-    "4": 146,
+    "3": 454,
+    "4": 147,
     "5+": 17
   },
   "khParts": {
@@ -221,7 +221,7 @@
           "kanji": 23
         },
         {
-          "part": "罒",
+          "part": "冂",
           "kanji": 21
         },
         {
@@ -229,7 +229,7 @@
           "kanji": 20
         },
         {
-          "part": "冂",
+          "part": "罒",
           "kanji": 20
         },
         {
@@ -884,16 +884,16 @@
     },
     "others": {
       "parts": 27,
-      "kanji": 85,
+      "kanji": 86,
       "usedBy1": 5,
       "usedBy2": 12,
       "list": [
         {
-          "part": "龶",
-          "kanji": 10
+          "part": "䒑",
+          "kanji": 11
         },
         {
-          "part": "䒑",
+          "part": "龶",
           "kanji": 10
         },
         {
@@ -1559,7 +1559,7 @@
     "parts": [
       {
         "part": "䒑",
-        "kanji": 10
+        "kanji": 11
       },
       {
         "part": "龶",
@@ -2228,8 +2228,8 @@
     "orderByStrokeKinds": 33
   },
   "decidedBy": {
-    "KanjiVG": 1962,
-    "override": 399,
+    "KanjiVG": 1961,
+    "override": 400,
     "KanjiVG, with small pieces": 61,
     "KanjiVG coarsest cut": 4
   }

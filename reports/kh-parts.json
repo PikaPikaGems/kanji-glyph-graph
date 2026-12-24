@@ -1,7 +1,7 @@
 {
   "summary": {
-    "KanjiVG": 1962,
-    "override": 399,
+    "KanjiVG": 1961,
+    "override": 400,
     "KanjiVG, with small pieces": 61,
     "KanjiVG coarsest cut": 4
   },
@@ -1415,7 +1415,7 @@
     "盟": ["KanjiVG",["明","皿"],"kv"],
     "訓": ["KanjiVG",["言","川"],"kv"],
     "宴": ["KanjiVG",["宀","日","女"],"kv"],
-    "網": ["KanjiVG",["糸","罒","亡"],"kv"],
+    "網": ["override",["糸","冂","䒑","亡"],"ours"],
     "刑": ["override",["开","刂"],"ours"],
     "殿": ["KanjiVG",["尸","共","殳"],"kv"],
     "畑": ["KanjiVG",["火","田"],"kv"],

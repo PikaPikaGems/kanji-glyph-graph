@@ -29,7 +29,7 @@
  * without its hook), crossing the same way, each stroke in about the same
  * place within the group. A dot ours.json "floatingDots" lists (亠's) must
  * touch nothing at its top. A name KanjiVG gives a group is kept when it has
- * the part's stroke count.
+ * the part's stroke count, unless ours.json "notDrawnAs" lists it (罒 in 網).
  *
  * A part written around another is one wrap in version A (東: 木 around 日)
  * and its pieces in version B. KanjiVG marks the pieces; when one piece is
@@ -429,6 +429,17 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
     };
   };
 
+  // Groups KanjiVG names after a part they are not drawn like (ours.json
+  // "notDrawnAs": 罒 in 網). Each is opened: its kids join the group around it.
+  const notDrawnAs = ours.notDrawnAs?.kanji ?? {};
+  const openGroups = (node, names) => {
+    if (names.size === 0 || !node.kids) return;
+    node.kids = node.kids.flatMap((kid) => {
+      openGroups(kid, names);
+      return kid.kids && names.has(kid.el) ? kid.kids : [kid];
+    });
+  };
+
   /** The join between strokes a and b of a glyph, seen from a. */
   const joinOf = (g, a, b) => {
     const join = g.touch.get(pairKey(a, b)) ?? null;
@@ -667,6 +678,7 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
     const g = glyph(kanji);
     if (g == null) return null;
     const root = annotate(kanjivg[kanji], { next: 0 });
+    openGroups(root, new Set(notDrawnAs[kanji]));
     // KanjiVG's groups in this kanji by their strokes.
     const kvGroups = new Map();
     const index = (node) => {

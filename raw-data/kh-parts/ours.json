@@ -680,5 +680,82 @@
   "khRareParts": {
     "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. 𧘇 as 𧘇* (𧘇 without its left sweep, the bottom of 長 辰 畏 展 喪, user, 2026-12-15), and whole in 表 衣 衰 衷 (user, 2026-12-21). 𢦏 in 裁 載 栽 哉 戴 繊 and 𦥑 in 興 (user, 2026-12-21). A kanji that needs another rare piece shows no parts. The graph does not use this list.",
     "chars": "𠂉𦰩𠔉𠦝𠆢𠂢𧘇𢦏𦥑"
+  },
+  "singleUseParts": {
+  "why": "A part that is not a shipped kanji must be a KH part of 2 or more kanji: a piece is one more thing to learn, so it must be reused (user, 2026-12-21, #48). These are kept for now, each with its one kanji and the reason (user, 2026-12-25; PikaPikaGems/kanji-heatmap#535 tracks revisiting them). The build fails on any other, and on an entry that no longer holds.",
+  "parts": {
+    "㔾": [
+      "犯",
+      "not reviewed yet (#48)"
+    ],
+    "髟": [
+      "髪",
+      "not reviewed yet (#48)"
+    ],
+    "鬯": [
+      "鬱",
+      "not reviewed yet (#48)"
+    ],
+    "旡": [
+      "既",
+      "not reviewed yet (#48); 概 慨 have it inside 既"
+    ],
+    "𦥑": [
+      "興",
+      "reused parts would need 7: ノ 丨 二 同 ヨ 一 八 (#59)"
+    ],
+    "丽": [
+      "麗",
+      "reused parts would be 一 冂 丶 twice, then 鹿 (#59)"
+    ],
+    "冎": [
+      "骨",
+      "not reviewed yet (#48)"
+    ],
+    "步": [
+      "捗",
+      "步 is 歩 without its dot; 止 亅 ノ ノ would make 5 parts (#58)"
+    ],
+    "巜": [
+      "喩",
+      "not reviewed yet (#48)"
+    ],
+    "㐄": [
+      "降",
+      "not reviewed yet (#48); 舞 隣 and others have it inside 舛 or 粦"
+    ],
+    "帚": [
+      "帰",
+      "not reviewed yet (#48); 婦 掃 show the same shape as ヨ 冖 巾"
+    ],
+    "禹": [
+      "属",
+      "not reviewed yet (#48); 嘱 has it inside 属"
+    ],
+    "日*": [
+      "門",
+      "no better parts found yet (#44)"
+    ],
+    "戈*": [
+      "我",
+      "not reviewed yet (#48)"
+    ],
+    "臣*": [
+      "熙",
+      "the only kanji that draws 臣 with 8 strokes (#19)"
+    ],
+    "㇂": [
+      "氏",
+      "not reviewed yet (#48)"
+    ],
+    "㇃": [
+      "心",
+      "not reviewed yet (#48)"
+    ],
+    "𠄎": [
+      "乃",
+      "not reviewed yet (#48)"
+    ]
   }
+}
 }

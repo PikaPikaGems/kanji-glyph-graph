@@ -124,7 +124,10 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    (rule 10).
    - No new piece unless other kanji reuse it (user, 2026-12-14): a
      piece used in only one kanji is shown as its smaller parts, even when
-     that makes 5+ parts (喩 叡 極 葛 燦 黎).
+     that makes 5+ parts (喩 叡 極 葛 燦 黎). The build fails on a part that
+     is not a shipped kanji and that only one kanji lists, unless
+     `singleUseParts` in `ours.json` keeps it, with the reason
+     (`build/single-use-parts.mjs`; user, 2026-12-25).
 7. **Last, our choices on the picked list:**
    - `formsInKanji`: the form a part takes in the kanji listed. 人 drawn
      as a roof (金 会 全) shows as 𠆢 "person roof". 勹 whose second
@@ -212,6 +215,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
   "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)
+  "singleUseParts": { "parts": { "日*": ["門", "why it is kept"] } }, // parts only one kanji lists (rule 6)
 }
 ```
 

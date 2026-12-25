@@ -44,6 +44,7 @@ import { renderKhPartsReview } from "./kh-parts-review.mjs";
 import { buildGlyphGraph, readGlyphGraphSources } from "./glyph-graph.mjs";
 import { makeWritingOrder } from "./kh-order.mjs";
 import { fitTypeI } from "./kh-type-i.mjs";
+import { checkSingleUseParts } from "./single-use-parts.mjs";
 import { unnameSingleUseGroups } from "./unname-groups.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -209,13 +210,21 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
       `kh-parts: ${kanji} has ${parts.join(" ")} with another number of strokes: fix the parts in raw-data/kh-parts/ours.json`
     );
   }
+  const partsOfKanji = Object.fromEntries(
+    Object.entries(khParts.report.kanji).map(([k, { parts }]) => [k, parts])
+  );
+  problems.push(
+    ...checkSingleUseParts({
+      kanjiList,
+      khParts: partsOfKanji,
+      allowed: khSources.ours.singleUseParts.parts,
+    })
+  );
   // A group only one kanji has keeps its place, not its name.
   const unnamedGroups = unnameSingleUseGroups({
     graphs: glyphGraph.graphs,
     kanjiList,
-    khParts: Object.fromEntries(
-      Object.entries(khParts.report.kanji).map(([k, { parts }]) => [k, parts])
-    ),
+    khParts: partsOfKanji,
     partStrokes,
   });
   Object.assign(khParts.report, {

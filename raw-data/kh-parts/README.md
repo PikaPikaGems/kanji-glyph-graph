@@ -120,7 +120,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    without cuts that have one. That cut is kept if at most one of its
    parts is a bare stroke (哉 `土 戈 口`, 報 `幸 卩 又`); otherwise the kanji
    shows no parts (衣). The graph doesn't use this rule: it names every
-   part a phone draws (`rareCharsSeen`).
+   part a phone draws (`rareCharsSeen`), unless only one kanji has it
+   (rule 10).
    - No new piece unless other kanji reuse it (user, 2026-12-14): a
      piece used in only one kanji is shown as its smaller parts, even when
      that makes 5+ parts (喩 叡 極 葛 燦 黎).
@@ -176,6 +177,13 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      丷 三).
      The report lists:
    - `typeIOpenedGroups`: a group of the graph was opened. Worth a look.
+10. **A bigger group stays, but only a reused one is named** (user,
+    2026-12-25). A group only one kanji has keeps its place in both trees
+    without a name: 騰 is 月, then a group → 𠔉 馬, not 駦. It keeps its name
+    if it is a kanji the app ships, a KH part of any kanji (龹 in 騰's
+    Type II is its part 𠔉), or in 2 or more kanji (昜 in 場 湯).
+    `build/unname-groups.mjs` does it last. The report lists the names taken
+    off in `unnamedGroups`.
 
 ## `ours.json`
 

@@ -26,7 +26,8 @@
  *   b  Type II: only strokes written in a row (国 = 冂 + 玉 + 一), as the
  *      graph builds it; left out when it is the same as a
  *
- * A part is [character, wraps, kids]: character 0 when the part has no name,
+ * A part is [character, wraps, kids]: character 0 when the part has no name
+ * (also a group only one kanji has: build/unname-groups.mjs),
  * wraps 1 when it wraps around the part after it (KanjiVG draws it in two
  * pieces). A kid is a part, or a single stroke as its index (0 is the first
  * stroke).
@@ -43,6 +44,7 @@ import { renderKhPartsReview } from "./kh-parts-review.mjs";
 import { buildGlyphGraph, readGlyphGraphSources } from "./glyph-graph.mjs";
 import { makeWritingOrder } from "./kh-order.mjs";
 import { fitTypeI } from "./kh-type-i.mjs";
+import { unnameSingleUseGroups } from "./unname-groups.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RAW_DIR = path.join(ROOT, "raw-data");
@@ -155,6 +157,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   // Type I fitted to the KH parts (build/kh-type-i.mjs).
   const typeIOpened = [];
   const copiesAdded = [];
+  const partStrokes = {};
   for (const [kanji, entry] of Object.entries(khParts.report.kanji)) {
     if (entry.parts.length < 2) continue;
     // An override lists its copies itself.
@@ -182,6 +185,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     if (wrong.length > 0 && exceptions[kanji] == null) {
       wrongStrokes.push([kanji, wrong]);
     }
+    partStrokes[kanji] = found.strokes;
     const graph = glyphGraph.graphs[kanji];
     const before = structuredClone(graph.a);
     const fitted = fitTypeI(
@@ -205,13 +209,26 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
       `kh-parts: ${kanji} has ${parts.join(" ")} with another number of strokes: fix the parts in raw-data/kh-parts/ours.json`
     );
   }
+  // A group only one kanji has keeps its place, not its name.
+  const unnamedGroups = unnameSingleUseGroups({
+    graphs: glyphGraph.graphs,
+    kanjiList,
+    khParts: Object.fromEntries(
+      Object.entries(khParts.report.kanji).map(([k, { parts }]) => [k, parts])
+    ),
+    partStrokes,
+  });
   Object.assign(khParts.report, {
     orderNotProved: notProved,
     orderByStrokeKinds: byStrokeKinds,
     typeIOpenedGroups: typeIOpened,
+    unnamedGroups,
   });
   console.log(`Copies added: ${copiesAdded.join(", ")}`);
   console.log(`Type I: ${typeIOpened.length} kanji with a graph group opened`);
+  console.log(
+    `Groups left without a name (only one kanji has them): ${unnamedGroups.length}`
+  );
   console.log(
     `KH parts order: ${notProved.length} kanji whose strokes don't fit their parts, ${byStrokeKinds.length} placed by stroke kinds`
   );

@@ -33,7 +33,8 @@
     "臤": 9,
     "㐱": 5,
     "揺*": 9,
-    "食*": 8
+    "食*": 8,
+    "長*": 7
   },
   "strokeChars": {
     "㇐": "一",
@@ -219,7 +220,13 @@
     "豆": ["一", "口", "䒑"],
     "面": ["一", "ノ", "囗", "丨", "丨", "二"],
     "令": ["𠆢", "丶", "マ"],
-    "候": ["亻", "丨", "ユ", "矢"],
+    "候": ["侯", "丨"],
+    "網": ["糸", "冂", "䒑", "亡"],
+    "婦": ["女", "帚"],
+    "掃": ["扌", "帚"],
+    "髪": ["長*", "彡", "友"],
+    "鬱": ["缶", "木", "木", "冖", "メ", "丶", "丶", "丶", "丶", "凵", "匕", "彡"],
+    "属": ["尸", "ノ", "虫", "冂"],
     "共": ["龷", "八"],
     "包": ["勹", "巳"],
     "喜": ["十", "豆", "口"],
@@ -500,7 +507,7 @@
     }
   },
   "splitPieces": {
-    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14). 尤 (user, 2026-12-15): not shipped as a part, and not the same as 尢; 就 and 稽 show it as 尢 丶 (尢's 3 strokes, then the dot, written last). 戠 and 臤 are no longer split (user, 2026-12-21, #70): they are the sound parts of 職 識 織 and 緊 賢 堅 腎, which now show them whole.",
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 兪's 巜 is く twice, because 巜 would be in only one kanji (user, 2026-12-26, #82). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14). 尤 (user, 2026-12-15): not shipped as a part, and not the same as 尢; 就 and 稽 show it as 尢 丶 (尢's 3 strokes, then the dot, written last). 戠 and 臤 are no longer split (user, 2026-12-21, #70): they are the sound parts of 職 識 織 and 緊 賢 堅 腎, which now show them whole.",
     "pieces": {
       "亼": ["𠆢", "一"],
       "关": ["丷", "天"],
@@ -578,7 +585,7 @@
       "雍": ["亠", "乡", "隹"],
       "廌": ["广", "𠃍", "丨", "一", "㇉", "灬"],
       "睿": ["卜", "冖", "一", "人", "八", "目"],
-      "兪": ["入", "一", "月", "巜"],
+      "兪": ["入", "一", "月", "く", "く"],
       "夅": ["夂", "㐄"],
       "尤": ["尢", "丶"]
     }
@@ -594,12 +601,13 @@
     "僅": "堇 is drawn in 11 strokes here (廿 on top), 10 in 勤 謹: kept as 堇, its sound part (user, 2026-12-21)"
   },
   "partDrawings": {
-    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 㐱 is the right side of 診 珍. 臤 is the top of 緊 賢 堅 腎. 揺* is the right side of 揺 謡 瑶, read よう (user, 2026-12-22). 食* is the left side of 館 飲 飯 飼 飾 飽 飢 餓 (user, 2026-12-22).",
+    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 㐱 is the right side of 診 珍. 臤 is the top of 緊 賢 堅 腎. 揺* is the right side of 揺 謡 瑶, read よう (user, 2026-12-22). 食* is the left side of 館 飲 飯 飼 飾 飽 飢 餓 (user, 2026-12-22). 長* is the top left of 髪 (user, 2026-12-26, #82).",
     "parts": {
       "冫*": ["㇒㇔"],
       "侵*": ["㇕㇐㇐㇔㇖㇇㇏"],
       "揺*": ["㇒㇔㇔㇒㇐㇐㇑㇄㇑"],
       "食*": ["㇒㇔㇑㇕㇐㇐㇙㇔"],
+      "長*": ["㇑㇐㇐㇐㇐㇜㇔"],
       "亲": ["㇑㇐㇔㇒㇐㇐㇑㇒㇔"],
       "㐱": ["㇒㇏㇒㇒㇒"],
       "臤": ["㇑㇐㇑㇕㇐㇑㇐㇇㇏"],
@@ -622,6 +630,9 @@
     "why": "Which strokes each part has, for kanji where the writing-order search (build/kh-order.mjs) can't find them: a part written around another one (衣 around 里 in 裏, 者 around its dot in 箸), or drawn another way here (手 on the left of 我). Strokes are numbered from 1, in writing order; every stroke is in exactly one part. Type I shows the parts on these strokes (user, 2026-12-22: Type I and KH parts must agree, not strictly).",
     "kanji": {
       "以": [["レ", "1-2"], ["丶", "3"], ["人", "4-5"]],
+      "候": [["侯", "1-2,4-10"], ["丨", "3"]],
+      "属": [["尸", "1-3"], ["ノ", "4"], ["虫", "5-7,10-12"], ["冂", "8-9"]],
+      "喩": [["口", "1-3"], ["入", "4-5"], ["一", "6"], ["月", "7-10"], ["く", "11"], ["く", "12"]],
       "金": [["𠆢", "1-2"], ["王", "3-5,8"], ["丷", "6-7"]],
       "面": [["一", "1"], ["ノ", "2"], ["囗", "3-4,9"], ["丨", "5"], ["丨", "6"], ["二", "7-8"]],
       "田": [["口", "1-2,5"], ["十", "3-4"]],
@@ -684,21 +695,21 @@
   "singleUseParts": {
   "why": "A part that is not a shipped kanji must be a KH part of 2 or more kanji: a piece is one more thing to learn, so it must be reused (user, 2026-12-21, #48). These are kept for now, each with its one kanji and the reason (user, 2026-12-25; PikaPikaGems/kanji-heatmap#535 tracks revisiting them). The build fails on any other, and on an entry that no longer holds.",
   "parts": {
+    "長*": [
+      "髪",
+      "長 with 7 strokes; learners know 長, unlike 髟, which only 髪 has (user, 2026-12-26, #82)"
+    ],
+    "ユ": [
+      "侯",
+      "3 kanji have it: 候 喉 have it inside 侯, and it is a basic shape learners know from katakana (user, 2026-12-26, #82)"
+    ],
     "㔾": [
       "犯",
       "not reviewed yet (#48)"
     ],
-    "髟": [
-      "髪",
-      "not reviewed yet (#48)"
-    ],
-    "鬯": [
-      "鬱",
-      "not reviewed yet (#48)"
-    ],
     "旡": [
       "既",
-      "not reviewed yet (#48); 概 慨 have it inside 既"
+      "3 kanji have it: 概 慨 have it inside 既 (user, 2026-12-26, #82)"
     ],
     "𦥑": [
       "興",
@@ -716,21 +727,9 @@
       "捗",
       "步 is 歩 without its dot; 止 亅 ノ ノ would make 5 parts (#58)"
     ],
-    "巜": [
-      "喩",
-      "not reviewed yet (#48)"
-    ],
     "㐄": [
       "降",
-      "not reviewed yet (#48); 舞 隣 and others have it inside 舛 or 粦"
-    ],
-    "帚": [
-      "帰",
-      "not reviewed yet (#48); 婦 掃 show the same shape as ヨ 冖 巾"
-    ],
-    "禹": [
-      "属",
-      "not reviewed yet (#48); 嘱 has it inside 属"
+      "7 kanji have it: 舞 隣 瞬 傑 麟 舜 have it inside 舛 or 粦 (user, 2026-12-26, #82)"
     ],
     "日*": [
       "門",

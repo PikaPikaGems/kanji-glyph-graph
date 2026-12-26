@@ -19,23 +19,23 @@ Hard to remember as a list. Could two of the parts be one known part?
 | 龍 | 立 月 一 ㇉ 一 乚 三 |
 | 薦 | 艹 广 罒* 丂 灬 |
 | 獣 | ⺍ 田 一 口 犬 |
-| 鬱 | 缶 木 木 冖 鬯 彡 |
+| 鬱 | 缶 木 木 冖 メ 丶 丶 丶 丶 凵 匕 彡 |
 | 慶 | 广 罒* 乛 心 夂 |
 | 葛 | 艹 日 勹 人 𠃊 |
 | 傍 | 亻 亠 丷 冖 方 |
 | 瓦 | 一 丨 ノ 乙 丶 |
-| 喩 | 口 入 一 月 巜 |
+| 喩 | 口 入 一 月 く く |
 | 烏 | ノ 口 一 ㇆ 灬 |
 | 叡 | 卜 冖 一 人 八 目 又 |
 | 燦 | 火 卜 夕 又 米 |
 | 黎 | 禾 勹 ノ 人 氺 |
 
-## Kanji with 4 distinct parts (146)
+## Kanji with 4 distinct parts (145)
 
 The goal is 3 or fewer for most kanji.
 
 ```
-事年無楽様覧長探水愛流島備象夜護段援馬修展遊為氏師母南離熱藤築率印興聴深呼夢激散勢遣舞鳥監挙蔵婦疑奥倉徴傷革壊皮塩候微薄樹隠慢那漫暖徳妻掃渋懐豪寧潟獲鬼臣憲帝兼誇簿棄亭卸緩唐摂尋潔穫憂膨塁垂斉穏稽悠誉壇膝凹塞媛鷹穀硫衰敢戚呉喪擁濁漆凸遷臼衡顎牙爵璃粛勃塀賓傲繭逓昂亮巴菫凜毅捷琉檀胤亥寅爾勁脩
+事年無楽様覧長探水愛流島備象夜護段援馬修展遊為氏師母南離熱藤築率印興聴深呼夢属激散勢遣舞鳥監挙蔵疑奥倉徴傷革壊皮塩微薄樹隠慢那漫暖徳妻渋懐豪寧潟獲鬼臣網憲帝兼誇簿棄亭卸緩唐摂尋潔穫憂膨塁垂斉穏稽悠誉壇膝凹塞媛鷹穀硫衰敢戚呉喪擁濁漆凸遷臼衡顎牙爵璃粛勃塀賓傲繭逓昂亮巴菫凜毅捷琉檀胤亥寅爾勁脩
 ```
 
 | Kanji | Parts |
@@ -78,6 +78,7 @@ The goal is 3 or fewer for most kanji.
 | 深 | 氵 冖 儿 木 |
 | 呼 | 口 ノ 丷 丁 |
 | 夢 | 艹 罒 冖 夕 |
+| 属 | 尸 ノ 虫 冂 |
 | 激 | 氵 白 方 攵 |
 | 散 | 一 丨 丨 一 月 攵 |
 | 勢 | 土 儿 土 丸 力 |
@@ -87,7 +88,6 @@ The goal is 3 or fewer for most kanji.
 | 監 | 臣 𠂉 一 皿 |
 | 挙 | ⺍ 一 八 手 |
 | 蔵 | 艹 ノ 戈 臣 |
-| 婦 | 女 ヨ 冖 巾 |
 | 疑 | 匕 矢 マ 疋 |
 | 奥 | ノ 冂 米 大 |
 | 倉 | 𠆢 戸 一 口 |
@@ -97,7 +97,6 @@ The goal is 3 or fewer for most kanji.
 | 壊 | 土 十 罒 衣 |
 | 皮 | ノ 乛 丨 又 |
 | 塩 | 土 𠂉 口 皿 |
-| 候 | 亻 丨 ユ 矢 |
 | 微 | 彳 山 兀 攵 |
 | 薄 | 艹 氵 甫 寸 |
 | 樹 | 木 十 豆 寸 |
@@ -108,7 +107,6 @@ The goal is 3 or fewer for most kanji.
 | 暖 | 日 ⺤ 一 友 |
 | 徳 | 彳 十 罒 心 |
 | 妻 | 一 ヨ 丨 女 |
-| 掃 | 扌 ヨ 冖 巾 |
 | 渋 | 氵 止 冫 冫* |
 | 懐 | 忄 十 罒 衣 |
 | 豪 | 亠 口 冖 豕 |
@@ -117,6 +115,7 @@ The goal is 3 or fewer for most kanji.
 | 獲 | ⺨ 艹 隹 又 |
 | 鬼 | ノ 田 儿 厶 |
 | 臣 | 丨 一 丨 𠃍 工 |
+| 網 | 糸 冂 䒑 亡 |
 | 憲 | 宀 龶 罒 心 |
 | 帝 | 亠 丷 冖 巾 |
 | 兼 | 䒑 ヨ 丨 丨 八 |
@@ -221,12 +220,12 @@ No part with a meaning to hang a mnemonic on (fine for the simplest kanji).
 | 斤 | ノ ノ 一 丨 |
 | 巴 | 𠃍 丨 一 乚 |
 
-## Kanji with 2+ single-stroke parts (58)
+## Kanji with 2+ single-stroke parts (59)
 
 Loose strokes are harder to remember than a named part.
 
 ```
-事今年手以成長不面円介島求止比承石段馬為師母印毛五散鳥司片革牛皮虫那耳妻竹龍臣丹羊爪垂斉凹舟敢呉凸臼粛昂烏卯胤丞亥丑
+事今年手以成長不面円介島求止比承石段馬為師母印毛五散鳥司片革牛皮虫那耳妻竹龍臣丹羊爪垂斉凹舟敢呉凸臼粛喩昂烏卯胤丞亥丑
 ```
 
 | Kanji | Parts |
@@ -282,6 +281,7 @@ Loose strokes are harder to remember than a named part.
 | 凸 | 一 丨 ㇅ 凵 |
 | 臼 | ノ 丨 一 コ 一 |
 | 粛 | ヨ 米 ノ 丨 |
+| 喩 | 口 入 一 月 く く |
 | 昂 | 日 ノ レ 卩 |
 | 烏 | ノ 口 一 ㇆ 灬 |
 | 卯 | ノ レ ノ 卩 |
@@ -290,41 +290,38 @@ Loose strokes are harder to remember than a named part.
 | 亥 | 亠 く ノ 人 |
 | 丑 | 𠃍 丨 二 |
 
-## Kanji with a non-kanji part that only 1 kanji uses (18)
+## Kanji with a non-kanji part that only 1 kanji uses (15)
 
 A part learners meet this rarely is little help. The part in question is in brackets.
 
 ```
-心帰門降氏我興属麗髪既骨犯鬱乃捗喩熙
+心門降氏我興麗髪既骨犯乃捗侯熙
 ```
 
 | Kanji | Parts |
 | --- | --- |
 | 心 | 丶 [㇃] 丶 丶 |
-| 帰 | 刂 [帚] |
 | 門 | [日*] [日*] |
 | 降 | ⻖ 夂 [㐄] |
 | 氏 | ノ レ 一 [㇂] |
 | 我 | 手 [戈*] |
 | 興 | [𦥑] 同 一 八 |
-| 属 | 尸 [禹] |
 | 麗 | [丽] 鹿 |
-| 髪 | [髟] 友 |
+| 髪 | [長*] 彡 友 |
 | 既 | 艮* [旡] |
 | 骨 | [冎] 月 |
 | 犯 | ⺨ [㔾] |
-| 鬱 | 缶 木 木 冖 [鬯] 彡 |
 | 乃 | ノ [𠄎] |
 | 捗 | 扌 [步] |
-| 喩 | 口 入 一 月 [巜] |
+| 侯 | 亻 [ユ] 矢 |
 | 熙 | [臣*] 巳 灬 |
 
-## Kanji with a non-kanji part that only 2 kanji use (68)
+## Kanji with a non-kanji part that only 2 kanji use (64)
 
 A part learners meet this rarely is little help. The part in question is in brackets.
 
 ```
-気新商無感番女旅然帯換親費境環離僕派郎減祭舞密診融逆互就皮候隣暇郷鏡珍衆還棄釈沈爽隔慶脈撲朗孤枕沸稽凹蜜喚擁霞凸璃汽彙弧侯屯橘雛朔麟亥爾
+気新商無感番旅然帯換親費境環離僕派郎減祭舞密診融逆互就皮隣暇郷鏡珍衆還棄釈沈爽隔慶脈撲朗孤枕沸稽凹蜜喚擁霞凸璃汽彙弧屯橘雛朔麟爾
 ```
 
 | Kanji | Parts |
@@ -335,7 +332,6 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 無 | 𠂉 一 [卌] 灬 |
 | 感 | [咸] 心 |
 | 番 | [釆] 田 |
-| 女 | [く] ノ 一 |
 | 旅 | 方 𠂉 [𧘇**] |
 | 然 | [夕*] 犬 灬 |
 | 帯 | [丗] 冖 巾 |
@@ -358,7 +354,6 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 互 | 一 [彑] |
 | 就 | 京 [尢] 丶 |
 | 皮 | ノ [乛] 丨 又 |
-| 候 | 亻 丨 [ユ] 矢 |
 | 隣 | ⻖ [粦] |
 | 暇 | 日 [叚] |
 | 郷 | [乡] 艮* ⻏ |
@@ -389,21 +384,19 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 汽 | 氵 [气] |
 | 彙 | [彑] 冖 果 |
 | 弧 | 弓 [瓜] |
-| 侯 | 亻 [ユ] 矢 |
 | 屯 | ノ [屮] |
 | 橘 | 木 矛 [冏] |
 | 雛 | 勹 [屮] 勹 [屮] 隹 |
 | 朔 | [屰] 月 |
 | 麟 | 鹿 [粦] |
-| 亥 | 亠 [く] ノ 人 |
 | 爾 | 一 八 巾 [爻] [爻] |
 
-## Kanji with a starred part (47)
+## Kanji with a starred part (48)
 
 Shapes we named ourselves: are they worth learning?
 
 ```
-楽長旅然観館権門飲展飛寝率我郎祭飯勧即鹿既飼飾歓渋郷薦衆揺飽浸侵摂慶朗塁兆謡遥喪辰飢爵餓畏熙瑶
+楽長旅然観館権門飲展飛寝率我郎祭飯勧髪即鹿既飼飾歓渋郷薦衆揺飽浸侵摂慶朗塁兆謡遥喪辰飢爵餓畏熙瑶
 ```
 
 | Kanji | Parts |
@@ -426,6 +419,7 @@ Shapes we named ourselves: are they worth learning?
 | 祭 | 夕* 又 示 |
 | 飯 | 食* 反 |
 | 勧 | 権* 力 |
+| 髪 | 長* 彡 友 |
 | 即 | 艮* 卩 |
 | 鹿 | 广 罒* 比 |
 | 既 | 艮* 旡 |
@@ -464,7 +458,7 @@ The same radical listed as different characters (卩 in 氾, 㔾 in 犯). Learne
 | --- | --- | --- |
 | 10 | 儿 | 見発先売探元熱四深児勢免党陸兄鬼匹虎克睨兆貌睦亮允 |
 | 10 | 兀 | 光西微尭 |
-| 58 | ヨ | 事当録急君婦争伊雪緑隠妻掃兼唐尋穏剥粛禄庸捷彗 |
+| 58 | ヨ | 事当録急君争伊雪緑隠妻兼唐尋穏剥粛禄庸捷彗 |
 | 58 | 彑 | 互彙 |
 | 26 | 卩 | 報印服即範却叩卸宛厄怨氾昂苑卯 |
 | 26 | 㔾 | 犯 |

@@ -44,6 +44,7 @@ import { renderKhPartsReview } from "./kh-parts-review.mjs";
 import { buildGlyphGraph, readGlyphGraphSources } from "./glyph-graph.mjs";
 import { makeWritingOrder } from "./kh-order.mjs";
 import { fitTypeI } from "./kh-type-i.mjs";
+import { namePartsInside } from "./name-parts-inside.mjs";
 import { checkSingleUseParts } from "./single-use-parts.mjs";
 import { unnameSingleUseGroups } from "./unname-groups.mjs";
 
@@ -213,6 +214,13 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const partsOfKanji = Object.fromEntries(
     Object.entries(khParts.report.kanji).map(([k, { parts }]) => [k, parts])
   );
+  // 然's 夕* is also 夕* where 然 is inside another kanji (燃), and in Type II.
+  const namedInside = namePartsInside({
+    graphs: glyphGraph.graphs,
+    khParts: partsOfKanji,
+    partStrokes,
+    names: khSources.ours.namesInside.parts,
+  });
   problems.push(
     ...checkSingleUseParts({
       kanjiList,
@@ -235,6 +243,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   });
   console.log(`Copies added: ${copiesAdded.join(", ")}`);
   console.log(`Type I: ${typeIOpened.length} kanji with a graph group opened`);
+  console.log(`Parts named inside another kanji: ${namedInside.join(", ")}`);
   console.log(
     `Groups left without a name (only one kanji has them): ${unnamedGroups.length}`
   );

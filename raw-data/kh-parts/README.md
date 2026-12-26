@@ -180,6 +180,10 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      丷 三).
      The report lists:
    - `typeIOpenedGroups`: a group of the graph was opened. Worth a look.
+     The tree is fitted to the kanji's own parts only, so a kanji inside it
+     shows the names KanjiVG gives. The parts in `namesInside` (`夕*`) keep
+     their name there too, and in Type II: 燃's 然 has `夕*`, not `月`
+     (`build/name-parts-inside.mjs`; user, 2026-12-26, #84).
 10. **A bigger group stays, but only a reused one is named** (user,
     2026-12-25). A group only one kanji has keeps its place in both trees
     without a name: 騰 is 月, then a group → 𠔉 馬, not 駦. It keeps its name
@@ -212,6 +216,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
       ],
     },
   }, // each part's strokes, where the search can't find them (rule 8)
+  "namesInside": { "parts": ["夕*"] }, // parts also named where their kanji is inside another (rule 9)
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
   "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)

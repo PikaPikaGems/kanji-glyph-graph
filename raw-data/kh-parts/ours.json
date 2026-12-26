@@ -678,6 +678,10 @@
       "胤": [["ノ", "1"], ["幺", "2-4"], ["月", "5-8"], ["乚", "9"]]
     }
   },
+  "namesInside": {
+    "why": "Parts that keep their name when their kanji is inside another one. Type I and Type II are fitted to each kanji's own parts only, so a kanji inside another one (然 in 燃) shows the names KanjiVG gives. 夕* is a part of 然 and 祭, but KanjiVG names it 月, so 燃 察 際 擦 said 月 (user, 2026-12-26, #84).",
+    "parts": ["夕*"]
+  },
   "overrideOrder": {
     "why": "Overrides shown in the order they are written here, because the writing-order search can't see a part drawn around another one (user, 2026-12-15). 倉 is 𠆢 戸 一 口: 戸 (strokes 3, 4, 5, 7) around the extra bar (6), so 戸 comes before 一; the search would take the top bar as 一 and the next four strokes as 戸. 傘 is 𠆢 人 人 人 人 十: the search puts the small 人 before the roof. 賭 is 貝 者 丶: the dot is written inside 者, after its 耂 (user, 2026-12-21).",
     "kanji": "倉傘賭"

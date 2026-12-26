@@ -41,7 +41,7 @@
  *   form Unicode leaves out (radicalForms in raw-data/parts-stats/ours.json:
  *   釒).
  * - starred: a variant we name ourselves, a character drawn with a stroke
- *   more or less (戈* 𧘇** 臣*).
+ *   more or less (戈* 𠂢* 臣*).
  * - single stroke: one stroke that is not a shipped kanji or a radical
  *   (ノ ㇆ 𠃍 レ).
  * - shared with WaniKani: any other part that is one of WaniKani's
@@ -586,7 +586,7 @@ const binNames = BINS.map(binName);
 const CATEGORY_NOTES = {
   "shipped kanji": `one of the ${kanjiList.length} kanji the app ships; other kanji (丽 步) are counted with the other parts`,
   radical: "a traditional (Kangxi) radical or one of its forms (氵 亻 ⻌)",
-  starred: "a variant we name ourselves (戈* 𧘇**)",
+  starred: "a variant we name ourselves (戈* 𠂢*)",
   "single stroke": "one stroke, not a shipped kanji or radical (ノ ㇆ 𠃍)",
   [SHARED]: "any other part WaniKani also has (𠂉 丷 メ)",
   unique: "everything else (䒑 龶 𢦏)",

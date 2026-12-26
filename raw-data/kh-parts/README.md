@@ -64,8 +64,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    3. KanjiVG's coarsest cut with 2+ named parts and at most 2 single
       strokes ("KanjiVG coarsest cut").
    4. Otherwise no parts, and the build fails: every kanji has parts
-      (user, 2026-12-21), so it needs an override. 門 is `冂 二 冂 二`, as 月 is `冂 二`, and 羽
-      is `㇆ 冫 ㇆ 冫` (existing parts, not a new 习).
+      (user, 2026-12-21), so it needs an override. 門 is `冂 二 冂 二`, as
+      月 is `冂 二` (#85), and 羽 is `㇆ 冫 ㇆ 冫` (existing parts, not a new 习).
    - A one-piece cut is never used (巳 `己`, 才 `扌`: lookalikes), nor a
      cut made only of bare strokes (`strokeChars` and the CJK Strokes
      block). Those kanji have overrides instead: 口 `丨 𠃍 一`, 十 `一 丨`,

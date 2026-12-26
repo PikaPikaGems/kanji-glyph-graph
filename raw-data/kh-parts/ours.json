@@ -131,8 +131,8 @@
     "熙": ["臣*", "巳", "灬"],
     "菫": ["艹", "一", "口", "王"],
     "捷": ["扌", "一", "⺕", "龰"],
-    "寒": ["宀", "十", "土", "八", "⺀"],
-    "塞": ["宀", "十", "土", "八", "土"],
+    "寒": ["宀", "井", "一", "八", "⺀"],
+    "塞": ["宀", "井", "一", "八", "土"],
     "頬": ["夫", "丷", "頁"],
     "卿": ["卯", "白", "二"],
     "烏": ["丿", "口", "一", "㇆", "灬"],
@@ -588,7 +588,7 @@
     "僅": "堇 is drawn in 11 strokes here (廿 on top), 10 in 勤 謹: kept as 堇, its sound part (user, 2026-12-21)"
   },
   "partDrawings": {
-    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 揺* is the right side of 揺 謡 瑶, read よう (user, 2026-12-22). 食* is the left side of 館 飲 飯 飼 飾 飽 飢 餓 (user, 2026-12-22). 長* is the top left of 髪 (user, 2026-12-26, #82).",
+    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 揺* is the right side of 揺 謡 瑶, read よう (user, 2026-12-22). 食* is the left side of 館 飲 飯 飼 飾 飽 飢 餓 (user, 2026-12-22). 長* is the top left of 髪 (user, 2026-12-26, #82). 井 is written 一 丨 丨 一 in 寒 塞, not 一 一 丿 丨: they show 井 一, not 十 土, which cuts 井 down the middle (user, 2026-12-26, #73).",
     "parts": {
       "冫*": ["㇒㇔"],
       "侵*": ["㇕㇐㇐㇔㇖㇇㇏"],
@@ -608,7 +608,8 @@
       "丩": ["㇑㇙"],
       "ユ": ["㇕㇐"],
       "コ": ["㇕㇐"],
-      "⺀": ["㇔㇔"]
+      "⺀": ["㇔㇔"],
+      "井": ["㇐㇑㇑㇐"]
     }
   },
   "partStrokes": {

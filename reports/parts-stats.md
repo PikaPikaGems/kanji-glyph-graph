@@ -75,8 +75,8 @@ How many parts are used by how many kanji: the kanji whose KH parts list the par
 
 | Used by N kanji | 0 | 1 | 2 | 3 | 4 | 5–9 | 10–19 | 20–49 | 50–99 | 100+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All KH parts | 0 | 201 | 149 | 89 | 60 | 132 | 69 | 46 | 12 | 5 |
-| KH parts: shipped kanji | 0 | 187 | 119 | 64 | 34 | 89 | 38 | 22 | 7 | 3 |
+| All KH parts | 0 | 201 | 149 | 88 | 60 | 133 | 69 | 46 | 12 | 5 |
+| KH parts: shipped kanji | 0 | 187 | 119 | 63 | 34 | 90 | 38 | 22 | 7 | 3 |
 | KH parts: radical | 0 | 3 | 10 | 6 | 6 | 14 | 25 | 21 | 5 | 2 |
 | KH parts: starred | 0 | 3 | 3 | 2 | 3 | 3 | 0 | 0 | 0 | 0 |
 | KH parts: single stroke | 0 | 3 | 1 | 1 | 0 | 5 | 2 | 0 | 0 | 0 |
@@ -93,17 +93,17 @@ All 2426 shipped kanji, exceptions included. A part listed more than once counts
 | 1 | 16 | 0.7% |
 | 2 | 1778 | 73.3% |
 | 3 | 472 | 19.5% |
-| 4 | 143 | 5.9% |
-| 5+ | 17 | 0.7% |
+| 4 | 142 | 5.9% |
+| 5+ | 18 | 0.7% |
 
-The 17 kanji with 5+ distinct parts:
+The 18 kanji with 5+ distinct parts:
 
 | Kanji | Parts |
 | --- | --- |
 | 面 | 一 ノ 囗 丨 丨 二 |
 | 承 | 了 三 フ ノ ㇏ |
 | 極 | 木 二 ㇉ 口 又 |
-| 寒 | 宀 十 土 八 ⺀ |
+| 寒 | 宀 井 一 八 ⺀ |
 | 龍 | 立 月 一 ㇉ 一 乚 三 |
 | 薦 | 艹 广 罒* 丂 灬 |
 | 獣 | ⺍ 田 一 口 犬 |
@@ -111,6 +111,7 @@ The 17 kanji with 5+ distinct parts:
 | 慶 | 广 罒* 乛 心 夂 |
 | 葛 | 艹 日 勹 人 𠃊 |
 | 傍 | 亻 亠 丷 冖 方 |
+| 塞 | 宀 井 一 八 土 |
 | 瓦 | 一 丨 ノ 乙 丶 |
 | 喩 | 口 入 一 月 く く |
 | 烏 | ノ 口 一 ㇆ 灬 |
@@ -122,10 +123,10 @@ The 17 kanji with 5+ distinct parts:
 
 - **Distinct parts:** 763: 563 shipped kanji, 92 radical, 14 starred, 12 single stroke, 43 shared with WaniKani, 39 unique.
 - **Exceptions:** 瓦: no parts before the #32 audit, 5+ parts now (mostly single strokes). Left out of the counts below.
-- **Parts per kanji** (2425 kanji): 1: 16, 2: 1778, 3: 472, 4: 143, 5: 13, 6: 1, 7: 1, 8: 1.
-- **3 or fewer parts:** 2266 kanji (93.4%), of which 0 have none. **4:** 143. **5+:** 16: 面 承 極 寒 龍 薦 獣 鬱 慶 葛 傍 喩 烏 叡 燦 黎.
+- **Parts per kanji** (2425 kanji): 1: 16, 2: 1778, 3: 472, 4: 142, 5: 14, 6: 1, 7: 1, 8: 1.
+- **3 or fewer parts:** 2266 kanji (93.4%), of which 0 have none. **4:** 142. **5+:** 17: 面 承 極 寒 龍 薦 獣 鬱 慶 葛 傍 塞 喩 烏 叡 燦 黎.
 - **Stroke order:** orderNotProved 0, orderByStrokeKinds 32 (see `reports/kh-parts.json`).
-- **One-stroke parts** (any category, 一 丨 丶 included): 20 distinct parts, in 311 kanji (12.8%). Single-stroke parts per kanji: 0: 2115, 1: 232, 2: 59, 3: 15, 4: 4, 5: 1. Each one: see "One-stroke parts" below.
+- **One-stroke parts** (any category, 一 丨 丶 included): 20 distinct parts, in 313 kanji (12.9%). Single-stroke parts per kanji: 0: 2113, 1: 234, 2: 59, 3: 15, 4: 4, 5: 1. Each one: see "One-stroke parts" below.
 - **Starred parts** (a character drawn with a stroke more or less): 14 parts in 47 kanji: 食* (館飲飯飼飾飽飢餓), 冫* (楽飛率渋摂塁兆), 𧘇* (長展喪辰畏), 揺* (揺謡遥瑶), 権* (観権勧歓), 艮* (即既郷爵), 侵* (寝浸侵), 罒* (鹿薦慶), 夕* (然祭), 良* (郎朗), 𠂢* (旅衆), 戈* (我), 臣* (熙), 長* (髪).
 - **Kangxi radicals:** 196 of 214 are a KH part, themselves or in one of their forms (氵 for 水). Not a KH part: 匸 夊 曰 韭 飛 髟 鬥 鬯 鹵 黍 黹 黽 鼎 鼓 鼠 鼻 龜 龠.
 
@@ -135,7 +136,7 @@ Each part drawn in one stroke, of any category, the number of kanji whose KH par
 
 | Part | Kanji | Used by |
 | --- | --- | --- |
-| 一 | 131 | 日一事大合本上今年子下無目来画覧同長不立車天面女更円正二三口島求万乗止夏比十土再専石具士援展未戸井氏師母命末雨王興両散武遣華舞豆鳥監百挙司甘丁貴丈互恵倉革七虫干耳暖妻至旦霊龍臣丘拝獣丹緩羊垂虐誉凹其媛衰敢曹呉喪或瓦凸臼牙且弐后賓喩畏斤丙烏鳳巴菫叡捷亘丞寅晋爾勁酉 |
+| 一 | 133 | 日一事大合本上今年子下無目来画覧同長不立車天面女更円正二三口島求万乗止夏比十土再専石具士援展未戸井氏師母命末雨王興両散武遣華舞豆鳥監百挙司甘丁貴丈互恵倉革七寒虫干耳暖妻至旦霊龍臣丘拝獣丹緩羊垂虐誉凹其塞媛衰敢曹呉喪或瓦凸臼牙且弐后賓喩畏斤丙烏鳳巴菫叡捷亘丞寅晋爾勁酉 |
 | ノ | 87 | 年自手力成先不面女必水産第少着追向介風身川白及宅承系石段赤氏師失君差千印呼属毛血蔵九伊奥片呂牛皮寿那弟才託鬼衆彦卸茂刀勿阜乏乃爪垂斉舟戚矛朱瓦卑臼牙粛升屯帥斤羞昂烏卯胤亥黎亦 |
 | 丨 | 61 | 中用年長在山面引円介川口工非象申半止十由存声段馬修印五散里革牛皮候旧耳妻竹甲臣也兼亜皿唐羊爪斉悠凹舟敢巾瓦凸臼粛弔斤巴丑脩 |
 | 丶 | 35 | 方以心良主術求太為犬玉丸夕州就永虫述令卵氷丹鬱寸丼稽凡刃箸賭眉瓦斥甫勺 |

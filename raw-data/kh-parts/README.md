@@ -124,7 +124,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    (rule 10).
    - No new piece unless other kanji reuse it (user, 2026-12-14): a
      piece used in only one kanji is shown as its smaller parts, even when
-     that makes 5+ parts (喩 叡 極 葛 燦 黎). The build fails on a part that
+     that makes 5+ parts (喩 鬱 叡 極 葛 燦 黎). The build fails on a part that
      is not a shipped kanji and that only one kanji lists, unless
      `singleUseParts` in `ours.json` keeps it, with the reason
      (`build/single-use-parts.mjs`; user, 2026-12-25).
@@ -251,6 +251,8 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
 - `良*` 6 and `艮*` 5: 良 and 艮 as drawn on the left of 朗 郎 (良 with a
   dot tail) and in 即 郷 爵 既 (艮 without its last sweep) (user,
   2026-12-21, #32).
+- `長*` 7: 長 (8) as drawn at the top left of 髪, with a shorter bottom (user,
+  2026-12-26, #82).
 - `𧘇**` 4: 亻 then ノ ㇏, the bottom right of 旅 and the bottom of 衆
   (with two short ノ inside it). A stand-in name (user, 2026-12-21; revisit
   in #60).

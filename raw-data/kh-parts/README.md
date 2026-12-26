@@ -151,7 +151,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    stroke of that type, a part of the graph with the same strokes under
    another name (右's 丆 is ナ), or strokes in a row drawn the way the part
    is drawn elsewhere, or as `partDrawings` in `ours.json` says (侵*, 冫*,
-   亲, 臤, 㐱: parts the graph never draws on their own). A name counts
+   亲, 臤: parts the graph never draws on their own). A name counts
    only with the part's stroke count (KanjiVG names 5 of 粛's strokes 米).
    **Every stroke is in exactly one part** (user, 2026-12-22): no two parts
    share a stroke, and none is left out. Each part also has its own number of
@@ -203,7 +203,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "strokePairs": { "pairs": { "㇔㇒": "丷" } }, // rule 7
   "overrides": { "果": ["日", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "巨": "its 匚 is written in 3 strokes" },
-  "partDrawings": { "parts": { "㐱": ["㇒㇏㇒㇒㇒"] } }, // stroke types of a part the graph never draws (rule 8)
+  "partDrawings": { "parts": { "冫*": ["㇒㇔"] } }, // stroke types of a part the graph never draws (rule 8)
   "partStrokes": {
     "kanji": {
       "裏": [
@@ -253,9 +253,10 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
   2026-12-21, #32).
 - `長*` 7: 長 (8) as drawn at the top left of 髪, with a shorter bottom (user,
   2026-12-26, #82).
-- `𧘇**` 4: 亻 then ノ ㇏, the bottom right of 旅 and the bottom of 衆
-  (with two short ノ inside it). A stand-in name (user, 2026-12-21; revisit
-  in #60).
+- `𠂢*` 4: 亻 then ノ ㇏, the bottom right of 旅 and the bottom of 衆
+  (with two short ノ inside it). It is 𠂢 (派 脈) without its first two
+  strokes, 厂. It was named `𧘇**` before, but 𧘇 has a hook where this shape
+  has a straight vertical (user, 2026-12-26, #60 #84).
 - `㦮` 6, `𦰩` 10, `旡` 5: as drawn in 銭 践 浅 残 桟, in 漢 難 嘆, and on the
   right of 既 (Unihan: 5, 11, 4).
 - `冎` 6: its count in 骨 (10 strokes, less 月's 4). KanjiVG has no drawing

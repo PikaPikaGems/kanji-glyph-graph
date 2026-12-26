@@ -5,9 +5,9 @@
     "瓦"
   ],
   "partsPerKanji": {
-    "1": 17,
-    "2": 1790,
-    "3": 459,
+    "1": 16,
+    "2": 1778,
+    "3": 472,
     "4": 143,
     "5": 13,
     "6": 1,
@@ -15,30 +15,30 @@
     "8": 1
   },
   "allKanjiByPartCount": {
-    "1": 17,
-    "2": 1790,
-    "3": 459,
+    "1": 16,
+    "2": 1778,
+    "3": 472,
     "4": 143,
     "5+": 17
   },
   "khParts": {
-    "distinct": 767,
+    "distinct": 763,
     "byKind": {
       "shipped kanji": 563,
       "radical": 92,
-      "shared with WaniKani": 44,
+      "shared with WaniKani": 43,
       "single stroke": 12,
-      "unique": 41,
-      "starred": 15
+      "unique": 39,
+      "starred": 14
     },
     "histogram": {
       "all": {
         "0": 0,
-        "1": 203,
+        "1": 201,
         "2": 149,
-        "3": 90,
-        "4": 63,
-        "5–9": 130,
+        "3": 89,
+        "4": 60,
+        "5–9": 132,
         "10–19": 69,
         "20–49": 46,
         "50–99": 12,
@@ -46,11 +46,11 @@
       },
       "shipped kanji": {
         "0": 0,
-        "1": 188,
+        "1": 187,
         "2": 119,
         "3": 64,
-        "4": 35,
-        "5–9": 87,
+        "4": 34,
+        "5–9": 89,
         "10–19": 38,
         "20–49": 22,
         "50–99": 7,
@@ -70,7 +70,7 @@
       },
       "starred": {
         "0": 0,
-        "1": 4,
+        "1": 3,
         "2": 3,
         "3": 2,
         "4": 3,
@@ -97,7 +97,7 @@
         "1": 1,
         "2": 2,
         "3": 10,
-        "4": 11,
+        "4": 10,
         "5–9": 15,
         "10–19": 2,
         "20–49": 3,
@@ -108,8 +108,8 @@
         "0": 0,
         "1": 4,
         "2": 14,
-        "3": 7,
-        "4": 8,
+        "3": 6,
+        "4": 7,
         "5–9": 6,
         "10–19": 2,
         "20–49": 0,
@@ -121,7 +121,7 @@
   "partsToLearn": {
     "traditional radicals": {
       "parts": 92,
-      "kanji": 1390,
+      "kanji": 1396,
       "usedBy1": 3,
       "usedBy2": 10,
       "list": [
@@ -210,12 +210,12 @@
           "kanji": 25
         },
         {
-          "part": "尸",
+          "part": "冂",
           "kanji": 23
         },
         {
-          "part": "冂",
-          "kanji": 22
+          "part": "尸",
+          "kanji": 23
         },
         {
           "part": "儿",
@@ -239,6 +239,10 @@
         },
         {
           "part": "冫",
+          "kanji": 19
+        },
+        {
+          "part": "夂",
           "kanji": 19
         },
         {
@@ -304,10 +308,6 @@
         {
           "part": "廾",
           "kanji": 14
-        },
-        {
-          "part": "夂",
-          "kanji": 13
         },
         {
           "part": "豕",
@@ -496,9 +496,9 @@
       ]
     },
     "with an asterisk": {
-      "parts": 15,
-      "kanji": 48,
-      "usedBy1": 4,
+      "parts": 14,
+      "kanji": 47,
+      "usedBy1": 3,
       "usedBy2": 3,
       "list": [
         {
@@ -544,10 +544,6 @@
         {
           "part": "良*",
           "kanji": 2
-        },
-        {
-          "part": "日*",
-          "kanji": 1
         },
         {
           "part": "戈*",
@@ -620,8 +616,8 @@
       ]
     },
     "WaniKani parts": {
-      "parts": 44,
-      "kanji": 264,
+      "parts": 43,
+      "kanji": 261,
       "usedBy1": 1,
       "usedBy2": 2,
       "list": [
@@ -658,6 +654,10 @@
           "kanji": 8
         },
         {
+          "part": "マ",
+          "kanji": 7
+        },
+        {
           "part": "咅",
           "kanji": 6
         },
@@ -671,10 +671,6 @@
         },
         {
           "part": "尞",
-          "kanji": 6
-        },
-        {
-          "part": "夋",
           "kanji": 6
         },
         {
@@ -704,10 +700,6 @@
         {
           "part": "夌",
           "kanji": 5
-        },
-        {
-          "part": "マ",
-          "kanji": 4
         },
         {
           "part": "冓",
@@ -804,8 +796,8 @@
       ]
     },
     "sound parts not above": {
-      "parts": 16,
-      "kanji": 54,
+      "parts": 14,
+      "kanji": 47,
       "usedBy1": 0,
       "usedBy2": 3,
       "list": [
@@ -832,14 +824,6 @@
         {
           "part": "俞",
           "kanji": 4
-        },
-        {
-          "part": "臤",
-          "kanji": 4
-        },
-        {
-          "part": "甬",
-          "kanji": 3
         },
         {
           "part": "戠",
@@ -987,9 +971,9 @@
   "soundParts": {
     "parts": 127,
     "shippedKanji": 82,
-    "aKhPart": 126,
+    "aKhPart": 123,
     "kanji": 478,
-    "kanjiThatListIt": 449,
+    "kanjiThatListIt": 441,
     "list": [
       {
         "part": "方",
@@ -1505,30 +1489,30 @@
     "unique": {
       "1": 4,
       "2": 14,
-      "3": 7,
-      "4+": 16
+      "3": 6,
+      "4+": 15
     },
     "shared with WaniKani": {
       "1": 1,
       "2": 2,
       "3": 10,
-      "4+": 31
+      "4+": 30
     },
     "unique + shared with WaniKani": {
       "1": 5,
       "2": 16,
-      "3": 17,
-      "4+": 47
+      "3": 16,
+      "4+": 45
     }
   },
   "uniqueKhParts": {
-    "count": 41,
+    "count": 39,
     "histogram": {
       "0": 0,
       "1": 4,
       "2": 14,
-      "3": 7,
-      "4": 8,
+      "3": 6,
+      "4": 7,
       "5–9": 6,
       "10–19": 2,
       "20–49": 0,
@@ -1537,7 +1521,7 @@
     },
     "byUnicodeBlock": {
       "CJK Ext A": 2,
-      "CJK main block": 35,
+      "CJK main block": 33,
       "kana": 1,
       "CJK Ext B or later": 3
     },
@@ -1595,10 +1579,6 @@
         "kanji": 4
       },
       {
-        "part": "臤",
-        "kanji": 4
-      },
-      {
         "part": "龰",
         "kanji": 4
       },
@@ -1624,10 +1604,6 @@
       },
       {
         "part": "戠",
-        "kanji": 3
-      },
-      {
-        "part": "甬",
         "kanji": 3
       },
       {
@@ -1709,14 +1685,14 @@
     ]
   },
   "wanikaniOnlyPieces": {
-    "count": 14,
+    "count": 15,
     "histogramInGlyphGraphs": {
       "0": 8,
       "1": 0,
       "2": 1,
       "3": 2,
       "4": 1,
-      "5–9": 1,
+      "5–9": 2,
       "10–19": 1,
       "20–49": 0,
       "50–99": 0,
@@ -1729,6 +1705,10 @@
       },
       {
         "part": "兌",
+        "kanji": 6
+      },
+      {
+        "part": "夋",
         "kanji": 6
       },
       {
@@ -1782,13 +1762,13 @@
     ]
   },
   "sharedPieces": {
-    "count": 44,
+    "count": 43,
     "histogram": {
       "0": 0,
       "1": 1,
       "2": 2,
       "3": 10,
-      "4": 11,
+      "4": 10,
       "5–9": 15,
       "10–19": 2,
       "20–49": 3,
@@ -1829,15 +1809,15 @@
         "kanji": 8
       },
       {
+        "part": "マ",
+        "kanji": 7
+      },
+      {
         "part": "㠯",
         "kanji": 6
       },
       {
         "part": "咅",
-        "kanji": 6
-      },
-      {
-        "part": "夋",
         "kanji": 6
       },
       {
@@ -1875,10 +1855,6 @@
       {
         "part": "夌",
         "kanji": 5
-      },
-      {
-        "part": "マ",
-        "kanji": 4
       },
       {
         "part": "丩",
@@ -2101,8 +2077,8 @@
     ]
   },
   "starred": {
-    "parts": 15,
-    "kanji": 48,
+    "parts": 14,
+    "kanji": 47,
     "list": [
       {
         "part": "食*",
@@ -2153,10 +2129,6 @@
         "kanji": "我"
       },
       {
-        "part": "日*",
-        "kanji": "門"
-      },
-      {
         "part": "臣*",
         "kanji": "熙"
       },
@@ -2204,11 +2176,11 @@
   },
   "strokeOrder": {
     "orderNotProved": 0,
-    "orderByStrokeKinds": 33
+    "orderByStrokeKinds": 32
   },
   "decidedBy": {
-    "KanjiVG": 1959,
-    "override": 403,
+    "KanjiVG": 1972,
+    "override": 390,
     "KanjiVG, with small pieces": 61,
     "KanjiVG coarsest cut": 3
   }

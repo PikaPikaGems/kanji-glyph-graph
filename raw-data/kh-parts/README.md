@@ -64,7 +64,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    3. KanjiVG's coarsest cut with 2+ named parts and at most 2 single
       strokes ("KanjiVG coarsest cut").
    4. Otherwise no parts, and the build fails: every kanji has parts
-      (user, 2026-12-21), so it needs an override. 門 is `日* 日*` and 羽
+      (user, 2026-12-21), so it needs an override. 門 is `冂 二 冂 二`, as 月 is `冂 二`, and 羽
       is `㇆ 冫 ㇆ 冫` (existing parts, not a new 习).
    - A one-piece cut is never used (巳 `己`, 才 `扌`: lookalikes), nor a
      cut made only of bare strokes (`strokeChars` and the CJK Strokes
@@ -151,7 +151,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    stroke of that type, a part of the graph with the same strokes under
    another name (右's 丆 is ナ), or strokes in a row drawn the way the part
    is drawn elsewhere, or as `partDrawings` in `ours.json` says (侵*, 冫*,
-   亲, 臤: parts the graph never draws on their own). A name counts
+   亲: parts the graph never draws on their own). A name counts
    only with the part's stroke count (KanjiVG names 5 of 粛's strokes 米).
    **Every stroke is in exactly one part** (user, 2026-12-22): no two parts
    share a stroke, and none is left out. Each part also has its own number of
@@ -220,7 +220,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
   "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)
-  "singleUseParts": { "parts": { "日*": ["門", "why it is kept"] } }, // parts only one kanji lists (rule 6)
+  "singleUseParts": { "parts": { "臣*": ["熙", "why it is kept"] } }, // parts only one kanji lists (rule 6)
 }
 ```
 
@@ -251,8 +251,6 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
   察 際 擦). KanjiVG names it 月 (user, 2026-12-20).
 - `罒*` 4: 罒 (5) without its left vertical: 广's sweep is its left side.
   The deer head of 鹿 慶 薦 (and so 麓 麗) (user, 2026-12-20, #7).
-- `日*` 4: 日's strokes (㇑ ㇕ ㇐ ㇐) on a long left leg, each half of 門
-  (user, 2026-12-21; revisit in #44).
 - `良*` 6 and `艮*` 5: 良 and 艮 as drawn on the left of 朗 郎 (良 with a
   dot tail) and in 即 郷 爵 既 (艮 without its last sweep) (user,
   2026-12-21, #32).

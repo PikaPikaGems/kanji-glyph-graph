@@ -288,18 +288,17 @@ Loose strokes are harder to remember than a named part.
 | 亥 | 亠 く ノ 人 |
 | 丑 | 𠃍 丨 二 |
 
-## Kanji with a non-kanji part that only 1 kanji uses (15)
+## Kanji with a non-kanji part that only 1 kanji uses (14)
 
 A part learners meet this rarely is little help. The part in question is in brackets.
 
 ```
-心門降氏我興麗髪既骨犯乃捗侯熙
+心降氏我興麗髪既骨犯乃捗侯熙
 ```
 
 | Kanji | Parts |
 | --- | --- |
 | 心 | 丶 [㇃] 丶 丶 |
-| 門 | [日*] [日*] |
 | 降 | ⻖ 夂 [㐄] |
 | 氏 | ノ レ 一 [㇂] |
 | 我 | 手 [戈*] |
@@ -385,12 +384,12 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 朔 | [屰] 月 |
 | 爾 | 一 八 巾 [爻] [爻] |
 
-## Kanji with a starred part (48)
+## Kanji with a starred part (47)
 
 Shapes we named ourselves: are they worth learning?
 
 ```
-楽長旅然観館権門飲展飛寝率我郎祭飯勧髪即鹿既飼飾歓渋郷薦衆揺飽浸侵摂慶朗塁兆謡遥喪辰飢爵餓畏熙瑶
+楽長旅然観館権飲展飛寝率我郎祭飯勧髪即鹿既飼飾歓渋郷薦衆揺飽浸侵摂慶朗塁兆謡遥喪辰飢爵餓畏熙瑶
 ```
 
 | Kanji | Parts |
@@ -402,7 +401,6 @@ Shapes we named ourselves: are they worth learning?
 | 観 | 権* 見 |
 | 館 | 食* 官 |
 | 権 | 木 権* |
-| 門 | 日* 日* |
 | 飲 | 食* 欠 |
 | 展 | 尸 廾 一 𧘇* |
 | 飛 | 乙 冫* 升 冫* |

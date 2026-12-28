@@ -45,6 +45,7 @@ import { buildGlyphGraph, readGlyphGraphSources } from "./glyph-graph.mjs";
 import { makeWritingOrder } from "./kh-order.mjs";
 import { fitTypeI } from "./kh-type-i.mjs";
 import { namePartsInside } from "./name-parts-inside.mjs";
+import { nameByStrokes } from "./name-by-strokes.mjs";
 import { checkSingleUseParts } from "./single-use-parts.mjs";
 import { unnameSingleUseGroups } from "./unname-groups.mjs";
 
@@ -221,6 +222,12 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     partStrokes,
     names: khSources.ours.namesInside.parts,
   });
+  // Two dots are ⺀, not 冫, at every depth and in both trees.
+  const redrawn = nameByStrokes({
+    graphs: glyphGraph.graphs,
+    forms: khSources.ours.formsByStrokes["冫"],
+    part: "冫",
+  });
   problems.push(
     ...checkSingleUseParts({
       kanjiList,
@@ -244,6 +251,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   console.log(`Copies added: ${copiesAdded.join(", ")}`);
   console.log(`Type I: ${typeIOpened.length} kanji with a graph group opened`);
   console.log(`Parts named inside another kanji: ${namedInside.join(", ")}`);
+  console.log(`Parts named by how they are drawn: ${redrawn.join(", ")}`);
   console.log(
     `Groups left without a name (only one kanji has them): ${unnamedGroups.length}`
   );

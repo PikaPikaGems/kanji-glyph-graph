@@ -75,8 +75,8 @@ How many parts are used by how many kanji: the kanji whose KH parts list the par
 
 | Used by N kanji | 0 | 1 | 2 | 3 | 4 | 5–9 | 10–19 | 20–49 | 50–99 | 100+ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All KH parts | 0 | 201 | 149 | 88 | 60 | 133 | 69 | 46 | 12 | 5 |
-| KH parts: shipped kanji | 0 | 187 | 119 | 63 | 34 | 90 | 38 | 22 | 7 | 3 |
+| All KH parts | 0 | 201 | 149 | 88 | 60 | 132 | 70 | 46 | 12 | 5 |
+| KH parts: shipped kanji | 0 | 187 | 119 | 63 | 34 | 89 | 39 | 22 | 7 | 3 |
 | KH parts: radical | 0 | 3 | 10 | 6 | 6 | 14 | 25 | 21 | 5 | 2 |
 | KH parts: starred | 0 | 3 | 3 | 2 | 3 | 3 | 0 | 0 | 0 | 0 |
 | KH parts: single stroke | 0 | 3 | 1 | 1 | 0 | 5 | 2 | 0 | 0 | 0 |

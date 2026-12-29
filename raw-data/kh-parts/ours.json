@@ -497,7 +497,7 @@
     }
   },
   "splitPieces": {
-    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 兪's 巜 is く twice, because 巜 would be in only one kanji (user, 2026-12-26, #82). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14). 尤 (user, 2026-12-15): not shipped as a part, and not the same as 尢; 就 and 稽 show it as 尢 丶 (尢's 3 strokes, then the dot, written last). 粦 and 㐱 (user, 2026-12-26, #84) were parts as sound parts (#3, #70), but the app gives neither a sound hint now, and both split into parts learners know. 埶 is 坴 丸 (user, 2026-12-26, #84): 坴 is a part of 熱 勢 陸 睦. 夋 臤 甬 (user, 2026-12-26, #84) were parts as sound parts (#70), but give no sound hint now; revisit in #86. 屰 冘 咸 爻 (user, 2026-12-29): each is in only 2 kanji, gives no sound hint, and splits into parts learners know. 逆 is 䒑 屮 ⻌, 沈 is 氵 冖 儿 like 深 and 探, 感 is 戌 口 心. 戠 is no longer split (user, 2026-12-21, #70): it is the sound part of 職 識 織, which now show it whole.",
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 兪's 巜 is く twice, because 巜 would be in only one kanji (user, 2026-12-26, #82). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14). 尤 is no longer split (user, 2026-12-29): only 就 and 稽 have it, and both had 尢 with the dot. 粦 and 㐱 (user, 2026-12-26, #84) were parts as sound parts (#3, #70), but the app gives neither a sound hint now, and both split into parts learners know. 埶 is 坴 丸 (user, 2026-12-26, #84): 坴 is a part of 熱 勢 陸 睦. 夋 臤 甬 (user, 2026-12-26, #84) were parts as sound parts (#70), but give no sound hint now; revisit in #86. 屰 冘 咸 爻 (user, 2026-12-29): each is in only 2 kanji, gives no sound hint, and splits into parts learners know. 逆 is 䒑 屮 ⻌, 沈 is 氵 冖 儿 like 深 and 探, 感 is 戌 口 心. 戠 is no longer split (user, 2026-12-21, #70): it is the sound part of 職 識 織, which now show it whole.",
     "pieces": {
       "亼": ["𠆢", "一"],
       "屰": ["䒑", "屮"],
@@ -581,7 +581,6 @@
       "睿": ["卜", "冖", "一", "人", "八", "目"],
       "兪": ["入", "一", "月", "く", "く"],
       "夅": ["夂", "㐄"],
-      "尤": ["尢", "丶"],
       "粦": ["米", "舛"],
       "㐱": ["𠆢", "彡"],
       "夋": ["允", "夂"],

@@ -31,12 +31,12 @@ Hard to remember as a list. Could two of the parts be one known part?
 | 燦 | 火 卜 夕 又 米 |
 | 黎 | 禾 勹 ノ 人 氺 |
 
-## Kanji with 4 distinct parts (142)
+## Kanji with 4 distinct parts (141)
 
 The goal is 3 or fewer for most kanji.
 
 ```
-事年無楽様覧長探水愛流島備象夜護段援馬修展遊為氏師母南離藤築率印興聴深呼夢属激散遣舞鳥監挙蔵疑奥倉徴傷革壊皮塩微薄樹隠慢那漫暖徳妻渋懐豪寧潟獲鬼臣網憲帝兼誇簿棄亭卸緩唐摂尋潔穫憂膨塁垂斉穏稽悠誉壇膝凹媛鷹穀硫衰敢戚呉喪擁濁漆凸遷臼衡顎牙爵璃粛勃塀賓傲繭逓昂亮巴菫凜毅捷琉檀胤亥寅爾勁脩
+事年無楽様覧長探水愛流島備象夜護段援馬修展遊為氏師母南離藤築率印興聴深呼夢属激散遣舞鳥監挙蔵疑奥倉徴傷革壊皮塩微薄樹隠慢那漫暖徳妻渋懐豪寧潟獲鬼臣網憲帝兼誇簿棄亭卸緩唐摂尋潔穫憂膨塁垂斉穏悠誉壇膝凹媛鷹穀硫衰敢戚呉喪擁濁漆凸遷臼衡顎牙爵璃粛勃塀賓傲繭逓昂亮巴菫凜毅捷琉檀胤亥寅爾勁脩
 ```
 
 | Kanji | Parts |
@@ -135,7 +135,6 @@ The goal is 3 or fewer for most kanji.
 | 垂 | ノ 一 艹 土 |
 | 斉 | 文 ノ 二 丨 |
 | 穏 | 禾 ⺤ ヨ 心 |
-| 稽 | 禾 尢 丶 旨 |
 | 悠 | 亻 丨 攵 心 |
 | 誉 | ⺍ 一 八 言 |
 | 壇 | 土 亠 回 旦 |
@@ -347,7 +346,7 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 密 | [宓] 山 |
 | 融 | [鬲] 虫 |
 | 互 | 一 [彑] |
-| 就 | 京 [尢] 丶 |
+| 就 | 京 [尤] |
 | 暇 | 日 [叚] |
 | 郷 | [乡] 艮* ⻏ |
 | 鏡 | 金 [竟] |
@@ -361,7 +360,7 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 朗 | [良*] 月 |
 | 孤 | 子 [瓜] |
 | 沸 | 氵 [弗] |
-| 稽 | 禾 [尢] 丶 旨 |
+| 稽 | 禾 [尤] 旨 |
 | 貿 | [卯*] 貝 |
 | 凹 | [㇅] 丨 一 凵 |
 | 蜜 | [宓] 虫 |

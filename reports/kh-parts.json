@@ -1,7 +1,7 @@
 {
   "summary": {
-    "KanjiVG": 1968,
-    "override": 394,
+    "KanjiVG": 1967,
+    "override": 395,
     "KanjiVG, with small pieces": 61,
     "KanjiVG coarsest cut": 3
   },
@@ -2384,7 +2384,7 @@
     "婿": ["KanjiVG",["女","疋","月"],"kv"],
     "謄": ["KanjiVG",["朕","言"],"kv"],
     "憾": ["KanjiVG",["忄","感"],"kv"],
-    "屯": ["KanjiVG",["ノ","屮"],"kv"],
+    "屯": ["override",["ノ","凵","乚"],"ours"],
     "勅": ["KanjiVG",["束","力"],"kv"],
     "帥": ["override",["ノ","㠯","巾"],"ours"],
     "氾": ["KanjiVG",["氵","卩"],"kv"],

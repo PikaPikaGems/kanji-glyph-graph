@@ -218,12 +218,12 @@ No part with a meaning to hang a mnemonic on (fine for the simplest kanji).
 | 斤 | ノ ノ 一 丨 |
 | 巴 | 𠃍 丨 一 乚 |
 
-## Kanji with 2+ single-stroke parts (59)
+## Kanji with 2+ single-stroke parts (60)
 
 Loose strokes are harder to remember than a named part.
 
 ```
-事今年手以成長不面円介島求止比承石段馬為師母印毛五散鳥司片革牛皮虫那耳妻竹龍臣丹羊爪垂斉凹舟敢呉凸臼粛喩昂烏卯胤丞亥丑
+事今年手以成長不面円介島求止比承石段馬為師母印毛五散鳥司片革牛皮虫那耳妻竹龍臣丹羊爪垂斉凹舟敢呉凸臼粛喩屯昂烏卯胤丞亥丑
 ```
 
 | Kanji | Parts |
@@ -280,6 +280,7 @@ Loose strokes are harder to remember than a named part.
 | 臼 | ノ 丨 一 コ 一 |
 | 粛 | ヨ 米 ノ 丨 |
 | 喩 | 口 入 一 月 く く |
+| 屯 | ノ 凵 乚 |
 | 昂 | 日 ノ レ 卩 |
 | 烏 | ノ 口 一 ㇆ 灬 |
 | 卯 | ノ レ ノ 卩 |
@@ -456,7 +457,7 @@ The same radical listed as different characters (卩 in 氾, 㔾 in 犯). Learne
 | 42 | ⺌ | 当光尚鎖肖 |
 | 85 | 氵 | 法注活決海流落済満演消治温況準酒沢泊派減深激洗洋源波渡浜湯港沖江油混池清測津泣浴染液河浮薄汗汚沿漫添塗濃瀬涙浦涼渋湖漢潟湾滅滞汁浅漏滑溶湿潮漬沼浄沙簿濯漁沈滝泳潜浸渉淡潤泡溜浪潔没漂潰洞滋泥浩汰沸涯湧洪漠濡澄渓羨溝滴淳藩濁漆藻泌汎渦渇溺汽濫淑淫漸氾沃澪汐渚洲滉洸漱渥洵 |
 | 85 | 氺 | 様録求藤緑暴膝剥泰漆禄黎 |
-| 5 | 乚 | 札毛礼乳己七乱龍也孔巴巳胤 |
+| 5 | 乚 | 札毛礼乳己七乱龍也孔屯巴巳胤 |
 | 5 | 乛 | 皮慶疎 |
 
 ## Parts rare in KH parts but common inside kanji (0)

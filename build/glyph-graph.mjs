@@ -484,7 +484,7 @@ export const buildGlyphGraph = ({ kanjiList, kanjivg, paths, kh, ours }) => {
 
   // A part KanjiVG has no drawing of (丷 䒑 𠂉) takes its shape from its
   // first whole instance in any KanjiVG character, the app's kanji first,
-  // or from the kanji ours.json "shapeFrom" names for it (𠔉 from 券).
+  // or from the kanji ours.json "shapeFrom" names for it (龹 from 券).
   // Every way KanjiVG draws each part is counted too (林's left 木 ends in a
   // dot, 冖 in 帝 ends in a hook).
   const drawingCounts = new Map();

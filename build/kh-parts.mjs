@@ -28,6 +28,36 @@ import fs from "node:fs";
 import path from "node:path";
 
 /** Reads raw-data/kh-parts/ and KanjiVG's part trees. */
+const readJson = (...parts) =>
+  JSON.parse(fs.readFileSync(path.join(...parts), "utf8"));
+
+/**
+ * KanjiVG's trees with the parts it names after a character of another shape
+ * renamed (ours.json "kanjivgRenames"): 巻's top is 龹, not 𠔉.
+ */
+const renameElements = (node, renames) =>
+  Array.isArray(node)
+    ? [
+        renames[node[0]] ?? node[0],
+        node[1],
+        node[2],
+        ...node.slice(3).map((child) => renameElements(child, renames)),
+      ]
+    : node;
+
+const readKanjivg = (rawDir) => {
+  const { renames } = readJson(rawDir, "kh-parts", "ours.json").kanjivgRenames;
+  return Object.fromEntries(
+    Object.entries(readJson(rawDir, "external", "kanjivg.json")).map(
+      // A character's own drawing keeps its name.
+      ([char, node]) => [
+        char,
+        [char, ...renameElements(node, renames).slice(1)],
+      ]
+    )
+  );
+};
+
 export const readKhPartsSources = (rawDir) => ({
   aliases: JSON.parse(
     fs.readFileSync(path.join(rawDir, "kh-parts", "aliases.json"), "utf8")
@@ -38,9 +68,7 @@ export const readKhPartsSources = (rawDir) => ({
   ours: JSON.parse(
     fs.readFileSync(path.join(rawDir, "kh-parts", "ours.json"), "utf8")
   ),
-  kanjivg: JSON.parse(
-    fs.readFileSync(path.join(rawDir, "external", "kanjivg.json"), "utf8")
-  ),
+  kanjivg: readKanjivg(rawDir),
   unihanStrokes: JSON.parse(
     fs.readFileSync(
       path.join(rawDir, "external", "unihan-strokes.json"),

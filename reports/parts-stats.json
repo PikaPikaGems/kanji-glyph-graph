@@ -666,7 +666,7 @@
           "kanji": 6
         },
         {
-          "part": "𠔉",
+          "part": "龹",
           "kanji": 6
         },
         {
@@ -971,9 +971,9 @@
   "soundParts": {
     "parts": 127,
     "shippedKanji": 82,
-    "aKhPart": 123,
+    "aKhPart": 122,
     "kanji": 478,
-    "kanjiThatListIt": 441,
+    "kanjiThatListIt": 438,
     "list": [
       {
         "part": "方",
@@ -1825,7 +1825,7 @@
         "kanji": 6
       },
       {
-        "part": "𠔉",
+        "part": "龹",
         "kanji": 6
       },
       {

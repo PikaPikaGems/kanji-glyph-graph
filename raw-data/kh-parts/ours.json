@@ -295,7 +295,7 @@
     "麗": ["丽", "鹿"],
     "殻": ["士", "冗", "殳"],
     "享": ["亠", "口", "子"],
-    "拳": ["𠔉", "手"],
+    "拳": ["龹", "手"],
     "遷": ["覀", "大", "巳", "⻌"],
     "漆": ["氵", "木", "人", "氺"],
     "乃": ["ノ", "𠄎"],
@@ -450,13 +450,16 @@
     "left sweep": "㇒㇓",
     "down or dot": "㇑㇚㇔㇏㇝"
   },
+  "kanjivgRenames": {
+    "why": "Parts KanjiVG names after a character of another shape. The top of 券 巻 圏 藤 is 龹 (two short dots pointing in, 丷), not 𠔉 (a wide 八 on top); KanjiVG itself calls the same shape 龹 in 騰, and marks 𠔉 a variant in 券 巻 (user, 2026-12-29).",
+    "renames": { "𠔉": "龹" }
+  },
   "displayAs": {
     "乂": "メ",
     "㐅": "メ",
     "𠂊": "ク",
     "⺈": "ク",
     "𠂇": "ナ",
-    "龹": "𠔉",
     "卄": "艹",
     "𠃌": "㇆",
     "⺦": "丬",
@@ -521,7 +524,7 @@
       "尓": ["𠂉", "小"],
       "夸": ["大", "二", "㇉"],
       "彭": ["十", "豆", "彡"],
-      "駦": ["𠔉", "馬"],
+      "駦": ["龹", "馬"],
       "亚": ["一", "业"],
       "忝": ["夭", "⺗"],
       "愈": ["俞", "心"],
@@ -536,8 +539,8 @@
       "尗": ["上", "小"],
       "孛": ["十", "冖", "子"],
       "夾": ["大", "人"],
-      "劵": ["𠔉", "力"],
-      "滕": ["月", "𠔉", "氺"],
+      "劵": ["龹", "力"],
+      "滕": ["月", "龹", "氺"],
       "刖": ["月", "刂"],
       "叧": ["口", "刀"],
       "罙": ["冖", "儿", "木"],
@@ -680,7 +683,7 @@
   },
   "khRareParts": {
     "why": "KH parts are what learners make mnemonics from, so they stay few and familiar. A rare piece (CJK Extension B or later) of 2+ strokes is a KH part only if it is listed here: ones learners also meet as parts elsewhere. Single strokes are always allowed (named by their stroke names). 𠦝 is the sound part of 朝 乾 幹 韓, which the card shows anyway. 𠂢 (right of 派 脈, user, 2026-12-14) is in the app's font. 𧘇 as 𧘇* (𧘇 without its left sweep, the bottom of 長 辰 畏 展 喪, user, 2026-12-15), and whole in 表 衣 衰 衷 (user, 2026-12-21). 𢦏 in 裁 載 栽 哉 戴 繊 and 𦥑 in 興 (user, 2026-12-21). A kanji that needs another rare piece shows no parts. The graph does not use this list.",
-    "chars": "𠂉𦰩𠔉𠦝𠆢𠂢𧘇𢦏𦥑"
+    "chars": "𠂉𦰩𠦝𠆢𠂢𧘇𢦏𦥑"
   },
   "singleUseParts": {
   "why": "A part that is not a shipped kanji must be a KH part of 2 or more kanji: a piece is one more thing to learn, so it must be reused (user, 2026-12-21, #48). These are kept for now, each with its one kanji and the reason (user, 2026-12-25; PikaPikaGems/kanji-heatmap#535 tracks revisiting them). The build fails on any other, and on an entry that no longer holds.",

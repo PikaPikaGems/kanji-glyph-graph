@@ -95,9 +95,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      訊; issue #33, user, 2026-12-20).
    - `displayAs`: a shape with no meaning of its own shows as the kana it
      looks like (乂 → メ, 𠂊 → ク, 𠂇 → ナ). Learners already know kana.
-     It also holds the user's same-shape calls: 龹 → 𠔉 (券 巻 拳 騰 勝 藤
-     share these strokes, and 𠔉 is what they look like in Japanese fonts),
-     卄 → 艹 (垂), 𠃌 → ㇆ (幻: the same stroke as in 鳥 馬), ⺦ → 丬 (寝:
+     It also holds the user's same-shape calls: 卄 → 艹 (垂), 𠃌 → ㇆ (幻: the same stroke as in 鳥 馬), ⺦ → 丬 (寝:
      the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't), 丿 → ノ
      and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A radical form of a kanji learners
      know shows as that kanji: 釒 → 金 (銭), 飠 and 𩙿 → 食 (餌 餅)
@@ -113,7 +111,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
 6. **Parts learners know.** KH parts are what learners make mnemonics
    from, so they stay few and familiar: parts in the main CJK block, kana,
    single strokes (named by their stroke names: ㇆ "hooked corner"), and
-   the rare pieces of 2+ strokes in `khRareParts` (𠂉 𦰩 𠔉 𠆢, 𠦝: 朝's
+   the rare pieces of 2+ strokes in `khRareParts` (𠂉 𦰩 𠆢, 𠦝: 朝's
    sound part, 𠂢: the right of 派 脈, shown anyway, and 𧘇 only as
    `𧘇*`, below). A kanji whose
    parts include another rare piece (𢦏 in 哉) is decided again
@@ -186,9 +184,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      (`build/name-parts-inside.mjs`; user, 2026-12-26, #84).
 10. **A bigger group stays, but only a reused one is named** (user,
     2026-12-25). A group only one kanji has keeps its place in both trees
-    without a name: 騰 is 月, then a group → 𠔉 馬, not 駦. It keeps its name
-    if it is a kanji the app ships, a KH part of any kanji (龹 in 騰's
-    Type II is its part 𠔉), or in 2 or more kanji (昜 in 場 湯).
+    without a name: 騰 is 月, then a group → 龹 馬, not 駦. It keeps its name
+    if it is a kanji the app ships, a KH part of any kanji (龹 in 騰), or in 2 or more kanji (昜 in 場 湯).
     `build/unname-groups.mjs` does it last. The report lists the names taken
     off in `unnamedGroups`.
 
@@ -200,6 +197,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "strokeChars": { "㇗": "𠃊", "㇙": "レ" }, // KanjiVG stroke type → the character shown
   "sameStrokes": { "㇏": "㇔" }, // stroke types the repeat check reads as one
   "strokeKinds": { "horizontal": "㇐㇀" }, // stroke kinds for the order check; the rest are "turning"
+  "kanjivgRenames": { "renames": { "𠔉": "龹" } }, // parts KanjiVG names after another shape, renamed as its trees are read
   "displayAs": { "乂": "メ" }, // shown as this
   "formsByStrokes": { "冫": { "㇔㇀": "冫", "㇔㇔": "⺀", "apart": "丶" } },
   "formsInKanji": { "forms": { "人": { "𠆢": "金食会…" } } }, // rule 7
@@ -219,7 +217,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "namesInside": { "parts": ["夕*"] }, // parts also named where their kanji is inside another (rule 9)
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
-  "khRareParts": { "chars": "𠂉𦰩𠔉𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)
+  "khRareParts": { "chars": "𠂉𦰩𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)
   "singleUseParts": { "parts": { "臣*": ["熙", "why it is kept"] } }, // parts only one kanji lists (rule 6)
 }
 ```

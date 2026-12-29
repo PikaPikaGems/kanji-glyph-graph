@@ -31,7 +31,8 @@
     "亲": 9,
     "揺*": 9,
     "食*": 8,
-    "長*": 7
+    "長*": 7,
+    "卯*": 5
   },
   "strokeChars": {
     "㇐": "一",
@@ -51,6 +52,10 @@
     "㇞": "㇉"
   },
   "overrides": {
+    "之": ["丶", "フ", "㇏"],
+    "疎": ["乛", "止", "束"],
+    "留": ["卯*", "田"],
+    "貿": ["卯*", "貝"],
     "楽": ["白", "冫", "冫*", "木"],
     "車": ["一", "日", "十"],
     "粛": ["⺕", "米", "丿", "丨"],
@@ -76,7 +81,7 @@
     "旅": ["方", "𠂉", "𠂢*"],
     "歳": ["止", "戌", "小"],
     "繭": ["艹", "巾", "糸", "虫"],
-    "爾": ["一", "八", "巾", "爻", "爻"],
+    "爾": ["一", "八", "巾", "乂", "乂", "乂", "乂"],
     "兼": ["䒑", "⺕", "丨", "丨", "八"],
     "果": ["日", "木"],
     "重": ["千", "日", "二"],
@@ -309,7 +314,7 @@
     "衷": ["十", "口", "𧘇"],
     "皐": ["白", "二", "二", "十"],
     "雛": ["勹", "屮", "隹"],
-    "爽": ["大", "爻", "爻"],
+    "爽": ["大", "乂", "乂", "乂", "乂"],
     "卯": ["ノ", "レ", "ノ", "卩"],
     "哉": ["𢦏", "口"],
     "爵": ["⺤", "罒", "艮*", "寸"],
@@ -492,9 +497,13 @@
     }
   },
   "splitPieces": {
-    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 兪's 巜 is く twice, because 巜 would be in only one kanji (user, 2026-12-26, #82). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14). 尤 (user, 2026-12-15): not shipped as a part, and not the same as 尢; 就 and 稽 show it as 尢 丶 (尢's 3 strokes, then the dot, written last). 粦 and 㐱 (user, 2026-12-26, #84) were parts as sound parts (#3, #70), but the app gives neither a sound hint now, and both split into parts learners know. 埶 is 坴 丸 (user, 2026-12-26, #84): 坴 is a part of 熱 勢 陸 睦. 夋 臤 甬 (user, 2026-12-26, #84) were parts as sound parts (#70), but give no sound hint now; revisit in #86. 戠 is no longer split (user, 2026-12-21, #70): it is the sound part of 職 識 織, which now show it whole.",
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 兪's 巜 is く twice, because 巜 would be in only one kanji (user, 2026-12-26, #82). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14). 尤 (user, 2026-12-15): not shipped as a part, and not the same as 尢; 就 and 稽 show it as 尢 丶 (尢's 3 strokes, then the dot, written last). 粦 and 㐱 (user, 2026-12-26, #84) were parts as sound parts (#3, #70), but the app gives neither a sound hint now, and both split into parts learners know. 埶 is 坴 丸 (user, 2026-12-26, #84): 坴 is a part of 熱 勢 陸 睦. 夋 臤 甬 (user, 2026-12-26, #84) were parts as sound parts (#70), but give no sound hint now; revisit in #86. 屰 冘 咸 爻 (user, 2026-12-29): each is in only 2 kanji, gives no sound hint, and splits into parts learners know. 逆 is 䒑 屮 ⻌, 沈 is 氵 冖 儿 like 深 and 探, 感 is 戌 口 心. 戠 is no longer split (user, 2026-12-21, #70): it is the sound part of 職 識 織, which now show it whole.",
     "pieces": {
       "亼": ["𠆢", "一"],
+      "屰": ["䒑", "屮"],
+      "冘": ["冖", "儿"],
+      "咸": ["戌", "口"],
+      "爻": ["乂", "乂"],
       "关": ["丷", "天"],
       "卆": ["九", "十"],
       "戊": ["丿", "戈"],
@@ -591,13 +600,14 @@
     "僅": "堇 is drawn in 11 strokes here (廿 on top), 10 in 勤 謹: kept as 堇, its sound part (user, 2026-12-21)"
   },
   "partDrawings": {
-    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 揺* is the right side of 揺 謡 瑶, read よう (user, 2026-12-22). 食* is the left side of 館 飲 飯 飼 飾 飽 飢 餓 (user, 2026-12-22). 長* is the top left of 髪 (user, 2026-12-26, #82). 井 is written 一 丨 丨 一 in 寒 塞, not 一 一 丿 丨: they show 井 一, not 十 土, which cuts 井 down the middle (user, 2026-12-26, #73).",
+    "why": "How a part with no drawing of its own is written, as KanjiVG stroke types in writing order, so the writing-order search (build/kh-order.mjs) can find its strokes and Type I can show it (user, 2026-12-21, #70 #71). 冫* is a left sweep then a drop, stacked (楽 率 渋 摂 塁 兆 飛). 侵* is the right side of 侵 浸 寝. 亲 is the left side of 新 親. 揺* is the right side of 揺 謡 瑶, read よう (user, 2026-12-22). 食* is the left side of 館 飲 飯 飼 飾 飽 飢 餓 (user, 2026-12-22). 長* is the top left of 髪 (user, 2026-12-26, #82). 卯* is the top of 留 貿 (user, 2026-12-29). 井 is written 一 丨 丨 一 in 寒 塞, not 一 一 丿 丨: they show 井 一, not 十 土, which cuts 井 down the middle (user, 2026-12-26, #73).",
     "parts": {
       "冫*": ["㇒㇔"],
       "侵*": ["㇕㇐㇐㇔㇖㇇㇏"],
       "揺*": ["㇒㇔㇔㇒㇐㇐㇑㇄㇑"],
       "食*": ["㇒㇔㇑㇕㇐㇐㇙㇔"],
       "長*": ["㇑㇐㇐㇐㇐㇜㇔"],
+      "卯*": ["㇒㇙㇔㇆㇒"],
       "亲": ["㇑㇐㇔㇒㇐㇐㇑㇒㇔"],
       "㠯": ["㇑㇕㇐㇕㇐"],
       "𦰩": ["㇐㇑㇑㇑㇕㇐㇐㇐㇒㇔", "㇐㇑㇑㇑㇕㇐㇐㇐㇒㇏"],

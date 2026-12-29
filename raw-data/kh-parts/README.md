@@ -254,6 +254,9 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
   2026-12-21, #32).
 - `長*` 7: 長 (8) as drawn at the top left of 髪, with a shorter bottom (user,
   2026-12-26, #82).
+- `卯*` 5: 卯 as drawn at the top of 留 貿: its right side is 刀, not 卩, and
+  its left side ends in a dot (user, 2026-12-29). It has 卯's 5 strokes, in
+  other shapes.
 - `𠂢*` 4: 亻 then ノ ㇏, the bottom right of 旅 and the bottom of 衆
   (with two short ノ inside it). It is 𠂢 (派 脈) without its first two
   strokes, 厂. It was named `𧘇**` before, but 𧘇 has a hook where this shape

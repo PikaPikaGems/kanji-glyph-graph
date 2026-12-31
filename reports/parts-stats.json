@@ -6,8 +6,8 @@
   ],
   "partsPerKanji": {
     "1": 16,
-    "2": 1770,
-    "3": 481,
+    "2": 1771,
+    "3": 480,
     "4": 141,
     "5": 14,
     "6": 1,
@@ -16,8 +16,8 @@
   },
   "allKanjiByPartCount": {
     "1": 16,
-    "2": 1770,
-    "3": 481,
+    "2": 1771,
+    "3": 480,
     "4": 141,
     "5+": 18
   },
@@ -121,7 +121,7 @@
   "partsToLearn": {
     "traditional radicals": {
       "parts": 90,
-      "kanji": 1395,
+      "kanji": 1394,
       "usedBy1": 3,
       "usedBy2": 6,
       "list": [
@@ -147,7 +147,7 @@
         },
         {
           "part": "丨",
-          "kanji": 61
+          "kanji": 60
         },
         {
           "part": "⻌",
@@ -159,7 +159,7 @@
         },
         {
           "part": "亠",
-          "kanji": 39
+          "kanji": 38
         },
         {
           "part": "冖",
@@ -174,12 +174,12 @@
           "kanji": 37
         },
         {
-          "part": "忄",
+          "part": "丶",
           "kanji": 35
         },
         {
-          "part": "丶",
-          "kanji": 34
+          "part": "忄",
+          "kanji": 35
         },
         {
           "part": "攵",
@@ -1970,13 +1970,13 @@
       },
       {
         "part": "丨",
-        "kanji": 61,
-        "usedBy": "中用年長在山面引円介川口工非象申半止十由存声段馬修印五散里革牛皮候旧耳妻竹甲臣也兼亜皿唐羊爪斉悠凹舟敢巾瓦凸臼粛弔斤巴丑脩"
+        "kanji": 60,
+        "usedBy": "中用年長在山面引円介川口工非象申半止十由存声段馬修印五散革牛皮候旧耳妻竹甲臣也兼亜皿唐羊爪斉悠凹舟敢巾瓦凸臼粛弔斤巴丑脩"
       },
       {
         "part": "丶",
-        "kanji": 34,
-        "usedBy": "方以心良主術求太為犬玉丸夕州永虫述令之卵氷丹鬱寸丼凡刃箸賭眉瓦斥甫勺"
+        "kanji": 35,
+        "usedBy": "方言以心良主術求太為犬玉丸夕州永虫述令之卵氷丹鬱寸丼凡刃箸賭眉瓦斥甫勺"
       },
       {
         "part": "㇆",
@@ -2140,9 +2140,8 @@
   },
   "kangxi": {
     "radicals": 214,
-    "aKhPart": 194,
+    "aKhPart": 195,
     "notAKhPart": [
-      "匸",
       "夊",
       "尢",
       "曰",
@@ -2166,12 +2165,12 @@
   },
   "strokeOrder": {
     "orderNotProved": 0,
-    "orderByStrokeKinds": 33
+    "orderByStrokeKinds": 32
   },
   "decidedBy": {
-    "KanjiVG": 1967,
-    "override": 395,
-    "KanjiVG, with small pieces": 61,
-    "KanjiVG coarsest cut": 3
+    "KanjiVG": 2082,
+    "override": 246,
+    "KanjiVG, with small pieces": 88,
+    "KanjiVG coarsest cut": 10
   }
 }

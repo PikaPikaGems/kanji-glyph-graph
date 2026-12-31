@@ -34,7 +34,7 @@
  * A part written around another is one wrap in version A (東: 木 around 日)
  * and its pieces in version B. KanjiVG marks the pieces; when one piece is
  * drawn inside a sibling group, only the groups ours.json "nestedWraps"
- * lists join them (重: 千 around 日, then 二; version B 丿 一 里).
+ * lists join them (重: 千 around 日, then 二; version B 丿 一 日 丨 二, once build/merge-inside.mjs opens 里).
  */
 
 import fs from "node:fs";

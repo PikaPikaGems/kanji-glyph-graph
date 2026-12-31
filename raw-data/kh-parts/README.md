@@ -98,8 +98,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      It also holds the user's same-shape calls: 卄 → 艹 (垂), 𠃌 → ㇆ (幻: the same stroke as in 鳥 馬), ⺦ → 丬 (寝:
      the same shape as in 状 将; 丬 is in the app's font, ⺦ isn't), 丿 → ノ
      and ⺕ → ヨ (粛 `ヨ 米 ノ 丨`, user, 2026-12-14). A radical form of a kanji learners
-     know shows as that kanji: 釒 → 金 (銭), 飠 and 𩙿 → 食 (餌 餅)
-     (user, 2026-12-20, #27); written with 8 strokes, not 9, it is 食* (飲 館
+     know shows as that kanji: 釒 → 金 (銭), 飠 𩙿 ⻞ → 食 (餌 餅)
+     (user, 2026-12-20, #27); written with 8 strokes, not 9, it is 食\* (飲 館
      飯 …; `formsInKanji`; user, 2026-12-22). Other radical forms (氵 扌 忄) stay. A part shown as kana
      keeps the strokes of the character it stands for.
    - A `*` after a character is that character drawn with a stroke more
@@ -139,9 +139,14 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      side by side is 丷 (立 半 米 平 幸 商 南 帝 益 金 釜). A stroke is
      loose when no element KanjiVG names around it is one of the kanji's
      other parts. A left sweep then a drop is not paired here: stacked
-     (楽 率 塁 渋 摂 兆 飛) it is the part 冫* "flipped 冫", given by
-     overrides (user, 2026-12-21, #71); far apart (亦 赤) it stays two
-     strokes.
+     (楽 率 塁 渋 摂 兆 飛) it is the part 冫\* "flipped 冫" (user,
+     2026-12-21, #71; `joinParts`); far apart (亦 赤) it is not.
+   - `joinParts`: neighbours in the list that show as the part they make
+     together, in every kanji where they meet: 一 一 一 is 三 (言 `丶 三 口`),
+     日 丨 一 一 is 日 土 (里), 一 一 is 二, 尸 口 辛 is 辟 (user, 2026-12-31). The runs apply in the
+     order written. It doesn't apply to an override, so an override keeps
+     an exception (立 `亠 丷 一`, 堅 `臣 又 土`). Use a run, not an override
+     per kanji, when 2 or more kanji need the same fix.
 8. **Writing order, proved on the glyph graph** (user, 2026-12-14). Parts
    show in the order they are first written (週 `周 ⻌`, 米 `丷 木`). The
    graph has every stroke's number, so `build/kh-order.mjs` finds each
@@ -154,7 +159,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    **Every stroke is in exactly one part** (user, 2026-12-22): no two parts
    share a stroke, and none is left out. Each part also has its own number of
    strokes (傍 can't have a 4-stroke 立), except in `overrideStrokeExceptions` (食 with
-   8 strokes, on the left of 飲, is its own part 食*). The build
+   8 strokes, on the left of 飲, is its own part 食\*). The build
    checks every kanji, not only the overrides, and fails otherwise. Where the search can't find a part, `partStrokes` in
    `ours.json` says which strokes it has: a part written around another one
    (衣 around 里 in 裏), or drawn another way (手 in 我). Overrides are written in this
@@ -169,7 +174,10 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    can't show its parts. Fix the parts, or add `partDrawings` or
    `partStrokes`.
    `build/kh-type-i.mjs` fits each kanji's Type I tree to the part strokes
-   that rule 8 finds. Type II stays as the graph builds it, in stroke order.
+   that rule 8 finds. Type II is strictly in stroke order: a group's strokes
+   are written in a row (user, 2026-12-31). `fitTypeII` gives it every part
+   written in a row; a part written around another stays split there (重 is
+   `千 日 二` in Type I, `丿 一 日 丨 二` in Type II).
    - Every part of 2+ strokes becomes a node, named as KH parts names it
      (合's 人 becomes 𠆢).
    - A bigger group of the graph stays above it (場: 土, then 昜 → 旦 勿).
@@ -177,11 +185,19 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      and a group the part cuts across is opened (様's 羊 gives way to
      丷 三).
      The report lists:
-   - `typeIOpenedGroups`: a group of the graph was opened. Worth a look.
+   - `typeIOpenedGroups` and `typeIIOpenedGroups`: a group of the graph was opened. Worth a look.
      The tree is fitted to the kanji's own parts only, so a kanji inside it
      shows the names KanjiVG gives. The parts in `namesInside` (`夕*`) keep
      their name there too, and in Type II: 燃's 然 has `夕*`, not `月`
      (`build/name-parts-inside.mjs`; user, 2026-12-26, #84).
+     So do the loose strokes of the kanji in `mergeInside` (言 里 重), in both trees:
+     記's 言 is `丶 三 口` like 言 itself, and 理's 里 is `日 土`
+     (`build/merge-inside.mjs`; a merged part is written in a row, so it
+     belongs in Type II too; user, 2026-12-31). In Type II, a group that
+     borrows a stroke from a part written around it is opened: 重 is
+     `丿 一 日 丨 二`, not `丿 一 里`, whose vertical is 千's.
+   - A group of two lines that the graph left without a name is 二 (金 残 職),
+     at every depth and in both trees (`unnamedGroupForms`; user, 2026-12-31).
 10. **A bigger group stays, but only a reused one is named** (user,
     2026-12-25). A group only one kanji has keeps its place in both trees
     without a name: 騰 is 月, then a group → 龹 馬, not 駦. It keeps its name
@@ -203,6 +219,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "formsInKanji": { "forms": { "人": { "𠆢": "金食会…" } } }, // rule 7
   "splitPieces": { "pieces": { "亼": ["𠆢", "一"] } }, // rule 7
   "strokePairs": { "pairs": { "㇔㇒": "丷" } }, // rule 7
+  "joinParts": { "runs": [["尸 口 辛", "辟"]] }, // rule 7
   "overrides": { "果": ["日", "木"] }, // the parts to show
   "overrideStrokeExceptions": { "巨": "its 匚 is written in 3 strokes" },
   "partDrawings": { "parts": { "冫*": ["㇒㇔"] } }, // stroke types of a part the graph never draws (rule 8)
@@ -214,6 +231,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
       ],
     },
   }, // each part's strokes, where the search can't find them (rule 8)
+  "unnamedGroupForms": { "forms": { "㇐㇐": "二" } }, // names for groups the graph left without one (rule 9)
+  "mergeInside": { "kanji": "言里重" }, // kanji whose loose strokes merge inside others too (rule 9)
   "namesInside": { "parts": ["夕*"] }, // parts also named where their kanji is inside another (rule 9)
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)

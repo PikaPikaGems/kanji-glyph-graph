@@ -23,8 +23,8 @@
  *   t  the kanji's stroke types in stroke order, one character per stroke
  *   a  Type I: a part may wrap around other parts (国 = 囗 + 玉), fitted
  *      to the KH parts (build/kh-type-i.mjs)
- *   b  Type II: only strokes written in a row (国 = 冂 + 玉 + 一), as the
- *      graph builds it; left out when it is the same as a
+ *   b  Type II: only strokes written in a row (国 = 冂 + 玉 + 一), with the
+ *      KH parts written that way; left out when it is the same as a
  *
  * A part is [character, wraps, kids]: character 0 when the part has no name
  * (also a group only one kanji has: build/unname-groups.mjs),
@@ -41,9 +41,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildKhParts, readKhPartsSources } from "./kh-parts.mjs";
 import { renderKhPartsReview } from "./kh-parts-review.mjs";
+import { mergeInside } from "./merge-inside.mjs";
 import { buildGlyphGraph, readGlyphGraphSources } from "./glyph-graph.mjs";
 import { makeWritingOrder } from "./kh-order.mjs";
-import { fitTypeI } from "./kh-type-i.mjs";
+import { fitTypeI, fitTypeII } from "./kh-type-i.mjs";
 import { namePartsInside } from "./name-parts-inside.mjs";
 import { nameByStrokes } from "./name-by-strokes.mjs";
 import { checkSingleUseParts } from "./single-use-parts.mjs";
@@ -159,6 +160,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const asWritten = new Set([...(khSources.ours.overrideOrder?.kanji ?? "")]);
   // Type I fitted to the KH parts (build/kh-type-i.mjs).
   const typeIOpened = [];
+  const typeIIOpened = [];
   const copiesAdded = [];
   const partStrokes = {};
   for (const [kanji, entry] of Object.entries(khParts.report.kanji)) {
@@ -195,9 +197,16 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
       graph.a,
       found.parts.map((part, i) => [part, found.strokes[i]])
     );
-    // Type II keeps the graph as built: in stroke order.
+    // Type II starts from the graph as built, then takes the KH parts that
+    // are written in a row.
     graph.b ??= before;
     if (fitted.opened) typeIOpened.push(kanji);
+    const fittedII = fitTypeII(
+      graph.b,
+      found.parts.map((part, i) => [part, found.strokes[i]]),
+      graph.a
+    );
+    if (fittedII.opened) typeIIOpened.push(kanji);
   }
   // Every kanji, not only the overrides: each stroke is in exactly one part,
   // and Type I shows every part (not strictly: a bigger group may be above).
@@ -215,6 +224,13 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const partsOfKanji = Object.fromEntries(
     Object.entries(khParts.report.kanji).map(([k, { parts }]) => [k, parts])
   );
+  // 言 is 丶 三 口 where it is inside another kanji (記) too, in both trees.
+  const mergedInside = mergeInside({
+    graphs: glyphGraph.graphs,
+    khParts: partsOfKanji,
+    partStrokes,
+    names: [...khSources.ours.mergeInside.kanji],
+  });
   // 然's 夕* is also 夕* where 然 is inside another kanji (燃), and in Type II.
   const namedInside = namePartsInside({
     graphs: glyphGraph.graphs,
@@ -227,6 +243,12 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     graphs: glyphGraph.graphs,
     forms: khSources.ours.formsByStrokes["冫"],
     part: "冫",
+  });
+  // Two lines in a group with no name are 二 (金 職).
+  const namedByStrokes = nameByStrokes({
+    graphs: glyphGraph.graphs,
+    forms: khSources.ours.unnamedGroupForms.forms,
+    part: null,
   });
   problems.push(
     ...checkSingleUseParts({
@@ -246,12 +268,19 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     orderNotProved: notProved,
     orderByStrokeKinds: byStrokeKinds,
     typeIOpenedGroups: typeIOpened,
+    typeIIOpenedGroups: typeIIOpened,
     unnamedGroups,
   });
   console.log(`Copies added: ${copiesAdded.join(", ")}`);
   console.log(`Type I: ${typeIOpened.length} kanji with a graph group opened`);
+  console.log(
+    `Merged wherever they are drawn: ${Object.entries(mergedInside)
+      .map(([name, list]) => `${name} ${list.length}`)
+      .join(", ")}`
+  );
   console.log(`Parts named inside another kanji: ${namedInside.join(", ")}`);
   console.log(`Parts named by how they are drawn: ${redrawn.join(", ")}`);
+  console.log(`Groups given a name: ${namedByStrokes.join(", ")}`);
   console.log(
     `Groups left without a name (only one kanji has them): ${unnamedGroups.length}`
   );

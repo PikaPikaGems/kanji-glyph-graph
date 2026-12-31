@@ -174,8 +174,10 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    can't show its parts. Fix the parts, or add `partDrawings` or
    `partStrokes`.
    `build/kh-type-i.mjs` fits each kanji's Type I tree to the part strokes
-   that rule 8 finds. Type II stays as the graph builds it, in stroke order,
-   except for the kanji in `mergeInside` (below).
+   that rule 8 finds. Type II is strictly in stroke order: a group's strokes
+   are written in a row (user, 2026-12-31). `fitTypeII` gives it every part
+   written in a row; a part written around another stays split there (重 is
+   `千 日 二` in Type I, `丿 一 日 丨 二` in Type II).
    - Every part of 2+ strokes becomes a node, named as KH parts names it
      (合's 人 becomes 𠆢).
    - A bigger group of the graph stays above it (場: 土, then 昜 → 旦 勿).
@@ -183,7 +185,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      and a group the part cuts across is opened (様's 羊 gives way to
      丷 三).
      The report lists:
-   - `typeIOpenedGroups`: a group of the graph was opened. Worth a look.
+   - `typeIOpenedGroups` and `typeIIOpenedGroups`: a group of the graph was opened. Worth a look.
      The tree is fitted to the kanji's own parts only, so a kanji inside it
      shows the names KanjiVG gives. The parts in `namesInside` (`夕*`) keep
      their name there too, and in Type II: 燃's 然 has `夕*`, not `月`

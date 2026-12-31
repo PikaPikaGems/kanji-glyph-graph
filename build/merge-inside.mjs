@@ -6,31 +6,10 @@
  * 己). This fits each group named after a kanji in ours.json's `mergeInside`
  * to that kanji's parts, the same way, in both trees. Type II only has groups
  * whose strokes are written in a row, so there only such parts are merged
- * (三 is strokes 2-4 of 言); the kanji's own Type II is fitted too. A group
- * there that borrows a stroke from a part written around it is opened: 重 is
- * 千 日 二, so its 里, which has 千's vertical, becomes 日 丨 二.
+ * (三 is strokes 2-4 of 言); the kanji's own Type II is fitted too.
  */
 
-import { fitTypeI } from "./kh-type-i.mjs";
-
-const inARow = (strokes) =>
-  strokes.every((s, i) => i === 0 || s === strokes[i - 1] + 1);
-
-/** Opens the groups under `node` that have only some of a split part's strokes. */
-const openBorrowing = (node, splitParts) => {
-  const borrows = (kid) =>
-    kid.k != null &&
-    splitParts.some(
-      (part) =>
-        part.some((s) => kid.s.includes(s)) &&
-        !part.every((s) => kid.s.includes(s)) &&
-        !kid.s.every((s) => part.includes(s))
-    );
-  for (let i = 0; i < node.k.length; ) {
-    if (borrows(node.k[i])) node.k.splice(i, 1, ...node.k[i].k);
-    else i += 1;
-  }
-};
+import { fitTypeI, fitTypeII } from "./kh-type-i.mjs";
 
 /**
  * @param {Record<string, { a: object, b?: object }>} graphs  each kanji's
@@ -54,17 +33,8 @@ export const mergeInside = ({ graphs, khParts, partStrokes, names }) => {
             part,
             own[i].map((stroke) => strokes[stroke]),
           ]);
-          if (onlyInARow) {
-            const split = parts.filter(([, here]) => !inARow(here));
-            openBorrowing(
-              node,
-              split.map(([, here]) => here)
-            );
-          }
-          fitTypeI(
-            node,
-            parts.filter(([, here]) => !onlyInARow || inARow(here))
-          );
+          if (onlyInARow) fitTypeII(node, parts, a);
+          else fitTypeI(node, parts);
           merged[name].add(kanji);
         }
       }

@@ -13,7 +13,7 @@
  * The strokes of each part come from build/kh-order.mjs: every stroke is in
  * exactly one part.
  *
- * Type II is not changed: it stays in stroke order.
+ * fitTypeII does the same for Type II, as far as the stroke order allows.
  */
 
 const isSubset = (small, big) => small.every((s) => big.has(s));
@@ -66,4 +66,62 @@ export const fitTypeI = (tree, parts) => {
   };
   fitting.forEach(([name, strokes]) => fit(tree, strokes, name));
   return result;
+};
+
+/** The parts of a Type I tree written around another: their strokes aren't in a row. */
+const wrapsIn = (node) => {
+  if (node.k == null) return [];
+  const strokes = [...node.s].sort((x, y) => x - y);
+  const inner = node.k.flatMap(wrapsIn);
+  return node.n == null || consecutive(strokes) ? inner : [strokes, ...inner];
+};
+
+/**
+ * Opens the groups under `node`, at every depth, that borrow a stroke from a
+ * wrap: they have some of its strokes, not all, and others besides. A group
+ * of two strokes stays: 二 in 年 is just two lines.
+ */
+const openBorrowing = (node, wraps) => {
+  if (node.k == null) return false;
+  let opened = false;
+  const borrows = (kid) =>
+    kid.k != null &&
+    kid.s.length > 2 &&
+    wraps.some(
+      (wrap) =>
+        wrap.some((s) => kid.s.includes(s)) &&
+        !wrap.every((s) => kid.s.includes(s)) &&
+        !kid.s.every((s) => wrap.includes(s))
+    );
+  for (let i = 0; i < node.k.length; ) {
+    if (borrows(node.k[i])) {
+      node.k.splice(i, 1, ...node.k[i].k);
+      opened = true;
+    } else {
+      opened = openBorrowing(node.k[i], wraps) || opened;
+      i += 1;
+    }
+  }
+  return opened;
+};
+
+/**
+ * The same for Type II, which is strictly in stroke order: a group's strokes
+ * are written in a row (user, 2026-12-31). So only the parts written in a row
+ * become nodes; a part written around another stays split (重's 千 is
+ * ノ 一 … 丨), and a group that borrows one of its strokes is opened (重's 里,
+ * with 千's vertical).
+ *
+ * @param {object} tree  a Type II tree (changed)
+ * @param {[string, number[]][]} parts  as for fitTypeI
+ * @param {object} typeI  the same kanji's Type I tree, already fitted
+ * @returns {{ opened: boolean }}
+ */
+export const fitTypeII = (tree, parts, typeI) => {
+  const inARow = parts
+    .map(([name, strokes]) => [name, [...strokes].sort((x, y) => x - y)])
+    .filter(([, strokes]) => consecutive(strokes));
+  const borrowed = openBorrowing(tree, wrapsIn(typeI));
+  const { opened } = fitTypeI(tree, inARow);
+  return { opened: borrowed || opened };
 };

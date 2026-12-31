@@ -52,7 +52,6 @@
     "㇞": "㇉"
   },
   "overrides": {
-    "里": ["日", "土"],
     "立": ["亠", "丷", "一"],
     "堅": ["臣", "又", "土"],
     "之": ["丶", "フ", "㇏"],
@@ -451,9 +450,10 @@
     "pairs": { "㇔㇒": "丷" }
   },
   "joinParts": {
-    "why": "Neighbours in the picked list that show as the part they make together, wherever they meet (user, 2026-12-31): each replaces the same fix written out per kanji in overrides. The runs apply in this order, so 一 一 一 is 三 before 一 一 is 二, and 亅 ノ 丶 is 小 (赤 亦) before ノ 丶 is 冫*. 一 一 一 gives 言 丶 三 口 (user, 2026-12-31; it was 亠 二 口). A run must hold for every kanji it meets: an override keeps the exceptions (立 is 亠 丷 一, 堅 is 臣 又 土). Tried and left out: 一 ノ is not always ナ (石), and 冂 口 is not always 冋 (向).",
+    "why": "Neighbours in the picked list that show as the part they make together, wherever they meet (user, 2026-12-31): each replaces the same fix written out per kanji in overrides. The runs apply in this order, so 一 一 一 is 三 before 一 一 is 二, and 亅 ノ 丶 is 小 (赤 亦) before ノ 丶 is 冫*. 一 一 一 gives 言 丶 三 口 (user, 2026-12-31; it was 亠 二 口), and 日 丨 一 一 gives 里 日 土 (user, 2026-12-31; it was 日 丨 二: 土's vertical runs up through 日, like 木's in 果). A run must hold for every kanji it meets: an override keeps the exceptions (立 is 亠 丷 一, 堅 is 臣 又 土). Tried and left out: 一 ノ is not always ナ (石), and 冂 口 is not always 冋 (向), and 丨 一 一 without 日 is not 土 (印).",
     "runs": [
       ["一 一 一", "三"],
+      ["日 丨 一 一", "日 土"],
       ["一 一", "二"],
       ["ノ 一", "ナ"],
       ["一 ノ 厶", "ナ 厶"],
@@ -569,6 +569,10 @@
       "瓦": [["一", "1"], ["丨", "2"], ["ノ", "3"], ["乙", "4"], ["丶", "5"]],
       "胤": [["ノ", "1"], ["幺", "2-4"], ["月", "5-8"], ["乚", "9"]]
     }
+  },
+  "mergeInside": {
+    "why": "Kanji whose loose strokes merge the same way inside another kanji: 言 is 丶 三 口, so 言 in 記 is too; 里 is 日 土, so 里 in 理 is too (user, 2026-12-31). Only kanji whose parts the user has confirmed; the others wait for the review of the overrides (#94).",
+    "kanji": "言里"
   },
   "namesInside": {
     "why": "Parts that keep their name when their kanji is inside another one. Type I and Type II are fitted to each kanji's own parts only, so a kanji inside another one (然 in 燃) shows the names KanjiVG gives. 夕* is a part of 然 and 祭, but KanjiVG names it 月, so 燃 察 際 擦 said 月 (user, 2026-12-26, #84).",

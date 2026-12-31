@@ -1,8 +1,8 @@
 {
   "summary": {
     "KanjiVG": 2082,
-    "override": 247,
-    "KanjiVG, with small pieces": 87,
+    "override": 246,
+    "KanjiVG, with small pieces": 88,
     "KanjiVG coarsest cut": 10
   },
   "needsOverride": [],
@@ -1106,7 +1106,7 @@
     "陽": ["KanjiVG",["⻖","旦","勿"],"kv"],
     "志": ["KanjiVG",["士","心"],"kv"],
     "就": ["KanjiVG",["京","尤"],"kv"],
-    "里": ["override",["日","土"],"ours"],
+    "里": ["KanjiVG, with small pieces",["日","土"],"kv"],
     "航": ["KanjiVG",["舟","亢"],"kv"],
     "箱": ["KanjiVG",["竹","相"],"kv"],
     "益": ["override",["䒑","八","皿"],"ours"],

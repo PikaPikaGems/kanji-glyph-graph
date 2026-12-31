@@ -41,6 +41,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildKhParts, readKhPartsSources } from "./kh-parts.mjs";
 import { renderKhPartsReview } from "./kh-parts-review.mjs";
+import { mergeInside } from "./merge-inside.mjs";
 import { buildGlyphGraph, readGlyphGraphSources } from "./glyph-graph.mjs";
 import { makeWritingOrder } from "./kh-order.mjs";
 import { fitTypeI } from "./kh-type-i.mjs";
@@ -215,6 +216,13 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const partsOfKanji = Object.fromEntries(
     Object.entries(khParts.report.kanji).map(([k, { parts }]) => [k, parts])
   );
+  // 言 is 丶 三 口 where it is inside another kanji (記) too, in Type I.
+  const mergedInside = mergeInside({
+    graphs: glyphGraph.graphs,
+    khParts: partsOfKanji,
+    partStrokes,
+    names: [...khSources.ours.mergeInside.kanji],
+  });
   // 然's 夕* is also 夕* where 然 is inside another kanji (燃), and in Type II.
   const namedInside = namePartsInside({
     graphs: glyphGraph.graphs,
@@ -250,6 +258,11 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   });
   console.log(`Copies added: ${copiesAdded.join(", ")}`);
   console.log(`Type I: ${typeIOpened.length} kanji with a graph group opened`);
+  console.log(
+    `Merged inside other kanji: ${Object.entries(mergedInside)
+      .map(([name, list]) => `${name} ${list.length}`)
+      .join(", ")}`
+  );
   console.log(`Parts named inside another kanji: ${namedInside.join(", ")}`);
   console.log(`Parts named by how they are drawn: ${redrawn.join(", ")}`);
   console.log(

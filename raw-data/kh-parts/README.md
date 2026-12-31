@@ -143,7 +143,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      2026-12-21, #71; `joinParts`); far apart (亦 赤) it is not.
    - `joinParts`: neighbours in the list that show as the part they make
      together, in every kanji where they meet: 一 一 一 is 三 (言 `丶 三 口`),
-     一 一 is 二, 尸 口 辛 is 辟 (user, 2026-12-31). The runs apply in the
+     日 丨 一 一 is 日 土 (里), 一 一 is 二, 尸 口 辛 is 辟 (user, 2026-12-31). The runs apply in the
      order written. It doesn't apply to an override, so an override keeps
      an exception (立 `亠 丷 一`, 堅 `臣 又 土`). Use a run, not an override
      per kanji, when 2 or more kanji need the same fix.
@@ -187,6 +187,9 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      shows the names KanjiVG gives. The parts in `namesInside` (`夕*`) keep
      their name there too, and in Type II: 燃's 然 has `夕*`, not `月`
      (`build/name-parts-inside.mjs`; user, 2026-12-26, #84).
+     So do the loose strokes of the kanji in `mergeInside` (言 里), in Type I:
+     記's 言 is `丶 三 口` like 言 itself, and 理's 里 is `日 土`
+     (`build/merge-inside.mjs`; user, 2026-12-31).
 10. **A bigger group stays, but only a reused one is named** (user,
     2026-12-25). A group only one kanji has keeps its place in both trees
     without a name: 騰 is 月, then a group → 龹 馬, not 駦. It keeps its name
@@ -220,6 +223,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
       ],
     },
   }, // each part's strokes, where the search can't find them (rule 8)
+  "mergeInside": { "kanji": "言里" }, // kanji whose loose strokes merge inside others too (rule 9)
   "namesInside": { "parts": ["夕*"] }, // parts also named where their kanji is inside another (rule 9)
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)

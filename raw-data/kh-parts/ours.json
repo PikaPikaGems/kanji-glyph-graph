@@ -571,8 +571,8 @@
     }
   },
   "mergeInside": {
-    "why": "Kanji whose loose strokes merge the same way inside another kanji: 言 is 丶 三 口, so 言 in 記 is too; 里 is 日 土, so 里 in 理 is too (user, 2026-12-31). Only kanji whose parts the user has confirmed; the others wait for the review of the overrides (#94).",
-    "kanji": "言里"
+    "why": "Kanji whose loose strokes merge the same way inside another kanji: 言 is 丶 三 口, so 言 in 記 is too; 里 is 日 土, so 里 in 理 is too (user, 2026-12-31). 重 is 千 日 二: its Type II was 丿 一 里, but that 里 takes its vertical from 千 (user, 2026-12-31), so it is 丿 一 日 丨 二. Only kanji whose parts the user has confirmed; the others wait for the review of the overrides (#94).",
+    "kanji": "言里重"
   },
   "namesInside": {
     "why": "Parts that keep their name when their kanji is inside another one. Type I and Type II are fitted to each kanji's own parts only, so a kanji inside another one (然 in 燃) shows the names KanjiVG gives. 夕* is a part of 然 and 祭, but KanjiVG names it 月, so 燃 察 際 擦 said 月 (user, 2026-12-26, #84).",

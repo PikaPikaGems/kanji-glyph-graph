@@ -196,7 +196,8 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
       graph.a,
       found.parts.map((part, i) => [part, found.strokes[i]])
     );
-    // Type II keeps the graph as built: in stroke order.
+    // Type II keeps the graph as built: in stroke order (mergeInside, below,
+    // merges the parts written in a row).
     graph.b ??= before;
     if (fitted.opened) typeIOpened.push(kanji);
   }
@@ -216,7 +217,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const partsOfKanji = Object.fromEntries(
     Object.entries(khParts.report.kanji).map(([k, { parts }]) => [k, parts])
   );
-  // 言 is 丶 三 口 where it is inside another kanji (記) too, in Type I.
+  // 言 is 丶 三 口 where it is inside another kanji (記) too, in both trees.
   const mergedInside = mergeInside({
     graphs: glyphGraph.graphs,
     khParts: partsOfKanji,
@@ -259,7 +260,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   console.log(`Copies added: ${copiesAdded.join(", ")}`);
   console.log(`Type I: ${typeIOpened.length} kanji with a graph group opened`);
   console.log(
-    `Merged inside other kanji: ${Object.entries(mergedInside)
+    `Merged wherever they are drawn: ${Object.entries(mergedInside)
       .map(([name, list]) => `${name} ${list.length}`)
       .join(", ")}`
   );

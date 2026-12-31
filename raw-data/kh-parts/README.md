@@ -174,7 +174,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    can't show its parts. Fix the parts, or add `partDrawings` or
    `partStrokes`.
    `build/kh-type-i.mjs` fits each kanji's Type I tree to the part strokes
-   that rule 8 finds. Type II stays as the graph builds it, in stroke order.
+   that rule 8 finds. Type II stays as the graph builds it, in stroke order,
+   except for the kanji in `mergeInside` (below).
    - Every part of 2+ strokes becomes a node, named as KH parts names it
      (合's 人 becomes 𠆢).
    - A bigger group of the graph stays above it (場: 土, then 昜 → 旦 勿).
@@ -187,9 +188,10 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      shows the names KanjiVG gives. The parts in `namesInside` (`夕*`) keep
      their name there too, and in Type II: 燃's 然 has `夕*`, not `月`
      (`build/name-parts-inside.mjs`; user, 2026-12-26, #84).
-     So do the loose strokes of the kanji in `mergeInside` (言 里), in Type I:
+     So do the loose strokes of the kanji in `mergeInside` (言 里), in both trees:
      記's 言 is `丶 三 口` like 言 itself, and 理's 里 is `日 土`
-     (`build/merge-inside.mjs`; user, 2026-12-31).
+     (`build/merge-inside.mjs`; a merged part is written in a row, so it
+     belongs in Type II too; user, 2026-12-31).
 10. **A bigger group stays, but only a reused one is named** (user,
     2026-12-25). A group only one kanji has keeps its place in both trees
     without a name: 騰 is 月, then a group → 龹 馬, not 駦. It keeps its name

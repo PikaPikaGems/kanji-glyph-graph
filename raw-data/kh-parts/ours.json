@@ -570,6 +570,10 @@
       "胤": [["ノ", "1"], ["幺", "2-4"], ["月", "5-8"], ["乚", "9"]]
     }
   },
+  "unnamedGroupForms": {
+    "why": "A name for a group the graph left without one, by its stroke types in order: two lines are 二 (user, 2026-12-31), also when the lower one rises because the part is squeezed to the left (職's 耳).",
+    "forms": { "㇐㇐": "二", "㇐㇀": "二" }
+  },
   "mergeInside": {
     "why": "Kanji whose loose strokes merge the same way inside another kanji: 言 is 丶 三 口, so 言 in 記 is too; 里 is 日 土, so 里 in 理 is too (user, 2026-12-31). 重 is 千 日 二: its Type II was 丿 一 里, but that 里 takes its vertical from 千 (user, 2026-12-31), so it is 丿 一 日 丨 二. Only kanji whose parts the user has confirmed; the others wait for the review of the overrides (#94).",
     "kanji": "言里重"

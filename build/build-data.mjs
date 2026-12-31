@@ -237,6 +237,12 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     forms: khSources.ours.formsByStrokes["冫"],
     part: "冫",
   });
+  // Two lines in a group with no name are 二 (金 職).
+  const namedByStrokes = nameByStrokes({
+    graphs: glyphGraph.graphs,
+    forms: khSources.ours.unnamedGroupForms.forms,
+    part: null,
+  });
   problems.push(
     ...checkSingleUseParts({
       kanjiList,
@@ -266,6 +272,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   );
   console.log(`Parts named inside another kanji: ${namedInside.join(", ")}`);
   console.log(`Parts named by how they are drawn: ${redrawn.join(", ")}`);
+  console.log(`Groups given a name: ${namedByStrokes.join(", ")}`);
   console.log(
     `Groups left without a name (only one kanji has them): ${unnamedGroups.length}`
   );

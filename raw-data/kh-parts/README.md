@@ -194,6 +194,8 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      belongs in Type II too; user, 2026-12-31). In Type II, a group that
      borrows a stroke from a part written around it is opened: 重 is
      `丿 一 日 丨 二`, not `丿 一 里`, whose vertical is 千's.
+   - A group of two lines that the graph left without a name is 二 (金 残 職),
+     at every depth and in both trees (`unnamedGroupForms`; user, 2026-12-31).
 10. **A bigger group stays, but only a reused one is named** (user,
     2026-12-25). A group only one kanji has keeps its place in both trees
     without a name: 騰 is 月, then a group → 龹 馬, not 駦. It keeps its name
@@ -227,6 +229,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
       ],
     },
   }, // each part's strokes, where the search can't find them (rule 8)
+  "unnamedGroupForms": { "forms": { "㇐㇐": "二" } }, // names for groups the graph left without one (rule 9)
   "mergeInside": { "kanji": "言里重" }, // kanji whose loose strokes merge inside others too (rule 9)
   "namesInside": { "parts": ["夕*"] }, // parts also named where their kanji is inside another (rule 9)
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)

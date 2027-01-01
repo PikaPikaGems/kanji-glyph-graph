@@ -1,6 +1,7 @@
 # Checks every pull request: the build passes its own checks (strokes, shapes,
-# pieces and the gold set, see build/build-data.mjs), gives exactly the files
-# that are committed, and the demo still builds.
+# pieces, the user's decisions, overrides and the gold set, see
+# build/build-data.mjs), gives exactly the files that are committed, and the
+# demo still builds.
 name: Checks
 
 on:

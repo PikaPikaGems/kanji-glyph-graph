@@ -952,13 +952,15 @@ export const buildKhParts = ({
   };
   // Neighbours in the list that show as the part they make together
   // (ours.json joinParts: 尸 口 辛 is 辟 in 壁 避), in the order the runs are
-  // written there. build/kh-order.mjs then checks the strokes.
+  // written there. build/kh-order.mjs then checks the strokes. A run never
+  // makes a kanji its own part: 方 攵 is 放 in 激, but 放 is 方 攵.
   const joinRuns = (ours.joinParts?.runs ?? []).map(([run, into]) => ({
     run: run.split(" "),
     into: into.split(" "),
   }));
-  const joinNeighbours = (parts) =>
+  const joinNeighbours = (kanji, parts) =>
     joinRuns.reduce((list, { run, into }) => {
+      if (into.includes(kanji)) return list;
       const out = [];
       for (let i = 0; i < list.length;) {
         if (run.every((part, k) => list[i + k] === part)) {
@@ -1002,7 +1004,7 @@ export const buildKhParts = ({
       return seen.get(part) <= (copies.get(part) ?? 1);
     });
     // An override is already the list to show.
-    return overrides[kanji] != null ? list : joinNeighbours(list);
+    return overrides[kanji] != null ? list : joinNeighbours(kanji, list);
   };
 
   const partsOf = {};
@@ -1033,9 +1035,12 @@ export const buildKhParts = ({
       problems.push(
         `kh-parts: ${kanji} has no parts (${result.how}): add an override`
       );
-    } else if (result.parts.length === 1 && result.parts[0] !== kanji) {
+    } else if (
+      result.parts.length === 1 &&
+      (result.parts[0] !== kanji || overrides[kanji] == null)
+    ) {
       problems.push(
-        `kh-parts: ${kanji} has one part, ${result.parts[0]}: list at least two, or the kanji itself`
+        `kh-parts: ${kanji} has one part, ${result.parts[0]}: list at least two, or the kanji itself in an override`
       );
     }
     const unseen = result.parts.filter((part) => !seenOnPhones(part));

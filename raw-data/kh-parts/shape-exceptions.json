@@ -77,10 +77,6 @@
       "kanji": "栃盾后逓",
       "why": "The first stroke is a sweep, not a level line."
     },
-    "匚": {
-      "kanji": "虐",
-      "why": "Lower and open at the top right: the bottom of 虐 is ヨ turned around."
-    },
     "勹": {
       "kanji": "為",
       "why": "Its first stroke is a long sweep across the kanji."
@@ -95,10 +91,6 @@
     }
   },
   "splits": {
-    "䒑 = 丷 一": {
-      "kanji": "立",
-      "why": "立 is 亠 丷 一 by override, and a run doesn't apply to an override."
-    },
     "罒 = 囗 丨 丨": {
       "kanji": "面",
       "why": "The box of 面 closes below its two lines, and has lines of its own inside (#2)."

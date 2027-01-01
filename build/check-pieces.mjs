@@ -27,35 +27,26 @@ const MIN_KANJI_SIMPLE = 4;
 const SIMPLE_STROKES = 3;
 
 /**
+ * Judges pieces: makePieceJudge(input)(khParts) gives the pieces those lists
+ * use, { piece: { kanji, problem } }, problem null when it earns its place.
+ *
  * @param {object} input
  * @param {string[]} input.kanjiList  the kanji the app ships
- * @param {Record<string, string[]>} input.khParts  each kanji's KH parts
  * @param {Record<string, string>} input.soundPartOf  each kanji's sound part
  * @param {Record<string, { a: object }>} input.graphs  Type I trees, with the
  *        KH parts as nodes: what is inside a piece
  * @param {(name: string) => string} input.shownAs  a name or stroke type as a
  *        parts list shows it
  * @param {(part: string) => number} input.strokesOf  a part's stroke count
- * @param {Record<string, [kanji: string, why: string]>} input.exceptions
- * @returns {string[]} problems, empty when every piece earns its place
  */
-export const checkPieces = ({
+export const makePieceJudge = ({
   kanjiList,
-  khParts,
   soundPartOf,
   graphs,
   shownAs,
   strokesOf,
-  exceptions,
 }) => {
   const free = new Set([...kanjiList, ...Object.values(soundPartOf)]);
-  const usedBy = new Map();
-  for (const [kanji, parts] of Object.entries(khParts)) {
-    for (const part of new Set(parts)) {
-      if (free.has(part)) continue;
-      usedBy.set(part, [...(usedBy.get(part) ?? []), kanji]);
-    }
-  }
 
   /** What is inside a node, one level down; a group with no name is open. */
   const inside = (node) =>
@@ -66,7 +57,7 @@ export const checkPieces = ({
   const splits = new Map();
   const walk = (node) => {
     if (node.k == null) return;
-    if (usedBy.has(node.n)) {
+    if (node.n != null && !free.has(node.n)) {
       const split = inside(node).map(shownAs);
       const now = splits.get(node.n);
       if (now == null || split.length < now.length) splits.set(node.n, split);
@@ -76,7 +67,7 @@ export const checkPieces = ({
   for (const { a } of Object.values(graphs)) walk(a);
 
   /** Why a piece doesn't earn its place, or null. */
-  const problemOf = (piece, kanji) => {
+  const problemOf = (piece, kanji, khParts) => {
     const split = splits.get(piece);
     const min = split == null ? MIN_KANJI_STROKE : MIN_KANJI;
     if (kanji.length < min) {
@@ -99,27 +90,49 @@ export const checkPieces = ({
       : `saves no kanji from ${FEW_PARTS} or more parts: it can be ${split.join(" ")} in ${kanji.join(" ")}`;
   };
 
+  return (khParts) => {
+    const usedBy = new Map();
+    for (const [kanji, parts] of Object.entries(khParts)) {
+      for (const part of new Set(parts)) {
+        if (free.has(part)) continue;
+        usedBy.set(part, [...(usedBy.get(part) ?? []), kanji]);
+      }
+    }
+    return new Map(
+      [...usedBy].map(([piece, kanji]) => [
+        piece,
+        { kanji, problem: problemOf(piece, kanji, khParts) },
+      ])
+    );
+  };
+};
+
+/**
+ * @param {object} input
+ * @param {Record<string, string[]>} input.khParts  each kanji's KH parts
+ * @param {ReturnType<typeof makePieceJudge>} input.judgePieces
+ * @param {Record<string, [kanji: string, why: string]>} input.exceptions
+ * @returns {string[]} problems, empty when every piece earns its place
+ */
+export const checkPieces = ({ khParts, judgePieces, exceptions }) => {
   const where = "pieceExceptions in raw-data/kh-parts/ours.json";
   const problems = [];
-  for (const [piece, kanji] of usedBy) {
-    const problem = problemOf(piece, kanji);
+  const pieces = judgePieces(khParts);
+  for (const [piece, { problem }] of pieces) {
     if (problem == null || piece in exceptions) continue;
     problems.push(
       `kh-parts: ${piece} ${problem}. Use parts other kanji reuse, or add it to ${where} with the reason`
     );
   }
   for (const [piece, [listed, why]] of Object.entries(exceptions)) {
-    const kanji = usedBy.get(piece) ?? [];
+    const { kanji, problem } = pieces.get(piece) ?? { kanji: [] };
     if (
-      kanji.length === 0 ||
-      problemOf(piece, kanji) == null ||
+      problem == null ||
       [...kanji].sort().join("") !== [...listed].sort().join("")
     ) {
       problems.push(
         `kh-parts: ${piece} is listed for ${listed} in ${where}, but now it is a part of ${kanji.join(" ") || "no kanji"}${
-          kanji.length > 0 && problemOf(piece, kanji) == null
-            ? " and earns its place"
-            : ""
+          kanji.length > 0 && problem == null ? " and earns its place" : ""
         }: remove or correct the entry`
       );
     } else if (!why) {

@@ -116,7 +116,7 @@ const parsePath = (d) => {
   return points;
 };
 
-const strokeGeometry = (d) => {
+export const strokeGeometry = (d) => {
   const points = parsePath(d);
   const cum = [0];
   for (let k = 1; k < points.length; k++) {
@@ -150,7 +150,7 @@ const segmentHit = (a, b, c, d) => {
   return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? [t, u] : null;
 };
 /** Both strokes go on past the point where they meet (十), not 丄 or 口. */
-const strokesCross = (a, b) => {
+export const strokesCross = (a, b) => {
   if (
     a.box[2] < b.box[0] ||
     b.box[2] < a.box[0] ||

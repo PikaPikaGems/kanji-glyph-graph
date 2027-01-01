@@ -93,7 +93,7 @@ const openBorrowing = (node, wraps) => {
         !wrap.every((s) => kid.s.includes(s)) &&
         !kid.s.every((s) => wrap.includes(s))
     );
-  for (let i = 0; i < node.k.length; ) {
+  for (let i = 0; i < node.k.length;) {
     if (borrows(node.k[i])) {
       node.k.splice(i, 1, ...node.k[i].k);
       opened = true;

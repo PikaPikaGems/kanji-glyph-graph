@@ -27,16 +27,16 @@ Hard to remember as a list. Could two of the parts be one known part?
 | 瓦 | 一 丨 ノ 乙 丶 |
 | 喩 | 口 入 一 月 く く |
 | 烏 | ノ 口 一 ㇆ 灬 |
-| 叡 | 卜 冖 一 人 八 目 又 |
+| 叡 | 卜 冖 一 八 𠆢 目 又 |
 | 燦 | 火 卜 夕 又 米 |
-| 黎 | 禾 勹 ノ 人 氺 |
+| 黎 | 禾 勹 ノ 𠆢 氺 |
 
-## Kanji with 4 distinct parts (141)
+## Kanji with 4 distinct parts (138)
 
 The goal is 3 or fewer for most kanji.
 
 ```
-事年無楽様覧長探水愛流島備象夜護段援馬修展遊為氏師母南離藤築率印興聴深呼夢属激散遣舞鳥監挙蔵疑奥倉徴傷革壊皮塩微薄樹隠慢那漫暖徳妻渋懐豪寧潟獲鬼臣網憲帝兼誇簿棄亭卸緩唐摂尋潔穫憂膨塁垂斉穏悠誉壇膝凹媛鷹穀硫衰敢戚呉喪擁濁漆凸遷臼衡顎牙爵璃粛勃塀賓傲繭逓昂亮巴菫凜毅捷琉檀胤亥寅爾勁脩
+事年無楽様覧長探水愛流島備象夜護段援馬修遊為氏師母南離藤築率印興聴深呼夢属激遣舞鳥監挙蔵疑奥倉徴傷革壊皮塩微薄樹隠慢那漫暖徳妻渋懐豪寧潟獲鬼臣網憲帝兼誇簿棄亭卸緩唐摂尋潔穫憂膨塁垂斉穏悠誉壇膝凹媛鷹穀硫衰敢戚呉喪擁濁漆凸遷臼衡顎牙爵璃粛勃塀賓傲繭逓亮巴菫凜毅捷琉檀胤亥寅爾勁脩
 ```
 
 | Kanji | Parts |
@@ -61,7 +61,6 @@ The goal is 3 or fewer for most kanji.
 | 援 | 扌 ⺤ 一 友 |
 | 馬 | 丨 王 ㇆ 灬 |
 | 修 | 亻 丨 攵 彡 |
-| 展 | 尸 廾 一 𧘇* |
 | 遊 | 方 𠂉 子 ⻌ |
 | 為 | 丶 勹 𠃍 𠃍 灬 |
 | 氏 | ノ レ 一 ㇂ |
@@ -80,7 +79,6 @@ The goal is 3 or fewer for most kanji.
 | 夢 | 艹 罒 冖 夕 |
 | 属 | 尸 ノ 虫 冂 |
 | 激 | 氵 白 方 攵 |
-| 散 | 一 丨 丨 一 月 攵 |
 | 遣 | 中 一 㠯 ⻌ |
 | 舞 | 𠂉 一 卌 舛 |
 | 鳥 | 白 一 ㇆ 灬 |
@@ -138,7 +136,7 @@ The goal is 3 or fewer for most kanji.
 | 悠 | 亻 丨 攵 心 |
 | 誉 | ⺍ 一 八 言 |
 | 壇 | 土 亠 回 旦 |
-| 膝 | 月 木 人 氺 |
+| 膝 | 月 木 𠆢 氺 |
 | 凹 | ㇅ 丨 一 凵 |
 | 媛 | 女 ⺤ 一 友 |
 | 鷹 | 广 亻 隹 鳥 |
@@ -151,7 +149,7 @@ The goal is 3 or fewer for most kanji.
 | 喪 | 十 口 口 一 𧘇* |
 | 擁 | 扌 亠 乡 隹 |
 | 濁 | 氵 罒 勹 虫 |
-| 漆 | 氵 木 人 氺 |
+| 漆 | 氵 木 𠆢 氺 |
 | 凸 | 一 丨 ㇅ 凵 |
 | 遷 | 覀 大 巳 ⻌ |
 | 臼 | ノ 丨 一 コ 一 |
@@ -167,7 +165,6 @@ The goal is 3 or fewer for most kanji.
 | 傲 | 亻 土 方 攵 |
 | 繭 | 艹 巾 糸 虫 |
 | 逓 | 厂 二 巾 ⻌ |
-| 昂 | 日 ノ レ 卩 |
 | 亮 | 亠 口 冖 儿 |
 | 巴 | 𠃍 丨 一 乚 |
 | 菫 | 艹 一 口 王 |
@@ -218,12 +215,12 @@ No part with a meaning to hang a mnemonic on (fine for the simplest kanji).
 | 斤 | ノ ノ 一 丨 |
 | 巴 | 𠃍 丨 一 乚 |
 
-## Kanji with 2+ single-stroke parts (60)
+## Kanji with 2+ single-stroke parts (57)
 
 Loose strokes are harder to remember than a named part.
 
 ```
-事今年手以成長不面円介島求止比承石段馬為師母印毛五散鳥司片革牛皮虫那耳妻竹龍臣丹羊爪垂斉凹舟敢呉凸臼粛喩屯昂烏卯胤丞亥丑
+事今年手以成長不面円介島求止比承石段馬為師母印毛五鳥司片革牛皮虫那耳妻竹龍臣丹爪垂斉凹舟敢呉凸臼粛喩屯烏卯胤丞亥丑
 ```
 
 | Kanji | Parts |
@@ -253,7 +250,6 @@ Loose strokes are harder to remember than a named part.
 | 印 | ノ 丨 二 卩 |
 | 毛 | ノ 二 乚 |
 | 五 | 二 丨 𠃍 |
-| 散 | 一 丨 丨 一 月 攵 |
 | 鳥 | 白 一 ㇆ 灬 |
 | 司 | ㇆ 一 口 |
 | 片 | ノ 亠 𠃍 |
@@ -268,7 +264,6 @@ Loose strokes are harder to remember than a named part.
 | 龍 | 立 月 一 ㇉ 一 乚 三 |
 | 臣 | 丨 一 丨 𠃍 工 |
 | 丹 | 冂 丶 一 |
-| 羊 | 䒑 一 一 丨 |
 | 爪 | ノ 八 丨 |
 | 垂 | ノ 一 艹 土 |
 | 斉 | 文 ノ 二 丨 |
@@ -281,7 +276,6 @@ Loose strokes are harder to remember than a named part.
 | 粛 | ヨ 米 ノ 丨 |
 | 喩 | 口 入 一 月 く く |
 | 屯 | ノ 凵 乚 |
-| 昂 | 日 ノ レ 卩 |
 | 烏 | ノ 口 一 ㇆ 灬 |
 | 卯 | ノ レ ノ 卩 |
 | 胤 | ノ 幺 月 乚 |
@@ -392,7 +386,7 @@ Shapes we named ourselves: are they worth learning?
 | 館 | 食* 官 |
 | 権 | 木 権* |
 | 飲 | 食* 欠 |
-| 展 | 尸 廾 一 𧘇* |
+| 展 | 尸 龷 𧘇* |
 | 飛 | 乙 冫* 升 冫* |
 | 寝 | 宀 丬 侵* |
 | 率 | 玄 冫 冫* 十 |
@@ -444,7 +438,7 @@ The same radical listed as different characters (卩 in 印, 㔾 in 犯). Learne
 | 10 | 兀 | 光西微尭 |
 | 58 | ヨ | 事当録急君争伊雪緑隠妻兼唐尋穏剥粛禄庸捷彗 |
 | 58 | 彑 | 互彙 |
-| 26 | 卩 | 報印服即却叩卸昂卯 |
+| 26 | 卩 | 報印服即却叩卸卯 |
 | 26 | 㔾 | 範犯宛厄怨氾苑 |
 | 61 | 忄 | 情性快悩憶怖慣慢忙怪懐悔悟憧慎恒惜愉惨慌憎悦恨慨憤悼惧惰憾慄憬怜悌惇惟 |
 | 61 | ⺗ | 添恭慕 |

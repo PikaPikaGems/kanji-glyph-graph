@@ -102,6 +102,10 @@ draw();
   WaniKani's radicals. `pnpm run stats:parts` writes it
   (`build:data` runs it too); `build/parts-stats.mjs` says how each number is
   counted.
+- Every pull request is checked (`.github/workflows/checks.yml`): the build
+  has to pass its own checks (every stroke in exactly one part, every part
+  drawn like its name, no piece that doesn't earn its place) and give exactly
+  the files committed.
 - `pnpm run build:data` rebuilds them from `raw-data/`. The build reads only
   KanjiVG, Unihan, the Kanji Heatmap Data release's kanji list and our own
   files; it never reads Kanji Heatmap's names. `build/import-kanjivg.mjs` and

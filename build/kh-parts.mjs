@@ -960,7 +960,7 @@ export const buildKhParts = ({
   const joinNeighbours = (parts) =>
     joinRuns.reduce((list, { run, into }) => {
       const out = [];
-      for (let i = 0; i < list.length; ) {
+      for (let i = 0; i < list.length;) {
         if (run.every((part, k) => list[i + k] === part)) {
           out.push(...into);
           i += run.length;
@@ -1102,6 +1102,9 @@ export const buildKhParts = ({
   }
   // Shared with the glyph graph (build/glyph-graph.mjs).
   const helpers = {
+    joinNeighbours,
+    /** A name or a stroke type, as a parts list shows it. */
+    shownAs: (name) => displayAs[strokeChar(name)] ?? strokeChar(name),
     strokes,
     canon,
     rendersEverywhere,

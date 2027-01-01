@@ -7,6 +7,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      react:
+        specifier: '>=18'
+        version: 19.3.1
     devDependencies:
       prettier:
         specifier: ^3.5.2
@@ -19,6 +23,12 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
+    engines: {node: '>=0.10.0'}
+
 snapshots:
 
   prettier@3.10.2: {}
+
+  react@19.3.1: {}

@@ -1,0 +1,47 @@
+# Checks every pull request: the build passes its own checks (strokes, shapes,
+# pieces and the gold set, see build/build-data.mjs), gives exactly the files
+# that are committed, and the demo still builds.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node build/build-data.mjs
+      - run: node build/parts-stats.mjs
+      - name: The committed files are what the build gives
+        run: |
+          git add --all
+          git diff --cached --stat --exit-code
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node build/build-site.mjs
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check

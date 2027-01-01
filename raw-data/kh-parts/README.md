@@ -185,7 +185,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      through: 人 for 𠆢 is caught in 漆, but not in 膝 or 黎.
    - **Far pieces are not one part** (user, 2027-01-01): 激 is `氵 白 方 攵`,
      not `氵 白 放`, because its 方 sits under 白 and its 攵 beside both. In
-     the same way 憩 is `舌 自 心`, not `舌 息`. KanjiVG shows it: it draws the
+     the same way 憩 is `舌 自 心`, 準 `氵 隹 十` and 黙 `里 犬 灬`, not `舌 息`, `氵 隼` and `黒 犬`. KanjiVG shows it: it draws the
      pieces in different groups. The same check fails the build on a part
      joined like that, unless `apart` in `shape-exceptions.json` lists it: a
      part may still wrap around another (裏 `衣 里`).

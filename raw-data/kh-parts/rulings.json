@@ -465,6 +465,11 @@
       "where": "#100",
       "note": "Not decided: the user isn't sure about 良 and 立, so both keep the parts they had until they are revisited.",
       "parts": { "良": "丶 艮", "立": "亠 丷 一" }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "raw-data/kh-parts/README.md, rule 7",
+      "parts": { "準": "氵 隹 十", "黙": "里 犬 灬" }
     }
   ]
 }

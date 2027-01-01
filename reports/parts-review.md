@@ -304,12 +304,12 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 侯 | 亻 [ユ] 矢 |
 | 熙 | [臣*] 巳 灬 |
 
-## Kanji with a non-kanji part that only 2 kanji use (48)
+## Kanji with a non-kanji part that only 2 kanji use (50)
 
 A part learners meet this rarely is little help. The part in question is in brackets.
 
 ```
-気新商無旅然帯換親費境環離僕派郎祭留舞密融互就暇郷鏡衆還棄隔脈撲朗孤沸稽貿凹蜜喚擁霞凸璃汽彙弧橘
+気新商無旅然帯換親費境環離僕派郎祭留舞密融互就皮暇郷鏡衆還棄隔慶脈撲朗孤沸稽貿凹蜜喚擁霞凸璃汽彙弧橘
 ```
 
 | Kanji | Parts |
@@ -337,6 +337,7 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 融 | [鬲] 虫 |
 | 互 | 一 [彑] |
 | 就 | 京 [尤] |
+| 皮 | ノ [乛] 丨 又 |
 | 暇 | 日 [叚] |
 | 郷 | [乡] 艮* ⻏ |
 | 鏡 | 金 [竟] |
@@ -344,6 +345,7 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 還 | [睘] ⻌ |
 | 棄 | 亠 厶 [丗] 木 |
 | 隔 | ⻖ [鬲] |
+| 慶 | 广 罒* [乛] 心 夂 |
 | 脈 | 月 [𠂢] |
 | 撲 | 扌 [菐] |
 | 朗 | [良*] 月 |
@@ -446,7 +448,7 @@ The same radical listed as different characters (卩 in 印, 㔾 in 犯). Learne
 | 85 | 氵 | 法注活決海流落済満演消治温況準酒沢泊派減深激洗洋源波渡浜湯港沖江油混池清測津泣浴染液河浮薄汗汚沿漫添塗濃瀬涙浦涼渋湖漢潟湾滅滞汁浅漏滑溶湿潮漬沼浄沙簿濯漁沈滝泳潜浸渉淡潤泡溜浪潔没漂潰洞滋泥浩汰沸涯湧洪漠濡澄渓羨溝滴淳藩濁漆藻泌汎渦渇溺汽濫淑淫漸氾沃澪汐渚洲滉洸漱渥洵 |
 | 85 | 氺 | 様録求藤緑暴膝剥泰漆禄黎 |
 | 5 | 乚 | 札毛礼乳己七乱龍也孔屯巴巳胤 |
-| 5 | 乛 | 皮慶疎 |
+| 5 | 乛 | 皮慶 |
 
 ## Parts rare in KH parts but common inside kanji (0)
 

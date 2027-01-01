@@ -28,6 +28,7 @@ const SAME_SHAPE = 0.1;
 const MIN_TYPICAL = 3;
 const MAX_TYPICAL = 14;
 
+const byNumber = (strokes) => [...strokes].sort((a, b) => a - b);
 const round = (value) => Math.round(value * 100) / 100;
 
 /**
@@ -41,7 +42,8 @@ const round = (value) => Math.round(value * 100) / 100;
  * @param {(type: string) => string} input.strokeKind  a stroke type's kind
  *        (ours.json "strokeKinds")
  * @param {Record<string, string>} input.displayAs  ours.json "displayAs"
- * @returns {(kanji: string, parts: string[], sets: number[][]) => { names: object[], splits: object[], strokes: object[] }}
+ * @param {Record<string, any[]>} input.kanjivg  raw-data/external/kanjivg.json
+ * @returns {(kanji: string, parts: string[], sets: number[][]) => { names: object[], splits: object[], apart: object[], strokes: object[] }}
  *          what each check finds in a list of parts for a kanji: its own, or
  *          one it could have. "strokes" is only for the second
  *          (build/check-overrides.mjs): a part written with other strokes than
@@ -55,6 +57,7 @@ export const makeShapeFinder = ({
   typesOf,
   strokeKind,
   displayAs,
+  kanjivg,
 }) => {
   const drawingOf = makeDrawings(paths);
 
@@ -231,9 +234,46 @@ export const makeShapeFinder = ({
             },
           ];
     });
+
+  /**
+   * The strokes of each part KanjiVG draws in pieces that are in different
+   * groups: 激 has the 方 of 放 in a group with 白, and its 攵 outside it.
+   */
+  const scattered = (kanji) => {
+    const pieces = new Map();
+    let at = 0;
+    const walk = (node, group) => {
+      if (!Array.isArray(node)) return [at++];
+      const strokes = node.slice(3).flatMap((kid) => walk(kid, node));
+      const [name, isPiece] = node;
+      if (name && isPiece) {
+        if (!pieces.has(name)) pieces.set(name, []);
+        pieces.get(name).push({ group, strokes });
+      }
+      return strokes;
+    };
+    if (kanjivg[kanji] != null) walk(kanjivg[kanji], null);
+    return [...pieces.values()]
+      .filter((list) => new Set(list.map(({ group }) => group)).size > 1)
+      .map((list) => byNumber(list.flatMap(({ strokes }) => strokes)).join());
+  };
+  const apartIn = (kanji, parts, sets) => {
+    const found = scattered(kanji);
+    return parts
+      .filter(
+        (_, i) => sets[i].length > 1 && found.includes(byNumber(sets[i]).join())
+      )
+      .map((part) => ({
+        kanji,
+        shape: part,
+        found: `${part} joins pieces that KanjiVG draws in different groups`,
+      }));
+  };
+
   return (kanji, parts, sets) => ({
     names: namesIn(kanji, parts, sets),
     splits: splitsIn(kanji, parts, sets),
+    apart: apartIn(kanji, parts, sets),
     strokes: strokesIn(kanji, parts, sets),
   });
 };
@@ -243,7 +283,7 @@ export const makeShapeFinder = ({
  * @param {Record<string, string[]>} input.khParts  each kanji's KH parts
  * @param {Record<string, number[][]>} input.partStrokes  each part's strokes
  * @param {ReturnType<typeof makeShapeFinder>} input.shapesIn
- * @param {Record<"names" | "splits", Record<string, { kanji: string, why: string }>>}
+ * @param {Record<"names" | "splits" | "apart", Record<string, { kanji: string, why: string }>>}
  *        input.exceptions  raw-data/kh-parts/shape-exceptions.json
  * @returns {string[]} problems, empty when every shape fits or is an exception
  */
@@ -253,7 +293,7 @@ export const checkShapes = ({ khParts, partStrokes, shapesIn, exceptions }) => {
   const all = Object.entries(partStrokes).map(([kanji, sets]) =>
     shapesIn(kanji, khParts[kanji], sets)
   );
-  for (const check of ["names", "splits"]) {
+  for (const check of ["names", "splits", "apart"]) {
     const found = all.flatMap((shapes) => shapes[check]);
     const listed = exceptions[check];
     for (const { kanji, shape, found: text } of found) {

@@ -5,9 +5,10 @@
  *
  * - the user decided it (raw-data/kh-parts/rulings.json), or
  * - the rules do worse without it: they find no parts, or parts that don't
- *   have the kanji's strokes, aren't drawn or written like their name
- *   (build/check-shapes.mjs), leave a piece that doesn't earn its place, here
- *   or in other kanji (build/check-pieces.mjs), or are more, or more single strokes.
+ *   have the kanji's strokes, aren't drawn or written like their name or join
+ *   far pieces (build/check-shapes.mjs), leave a piece that doesn't earn its place, here
+ *   or in other kanji (build/check-pieces.mjs), are more, or more single
+ *   strokes, or use a single stroke that isn't a kanji for one that is.
  *
  * Any other fails the build: the rules do as well, so the kanji follows them.
  */
@@ -16,9 +17,12 @@ const WHY = {
   ruled: "the user decided it",
   none: "the rules find no parts",
   strokes: "the rules' parts don't have the kanji's strokes",
-  shape: "the rules' parts are drawn unlike their name, or split a part",
+  shape:
+    "the rules' parts are drawn unlike their name, split a part, or join far pieces",
   piece: "the rules leave a piece that doesn't earn its place",
   more: "the rules give more parts, or more single strokes",
+  stroke:
+    "the rules use a single stroke that isn't a kanji, the override one that is",
 };
 
 /**
@@ -56,6 +60,9 @@ export const checkOverrides = ({
       )
     );
   const loose = (sets) => sets.filter((strokes) => strokes.length === 1).length;
+  const strange = (parts, sets) =>
+    parts.filter((part, i) => sets[i].length === 1 && khParts[part] == null)
+      .length;
 
   const piecesNow = judgePieces(khParts);
 
@@ -86,7 +93,13 @@ export const checkOverrides = ({
     if (strokes.length !== now.length) {
       return strokes.length > now.length ? "more" : null;
     }
-    return loose(strokes) > loose(now) ? "more" : null;
+    if (loose(strokes) !== loose(now)) {
+      return loose(strokes) > loose(now) ? "more" : null;
+    }
+    // 虐: the 一 of 虍 一 匚 is a kanji, the 𠃊 of 虍 二 𠃊 isn't.
+    return strange(parts, strokes) > strange(khParts[kanji], now)
+      ? "stroke"
+      : null;
   };
 
   const problems = [];

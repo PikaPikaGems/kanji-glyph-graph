@@ -42,9 +42,10 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    - **No override is trusted as it is** (#94). One stays only if the user
      decided it (`rulings.json`), or if the rules do worse without it: they
      find no parts, or parts that don't have the kanji's strokes, are drawn
-     or written unlike their name, leave a piece that doesn't earn its place
-     (rule 6), or are more parts or more single strokes. On a tie, the rules
-     win. `build/check-overrides.mjs` fails the build on any other, and the
+     or written unlike their name, join far pieces (rule 7), leave a piece
+     that doesn't earn its place (rule 6), are more parts or more single
+     strokes, or use a single stroke that isn't a kanji for one that is
+     (𠃊 for 一 in 虐). On a tie, the rules win. `build/check-overrides.mjs` fails the build on any other, and the
      report's `overridesKept` lists the reason for each.
    - "The rules find no parts" only says that the kanji needs an override,
      not that this one is the best.
@@ -172,8 +173,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      together, in every kanji where they meet: 一 一 一 is 三 (言 `丶 三 口`),
      日 丨 一 一 is 日 土 (里), ノ 一 丨 一 is ノ 土 (先 告), 一 一 is 二, 尸 口 辛 is 辟 (user, 2026-12-31). The runs apply in the
      order written. It doesn't apply to an override, so an override keeps
-     an exception (堅 `臣 又 土`), and it never makes a kanji its own part
-     (方 攵 is 放 in 激, but 放 is `方 攵`). Use a run, not an override
+     an exception (堅 `臣 又 土`). Use a run, not an override
      per kanji, when 2 or more kanji need the same fix.
    - **Same shape, same split** (2027-01-01): `build/check-shapes.mjs`
      fails the build when a part is drawn unlike its name (厄 said 卩, but it
@@ -183,6 +183,12 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      is in `shape-exceptions.json`, with its kanji and the reason: that file
      changes no parts. Two characters that look nearly the same can slip
      through: 人 for 𠆢 is caught in 漆, but not in 膝 or 黎.
+   - **Far pieces are not one part** (user, 2027-01-01): 激 is `氵 白 方 攵`,
+     not `氵 白 放`, because its 方 sits under 白 and its 攵 beside both. In
+     the same way 憩 is `舌 自 心`, not `舌 息`. KanjiVG shows it: it draws the
+     pieces in different groups. The same check fails the build on a part
+     joined like that, unless `apart` in `shape-exceptions.json` lists it: a
+     part may still wrap around another (裏 `衣 里`).
 8. **Writing order, proved on the glyph graph** (user, 2026-12-14). Parts
    show in the order they are first written (週 `周 ⻌`, 米 `丷 木`). The
    graph has every stroke's number, so `build/kh-order.mjs` finds each

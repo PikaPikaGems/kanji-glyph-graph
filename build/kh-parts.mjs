@@ -952,15 +952,13 @@ export const buildKhParts = ({
   };
   // Neighbours in the list that show as the part they make together
   // (ours.json joinParts: 尸 口 辛 is 辟 in 壁 避), in the order the runs are
-  // written there. build/kh-order.mjs then checks the strokes. A run never
-  // makes a kanji its own part: 方 攵 is 放 in 激, but 放 is 方 攵.
+  // written there. build/kh-order.mjs then checks the strokes.
   const joinRuns = (ours.joinParts?.runs ?? []).map(([run, into]) => ({
     run: run.split(" "),
     into: into.split(" "),
   }));
-  const joinNeighbours = (kanji, parts) =>
+  const joinNeighbours = (parts) =>
     joinRuns.reduce((list, { run, into }) => {
-      if (into.includes(kanji)) return list;
       const out = [];
       for (let i = 0; i < list.length;) {
         if (run.every((part, k) => list[i + k] === part)) {
@@ -1004,7 +1002,7 @@ export const buildKhParts = ({
       return seen.get(part) <= (copies.get(part) ?? 1);
     });
     // An override is already the list to show.
-    return overrides[kanji] != null ? list : joinNeighbours(kanji, list);
+    return overrides[kanji] != null ? list : joinNeighbours(list);
   };
 
   const partsOf = {};

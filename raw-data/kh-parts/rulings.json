@@ -447,6 +447,24 @@
         "黎": "禾 勹 ノ 𠆢 氺",
         "叡": "卜 冖 一 八 𠆢 目 又"
       }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "review of the overrides that #94's check took out",
+      "note": "The user called 氵 白 放, 亻 土 放, 甫 放, 舌 息 and 虍 二 𠃊 wrong, so each kanji keeps the parts it had.",
+      "parts": {
+        "激": "氵 白 方 攵",
+        "傲": "亻 土 方 攵",
+        "敷": "甫 方 攵",
+        "憩": "舌 自 心",
+        "虐": "虍 一 匚"
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "review of the overrides that #94's check took out",
+      "note": "The user called 丨 艮 questionable, so 良 keeps the parts it had. Not decided for good.",
+      "parts": { "良": "丶 艮" }
     }
   ]
 }

@@ -177,9 +177,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const withCopies = (order, kanji, parts) => {
     const copies = order.withCopies(kanji, parts);
     // 散's top is 一 丨 丨 一 only now, and that run is 龷.
-    return copies == null
-      ? parts
-      : khParts.helpers.joinNeighbours(kanji, copies);
+    return copies == null ? parts : khParts.helpers.joinNeighbours(copies);
   };
   /** The parts that have another number of strokes here (立 is 5, never 4). */
   const wrongCounts = (found) =>
@@ -276,6 +274,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     typesOf: (kanji) => dataFiles[kanji] && [...dataFiles[kanji].t],
     strokeKind: khParts.helpers.strokeKind,
     displayAs: khSources.ours.displayAs,
+    kanjivg: khSources.kanjivg,
   });
   const judgePieces = makePieceJudge({
     kanjiList,

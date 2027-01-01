@@ -19,15 +19,17 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
 
 ## Inputs
 
-| File                              | What we use it for                                                 |
-| --------------------------------- | ------------------------------------------------------------------ |
-| `../external/kanjivg.json`        | KanjiVG's part trees: every depth of a kanji, and its stroke types |
-| `../external/unihan-strokes.json` | Stroke counts for parts nothing else counts                        |
-| `../external/filtered_kanji.json` | The kanji (the Kanji Heatmap Data release's list)                  |
-| `../external/kanjivg-paths.json`  | A kanji's stroke count: its KanjiVG drawing's                      |
-| `known-parts.json`                | The parts Kanji Heatmap names, besides the kanji (below)           |
-| `aliases.json`                    | The same part at another code point (below)                        |
-| `ours.json`                       | Our choices (below)                                                |
+| File                              | What we use it for                                                   |
+| --------------------------------- | -------------------------------------------------------------------- |
+| `../external/kanjivg.json`        | KanjiVG's part trees: every depth of a kanji, and its stroke types   |
+| `../external/unihan-strokes.json` | Stroke counts for parts nothing else counts                          |
+| `../external/filtered_kanji.json` | The kanji (the Kanji Heatmap Data release's list)                    |
+| `../external/kanjivg-paths.json`  | A kanji's stroke count: its KanjiVG drawing's                        |
+| `known-parts.json`                | The parts Kanji Heatmap names, besides the kanji (below)             |
+| `aliases.json`                    | The same part at another code point (below)                          |
+| `ours.json`                       | Our choices (below)                                                  |
+| `shape-exceptions.json`           | Parts drawn unlike their name that we keep, with the reason (rule 7) |
+| `../external/sound-parts.json`    | The sound hints, which are free as pieces (rule 6)                   |
 
 ## The rules
 
@@ -123,12 +125,18 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    shows no parts (衣). The graph doesn't use this rule: it names every
    part a phone draws (`rareCharsSeen`), unless only one kanji has it
    (rule 10).
-   - No new piece unless other kanji reuse it (user, 2026-12-14): a
-     piece used in only one kanji is shown as its smaller parts, even when
-     that makes 5+ parts (喩 鬱 叡 極 葛 燦 黎). The build fails on a part that
-     is not a shipped kanji and that only one kanji lists, unless
-     `singleUseParts` in `ours.json` keeps it, with the reason
-     (`build/single-use-parts.mjs`; user, 2026-12-25).
+   - **A piece has to earn its place** (user, 2027-01-01). Kanji the app
+     ships are free, and so are sound hints (`../external/sound-parts.json`):
+     they help with reading. Any other piece is one more thing to learn, so
+     we would rather not have it. We take it only if it is a KH part of 3 or
+     more kanji **and** brings one of them from 4 or more parts to fewer: 帚
+     makes 帰 `刂 帚`, not `刂 ヨ 冖 巾`, while 夋 would only
+     make 俊 `亻 允 夂` two parts instead of three. A single stroke can't be
+     split, so 2 or more kanji is enough.
+   - The build fails on a piece that doesn't (`build/check-pieces.mjs`),
+     unless `pieceExceptions` in `ours.json` keeps it, with its kanji and the
+     reason. Otherwise it is shown as its smaller parts, even when that makes
+     5+ parts (喩 鬱 叡 極 葛 燦 黎; user, 2026-12-14).
 7. **Last, our choices on the picked list:**
    - `formsInKanji`: the form a part takes in the kanji listed. 人 drawn
      as a roof (金 会 全) shows as 𠆢 "person roof". 勹 whose second
@@ -150,6 +158,14 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      order written. It doesn't apply to an override, so an override keeps
      an exception (立 `亠 丷 一`, 堅 `臣 又 土`). Use a run, not an override
      per kanji, when 2 or more kanji need the same fix.
+   - **Same shape, same split** (2027-01-01): `build/check-shapes.mjs`
+     fails the build when a part is drawn unlike its name (厄 said 卩, but it
+     is drawn like the 㔾 of 犯), or when parts next to each other are drawn
+     like one part of another kanji (昂 said `日 ノ レ 卩`; its bottom is the
+     卬 of 迎). It reads every kanji, overrides included. What we keep anyway
+     is in `shape-exceptions.json`, with its kanji and the reason: that file
+     changes no parts. Two characters that look nearly the same can slip
+     through: 人 for 𠆢 is caught in 漆, but not in 膝 or 黎.
 8. **Writing order, proved on the glyph graph** (user, 2026-12-14). Parts
    show in the order they are first written (週 `周 ⻌`, 米 `丷 木`). The
    graph has every stroke's number, so `build/kh-order.mjs` finds each
@@ -243,7 +259,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "overrideOrder": { "kanji": "倉" }, // overrides kept in the order written (rule 8)
   "rareCharsSeen": { "chars": "𠂉𢦏…" }, // rare characters checked on a phone (rule 2)
   "khRareParts": { "chars": "𠂉𦰩𠦝𠂢" }, // rare pieces that may be KH parts (rule 6)
-  "singleUseParts": { "parts": { "臣*": ["熙", "why it is kept"] } }, // parts only one kanji lists (rule 6)
+  "pieceExceptions": { "parts": { "臣*": ["熙", "why it is kept"] } }, // pieces that don't earn their place, kept anyway (rule 6)
 }
 ```
 

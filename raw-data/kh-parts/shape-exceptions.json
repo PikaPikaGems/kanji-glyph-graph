@@ -1,0 +1,143 @@
+{
+  "why": "What build/check-shapes.mjs finds and we keep, with the reason. \"names\": a part drawn unlike itself. \"splits\": parts drawn like one part of another kanji. This changes no parts, it only says that someone looked. A new finding fails the build until the parts are fixed or it is listed here, and so does an entry that finds nothing any more.",
+  "names": {
+    "口": {
+      "kanji": "烏",
+      "why": "The bottom line runs longer than the box, so the box looks open. 口 is the closest part learners know."
+    },
+    "山": {
+      "kanji": "出",
+      "why": "The middle line runs down through the bottom of 山 (屮). 山 is a kanji, 屮 is not."
+    },
+    "日": {
+      "kanji": "目",
+      "why": "日 drawn taller: 目 is 日 with one more line."
+    },
+    "又": {
+      "kanji": "祭",
+      "why": "Drawn smaller, to the right of 夕* (#39)."
+    },
+    "干": {
+      "kanji": "華奉",
+      "why": "The vertical starts above the first line. 干 for 奉 and 華 was chosen in #39 and #90."
+    },
+    "冂": {
+      "kanji": "象門",
+      "why": "Short and flat in 象 (#13), half a gate in 門. In 象 it is as close to 冖: worth another look."
+    },
+    "羊": {
+      "kanji": "着義差羨羞",
+      "why": "羊 without its tail. There is no character for it, and the meaning is 羊's."
+    },
+    "力": {
+      "kanji": "別",
+      "why": "Its first stroke is short, but the second pokes above it, so it is 力, not 刀 (#90)."
+    },
+    "白": {
+      "kanji": "卿",
+      "why": "The last line is drawn with the 二 below it (#23)."
+    },
+    "王": {
+      "kanji": "菫",
+      "why": "The vertical starts higher, inside the 口 above it. 王 is a kanji, 龶 is not."
+    },
+    "用": {
+      "kanji": "庸",
+      "why": "The vertical starts above the box."
+    },
+    "戈": {
+      "kanji": "幾",
+      "why": "Drawn across the whole kanji."
+    },
+    "丂": {
+      "kanji": "考",
+      "why": "Only the lower half is drawn: the first line is 耂's."
+    },
+    "丁": {
+      "kanji": "呼才寸",
+      "why": "The hooked line starts above the bar. 十 has no hook, and no other known part is a cross with one."
+    },
+    "七": {
+      "kanji": "叱",
+      "why": "Drawn like 匕. Kept as the user ruled it (#53), but that ruling looks wrong: 叱 is the 匕 form and 𠮟 the 七 form. Revisit."
+    },
+    "⺀": {
+      "kanji": "図",
+      "why": "The two drops are written side by side, not one under the other."
+    },
+    "丬": {
+      "kanji": "北",
+      "why": "The left half of 北 has its lower stroke at the foot of the vertical."
+    },
+    "ク": {
+      "kanji": "欠",
+      "why": "The second stroke has a short hook, which 𠂉 doesn't."
+    },
+    "厂": {
+      "kanji": "栃盾后逓",
+      "why": "The first stroke is a sweep, not a level line."
+    },
+    "匚": {
+      "kanji": "虐",
+      "why": "Lower and open at the top right: the bottom of 虐 is ヨ turned around."
+    },
+    "勹": {
+      "kanji": "為",
+      "why": "Its first stroke is a long sweep across the kanji."
+    },
+    "中": {
+      "kanji": "免",
+      "why": "The vertical stays inside the box. Kept as 中 for now (#1)."
+    },
+    "コ": {
+      "kanji": "縁臼",
+      "why": "Flatter than コ in 縁 (#77), and half of a box in 臼 (#61)."
+    }
+  },
+  "splits": {
+    "䒑 = 丷 一": {
+      "kanji": "立",
+      "why": "立 is 亠 丷 一 by override, and a run doesn't apply to an override."
+    },
+    "罒 = 囗 丨 丨": {
+      "kanji": "面",
+      "why": "The box of 面 closes below its two lines, and has lines of its own inside (#2)."
+    },
+    "皿 = 囗 丨 丨": {
+      "kanji": "面",
+      "why": "Same as 罒 above."
+    },
+    "吉 = 土 口": {
+      "kanji": "告",
+      "why": "The top of 告 is ノ 土, as in 先 (user, 2027-01-01), and its lower line is the long one. 吉 has 士."
+    },
+    "内 = 冂 人": {
+      "kanji": "肉",
+      "why": "肉 has the same 人 twice, so it is 冂 人 人."
+    },
+    "林 = 木 木": {
+      "kanji": "森",
+      "why": "Three trees: 木 木 木 says more than 木 林."
+    },
+    "工 = 二 丨": {
+      "kanji": "五",
+      "why": "The lower line of 五 is its last stroke, after the corner."
+    },
+    "音 = 立 月": {
+      "kanji": "龍",
+      "why": "The lower half of 音 is 日. The one in 龍 is 月, with a hook."
+    },
+    "中 = 口 丨": {
+      "kanji": "亜",
+      "why": "亜 has two verticals in its box, so neither makes a 中."
+    },
+    "龷 = 艹 一": {
+      "kanji": "菫",
+      "why": "The top is 艹, and the line is the next part's."
+    },
+    "土 = 丨 二": {
+      "kanji": "丑",
+      "why": "The vertical belongs to the corner above it, and is written first."
+    }
+  }
+}

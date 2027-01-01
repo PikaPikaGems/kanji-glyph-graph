@@ -32,8 +32,10 @@
  * pieces). A kid is a part, or a single stroke as its index (0 is the first
  * stroke).
  *
- * Check printed at the end: the gold set (raw-data/glyph-graph/ours.json
- * "gold", kanji whose top parts we picked by hand).
+ * The build fails when a check finds a problem: the strokes of every kanji
+ * are each in one part, every part is drawn like its name
+ * (build/check-shapes.mjs), and the gold set (raw-data/glyph-graph/ours.json
+ * "gold", kanji whose top parts we picked by hand) is right.
  */
 
 import fs from "node:fs";
@@ -47,7 +49,8 @@ import { makeWritingOrder } from "./kh-order.mjs";
 import { fitTypeI, fitTypeII } from "./kh-type-i.mjs";
 import { namePartsInside } from "./name-parts-inside.mjs";
 import { nameByStrokes } from "./name-by-strokes.mjs";
-import { checkSingleUseParts } from "./single-use-parts.mjs";
+import { checkShapes } from "./check-shapes.mjs";
+import { checkPieces } from "./check-pieces.mjs";
 import { unnameSingleUseGroups } from "./unname-groups.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -170,7 +173,8 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
       const copies = writingOrder.withCopies(kanji, entry.parts);
       if (copies != null) {
         copiesAdded.push(`${kanji} ${copies.join(" ")}`);
-        entry.parts = copies;
+        // 散's top is 一 丨 丨 一 only now, and that run is 龷.
+        entry.parts = khParts.helpers.joinNeighbours(copies);
       }
     }
     const found = writingOrder(kanji, entry.parts);
@@ -251,10 +255,23 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     part: null,
   });
   problems.push(
-    ...checkSingleUseParts({
+    ...checkShapes({
+      khParts: partsOfKanji,
+      partStrokes,
+      paths: graphSources.paths,
+      typesOf: (kanji) => [...dataFiles[kanji].t],
+      displayAs: khSources.ours.displayAs,
+      exceptions: readRaw("kh-parts", "shape-exceptions.json"),
+    })
+  );
+  problems.push(
+    ...checkPieces({
       kanjiList,
       khParts: partsOfKanji,
-      allowed: khSources.ours.singleUseParts.parts,
+      soundPartOf: readRaw("external", "sound-parts.json").soundPartOf,
+      graphs: glyphGraph.graphs,
+      shownAs: khParts.helpers.shownAs,
+      exceptions: khSources.ours.pieceExceptions.parts,
     })
   );
   // A group only one kanji has keeps its place, not its name.
@@ -357,11 +374,15 @@ fs.writeFileSync(
 // stroke, · for any other single stroke, □ for a part with no name.
 const topName = (node) =>
   node.k != null ? (node.n ?? "□") : node.t === "㇐" ? "一" : "·";
-const gold = Object.entries(graphOurs.gold ?? {}).map(([kanji, want]) => {
+const gold = Object.entries(graphOurs.gold ?? {});
+for (const [kanji, want] of gold) {
   const got = glyphGraph.graphs[kanji]?.a.k?.map(topName) ?? [];
-  return same(got, want) ? `${kanji} ✓` : `${kanji} ✗ ${got.join(" ")}`;
-});
-console.log(`gold: ${gold.join(" | ")}`);
+  if (same(got, want)) continue;
+  problems.push(
+    `glyph-graph: ${kanji} should be ${want.join(" ")} ("gold" in raw-data/glyph-graph/ours.json), but it is ${got.join(" ")}`
+  );
+}
+console.log(`gold: ${gold.length} kanji checked`);
 
 if (problems.length > 0) {
   problems.forEach((problem) => console.error(problem));

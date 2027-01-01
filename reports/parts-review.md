@@ -307,12 +307,12 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 侯 | 亻 [ユ] 矢 |
 | 熙 | [臣*] 巳 灬 |
 
-## Kanji with a non-kanji part that only 2 kanji use (50)
+## Kanji with a non-kanji part that only 2 kanji use (48)
 
 A part learners meet this rarely is little help. The part in question is in brackets.
 
 ```
-気新商無番旅然帯換親費境環離僕派郎祭留舞密融互就暇郷鏡衆還棄釈隔脈撲朗孤沸稽貿凹蜜喚擁霞凸璃汽彙弧橘
+気新商無旅然帯換親費境環離僕派郎祭留舞密融互就暇郷鏡衆還棄隔脈撲朗孤沸稽貿凹蜜喚擁霞凸璃汽彙弧橘
 ```
 
 | Kanji | Parts |
@@ -321,7 +321,6 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 新 | [亲] 斤 |
 | 商 | 亠 丷 [冏] |
 | 無 | 𠂉 一 [卌] 灬 |
-| 番 | [釆] 田 |
 | 旅 | 方 𠂉 [𠂢*] |
 | 然 | [夕*] 犬 灬 |
 | 帯 | [丗] 冖 巾 |
@@ -347,7 +346,6 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 衆 | 血 [𠂢*] ノ ノ |
 | 還 | [睘] ⻌ |
 | 棄 | 亠 厶 [丗] 木 |
-| 釈 | [釆] 尺 |
 | 隔 | ⻖ [鬲] |
 | 脈 | 月 [𠂢] |
 | 撲 | 扌 [菐] |

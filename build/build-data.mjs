@@ -271,6 +271,7 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
       soundPartOf: readRaw("external", "sound-parts.json").soundPartOf,
       graphs: glyphGraph.graphs,
       shownAs: khParts.helpers.shownAs,
+      strokesOf: khParts.helpers.strokes,
       exceptions: khSources.ours.pieceExceptions.parts,
     })
   );

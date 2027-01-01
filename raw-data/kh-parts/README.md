@@ -128,11 +128,17 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    - **A piece has to earn its place** (user, 2027-01-01). Kanji the app
      ships are free, and so are sound hints (`../external/sound-parts.json`):
      they help with reading. Any other piece is one more thing to learn, so
-     we would rather not have it. We take it only if it is a KH part of 3 or
-     more kanji **and** brings one of them from 4 or more parts to fewer: 帚
-     makes 帰 `刂 帚`, not `刂 ヨ 冖 巾`, while 夋 would only
-     make 俊 `亻 允 夂` two parts instead of three. A single stroke can't be
-     split, so 2 or more kanji is enough.
+     we would rather not have it. We take it only if one of these holds:
+     - 3 or more kanji have it as a KH part, **and** it brings one of them
+       from 4 or more parts to fewer: 帚 makes 帰 `刂 帚`, not `刂 ヨ 冖 巾`,
+       while 夋 would only make 俊 `亻 允 夂` two parts instead of three;
+     - 6 or more kanji have it (歹: 残 死 列 殊 殖 殉);
+     - 4 or more kanji have it and it is a very simple shape, at most 3
+       strokes (丂 丩).
+
+     So 耂 (者 考 老 孝) is `土 ノ`, and 釆 (番 釈) is `ノ 米`. A single
+     stroke can't be split, so 2 or more kanji is enough.
+
    - The build fails on a piece that doesn't (`build/check-pieces.mjs`),
      unless `pieceExceptions` in `ours.json` keeps it, with its kanji and the
      reason. Otherwise it is shown as its smaller parts, even when that makes

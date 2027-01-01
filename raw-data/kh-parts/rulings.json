@@ -503,6 +503,12 @@
         "鳥": "白 一 ㇆ 灬",
         "島": "白 一 ㇆ 山"
       }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "review of the scoring (`pnpm run score`)",
+      "note": "For now: no split of these two looked good to the user yet, so both keep the parts they had until they are revisited.",
+      "parts": { "烏": "ノ 口 一 ㇆ 灬", "面": "一 ノ 囗 丨 丨 二" }
     }
   ]
 }

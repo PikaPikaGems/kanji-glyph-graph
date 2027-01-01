@@ -111,6 +111,10 @@
       "kanji": "肉",
       "why": "肉 has the same 人 twice, so it is 冂 人 人."
     },
+    "䒑 = 丷 一": {
+      "kanji": "立",
+      "why": "立 is 亠 丷 一 by override, and a run doesn't apply to an override."
+    },
     "林 = 木 木": {
       "kanji": "森",
       "why": "Three trees: 木 木 木 says more than 木 林."

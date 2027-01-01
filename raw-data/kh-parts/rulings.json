@@ -462,9 +462,9 @@
     },
     {
       "date": "2027-01-01",
-      "where": "review of the overrides that #94's check took out",
-      "note": "The user called 丨 艮 questionable, so 良 keeps the parts it had. Not decided for good.",
-      "parts": { "良": "丶 艮" }
+      "where": "#100",
+      "note": "Not decided: the user isn't sure about 良 and 立, so both keep the parts they had until they are revisited.",
+      "parts": { "良": "丶 艮", "立": "亠 丷 一" }
     }
   ]
 }

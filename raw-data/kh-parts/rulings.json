@@ -487,6 +487,12 @@
         "肉": "内 人",
         "革": "廿 口 十"
       }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "#38",
+      "note": "羊 is split the same way as the right side of 様. 半 keeps its parts.",
+      "parts": { "羊": "丷 三 丨", "半": "丷 二 丨" }
     }
   ]
 }

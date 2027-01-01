@@ -603,13 +603,13 @@
     },
     "WaniKani parts": {
       "parts": 42,
-      "kanji": 272,
+      "kanji": 273,
       "usedBy1": 1,
       "usedBy2": 1,
       "list": [
         {
           "part": "丷",
-          "kanji": 35
+          "kanji": 36
         },
         {
           "part": "𠆢",
@@ -855,13 +855,13 @@
     },
     "others": {
       "parts": 21,
-      "kanji": 77,
+      "kanji": 76,
       "usedBy1": 4,
       "usedBy2": 7,
       "list": [
         {
           "part": "䒑",
-          "kanji": 13
+          "kanji": 12
         },
         {
           "part": "龶",
@@ -1734,7 +1734,7 @@
     "parts": [
       {
         "part": "䒑",
-        "kanji": 13
+        "kanji": 12
       },
       {
         "part": "龶",
@@ -1984,7 +1984,7 @@
     "parts": [
       {
         "part": "丷",
-        "kanji": 35
+        "kanji": 36
       },
       {
         "part": "𠆢",
@@ -2387,8 +2387,8 @@
     "orderByStrokeKinds": 32
   },
   "decidedBy": {
-    "KanjiVG": 2087,
-    "override": 237,
+    "KanjiVG": 2086,
+    "override": 238,
     "KanjiVG, with small pieces": 92,
     "KanjiVG coarsest cut": 10
   }

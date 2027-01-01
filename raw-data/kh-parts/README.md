@@ -39,7 +39,10 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
 2. **Candidates: every depth of KanjiVG's tree** (場: `土 昜`, `土 旦 勿`,
    `土 日 一 勿`). A KanjiVG piece only counts if it has as many strokes as
    the character it is named after (研's two "干" halves have 2 strokes
-   each, so they don't). A part KanjiVG draws in two pieces around another
+   each, so they don't), and only if it is drawn like it: 卩 drawn with a
+   bend is 㔾 (厄 範, as in 犯), and 牛 whose vertical stops at the lower bar
+   (告) has no name, like the same shape in 先: both are `ノ 土`
+   (`kanjivgRenames`; user, 2027-01-01). A part KanjiVG draws in two pieces around another
    is one part (国: 囗's first two strokes, then 玉, then 囗's last line is
    `囗 玉`). A cut that names the kanji itself is skipped, and so is a cut
    with a part a phone may not draw: CJK Extension B or later (𥝢 in 黎, 𮥶
@@ -143,7 +146,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      2026-12-21, #71; `joinParts`); far apart (亦 赤) it is not.
    - `joinParts`: neighbours in the list that show as the part they make
      together, in every kanji where they meet: 一 一 一 is 三 (言 `丶 三 口`),
-     日 丨 一 一 is 日 土 (里), 一 一 is 二, 尸 口 辛 is 辟 (user, 2026-12-31). The runs apply in the
+     日 丨 一 一 is 日 土 (里), ノ 一 丨 一 is ノ 土 (先 告), 一 一 is 二, 尸 口 辛 is 辟 (user, 2026-12-31). The runs apply in the
      order written. It doesn't apply to an override, so an override keeps
      an exception (立 `亠 丷 一`, 堅 `臣 又 土`). Use a run, not an override
      per kanji, when 2 or more kanji need the same fix.
@@ -213,7 +216,10 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
   "strokeChars": { "㇗": "𠃊", "㇙": "レ" }, // KanjiVG stroke type → the character shown
   "sameStrokes": { "㇏": "㇔" }, // stroke types the repeat check reads as one
   "strokeKinds": { "horizontal": "㇐㇀" }, // stroke kinds for the order check; the rest are "turning"
-  "kanjivgRenames": { "renames": { "𠔉": "龹" } }, // parts KanjiVG names after another shape, renamed as its trees are read
+  "kanjivgRenames": {
+    "renames": { "𠔉": "龹" }, // parts KanjiVG names after another shape, renamed as its trees are read
+    "byStrokes": { "卩": { "㇆㇟": "㔾" } }, // the same, only where the part is drawn with these strokes; "" takes the name off (rule 2)
+  },
   "displayAs": { "乂": "メ" }, // shown as this
   "formsByStrokes": { "冫": { "㇔㇀": "冫", "㇔㇔": "⺀", "apart": "丶" } },
   "formsInKanji": { "forms": { "人": { "𠆢": "金食会…" } } }, // rule 7

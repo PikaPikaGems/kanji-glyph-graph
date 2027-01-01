@@ -289,12 +289,12 @@ Loose strokes are harder to remember than a named part.
 | 亥 | 亠 く ノ 人 |
 | 丑 | 𠃍 丨 二 |
 
-## Kanji with a non-kanji part that only 1 kanji uses (14)
+## Kanji with a non-kanji part that only 1 kanji uses (13)
 
 A part learners meet this rarely is little help. The part in question is in brackets.
 
 ```
-心降氏我興麗髪既骨犯乃捗侯熙
+心降氏我興麗髪既骨乃捗侯熙
 ```
 
 | Kanji | Parts |
@@ -308,7 +308,6 @@ A part learners meet this rarely is little help. The part in question is in brac
 | 髪 | [長*] 彡 友 |
 | 既 | 艮* [旡] |
 | 骨 | [冎] 月 |
-| 犯 | ⺨ [㔾] |
 | 乃 | ノ [𠄎] |
 | 捗 | 扌 [步] |
 | 侯 | 亻 [ユ] 矢 |
@@ -437,7 +436,7 @@ Shapes we named ourselves: are they worth learning?
 
 ## Radicals shown in more than one form (9)
 
-The same radical listed as different characters (卩 in 氾, 㔾 in 犯). Learners may see them as two parts; check that each form matches how it is drawn.
+The same radical listed as different characters (卩 in 印, 㔾 in 犯). Learners may see them as two parts; check that each form matches how it is drawn.
 
 | Radical no. | Form | Kanji |
 | --- | --- | --- |
@@ -445,8 +444,8 @@ The same radical listed as different characters (卩 in 氾, 㔾 in 犯). Learne
 | 10 | 兀 | 光西微尭 |
 | 58 | ヨ | 事当録急君争伊雪緑隠妻兼唐尋穏剥粛禄庸捷彗 |
 | 58 | 彑 | 互彙 |
-| 26 | 卩 | 報印服即範却叩卸宛厄怨氾昂苑卯 |
-| 26 | 㔾 | 犯 |
+| 26 | 卩 | 報印服即却叩卸昂卯 |
+| 26 | 㔾 | 範犯宛厄怨氾苑 |
 | 61 | 忄 | 情性快悩憶怖慣慢忙怪懐悔悟憧慎恒惜愉惨慌憎悦恨慨憤悼惧惰憾慄憬怜悌惇惟 |
 | 61 | ⺗ | 添恭慕 |
 | 18 | 刂 | 前利別制帰判割削創則到列劇剤刺刊刻刷副剣刑剛罰刈剥剰班剖刹 |

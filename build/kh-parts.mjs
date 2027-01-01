@@ -33,27 +33,33 @@ const readJson = (...parts) =>
 
 /**
  * KanjiVG's trees with the parts it names after a character of another shape
- * renamed (ours.json "kanjivgRenames"): 巻's top is 龹, not 𠔉.
+ * renamed (ours.json "kanjivgRenames"): always ("renames": 巻's top is 龹, not
+ * 𠔉), or only where it is drawn with these strokes ("byStrokes": 卩 drawn ㇆㇟
+ * is 㔾). Renamed to "", a part has no name, and the rules split it.
  */
-const renameElements = (node, renames) =>
-  Array.isArray(node)
-    ? [
-        renames[node[0]] ?? node[0],
-        node[1],
-        node[2],
-        ...node.slice(3).map((child) => renameElements(child, renames)),
-      ]
-    : node;
+const renameElements = (node, { renames, byStrokes }) => {
+  if (!Array.isArray(node)) return node;
+  const [name, ...rest] = node;
+  const drawn = byStrokes[name] && strokeTypes(node).join("");
+  return [
+    renames[name] ?? byStrokes[name]?.[drawn] ?? name,
+    ...rest.slice(0, 2),
+    ...rest
+      .slice(2)
+      .map((child) => renameElements(child, { renames, byStrokes })),
+  ];
+};
+
+/** The stroke types under a KanjiVG element, in writing order. */
+const strokeTypes = (node) =>
+  Array.isArray(node) ? node.slice(3).flatMap(strokeTypes) : [node];
 
 const readKanjivg = (rawDir) => {
-  const { renames } = readJson(rawDir, "kh-parts", "ours.json").kanjivgRenames;
+  const ours = readJson(rawDir, "kh-parts", "ours.json").kanjivgRenames;
   return Object.fromEntries(
     Object.entries(readJson(rawDir, "external", "kanjivg.json")).map(
       // A character's own drawing keeps its name.
-      ([char, node]) => [
-        char,
-        [char, ...renameElements(node, renames).slice(1)],
-      ]
+      ([char, node]) => [char, [char, ...renameElements(node, ours).slice(1)]]
     )
   );
 };

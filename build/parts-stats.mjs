@@ -944,7 +944,7 @@ reviewChecks.push(
   [
     `## Radicals shown in more than one form (${splitRadicals.length})`,
     "",
-    "The same radical listed as different characters (卩 in 氾, 㔾 in 犯). Learners may see them as two parts; check that each form matches how it is drawn.",
+    "The same radical listed as different characters (卩 in 印, 㔾 in 犯). Learners may see them as two parts; check that each form matches how it is drawn.",
     "",
     table(
       ["Radical no.", "Form", "Kanji"],

@@ -141,7 +141,6 @@
     "生": ["𠂉", "土"],
     "子": ["了", "一"],
     "目": ["日", "一"],
-    "先": ["ノ", "土", "儿"],
     "火": ["丷", "人"],
     "金": ["𠆢", "王", "丷"],
     "父": ["八", "メ"],
@@ -309,7 +308,12 @@
   },
   "kanjivgRenames": {
     "why": "Parts KanjiVG names after a character of another shape. The top of 券 巻 圏 藤 is 龹 (two short dots pointing in, 丷), not 𠔉 (a wide 八 on top); KanjiVG itself calls the same shape 龹 in 騰, and marks 𠔉 a variant in 券 巻 (user, 2026-12-29).",
-    "renames": { "𠔉": "龹" }
+    "renames": { "𠔉": "龹" },
+    "byStrokesWhy": "Only where the part is drawn with these strokes (user, 2027-01-01). 卩 ends in a straight vertical (印 命); drawn with a bend it is 㔾, as in 犯, so 厄 怨 苑 宛 氾 範 say 㔾 too. 牛's vertical goes through the lower bar (物 件); in 告 it stops there, as at the top of 先, so it is not 牛: it has no name, and joinParts makes it ノ 土 in both.",
+    "byStrokes": {
+      "卩": { "㇆㇟": "㔾" },
+      "牛": { "㇒㇐㇑㇐": "" }
+    }
   },
   "displayAs": {
     "乂": "メ",
@@ -455,6 +459,7 @@
       ["一 一 一", "三"],
       ["日 丨 一 一", "日 土"],
       ["一 一", "二"],
+      ["ノ 一 丨 一", "ノ 土"],
       ["ノ 一", "ナ"],
       ["一 ノ 厶", "ナ 厶"],
       ["人 一", "𠆢 一"],
@@ -604,10 +609,6 @@
     "ユ": [
       "侯",
       "3 kanji have it: 候 喉 have it inside 侯, and it is a basic shape learners know from katakana (user, 2026-12-26, #82)"
-    ],
-    "㔾": [
-      "犯",
-      "not reviewed yet (#48)"
     ],
     "旡": [
       "既",

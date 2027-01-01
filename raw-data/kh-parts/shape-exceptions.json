@@ -107,10 +107,6 @@
       "kanji": "告",
       "why": "The top of 告 is ノ 土, as in 先 (user, 2027-01-01), and its lower line is the long one. 吉 has 士."
     },
-    "内 = 冂 人": {
-      "kanji": "肉",
-      "why": "肉 has the same 人 twice, so it is 冂 人 人."
-    },
     "䒑 = 丷 一": {
       "kanji": "立",
       "why": "立 is 亠 丷 一 by override, and a run doesn't apply to an override."

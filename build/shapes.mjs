@@ -129,8 +129,11 @@ const pairUp = (cost) => {
   return colOf;
 };
 
-/** How different two drawings with the same number of strokes are. */
-export const difference = (a, b) => {
+/**
+ * How different two drawings with the same number of strokes are. `inOrder`
+ * compares them in writing order only, which is much faster.
+ */
+export const difference = (a, b, { inOrder: orderOnly = false } = {}) => {
   const n = a.points.length;
   const apart = (i, j) =>
     mean(a.points[i].map((p, k) => distance(p, b.points[j][k])));
@@ -149,7 +152,7 @@ export const difference = (a, b) => {
     );
   };
   const inOrder = total(a.points.map((_, i) => i));
-  if (inOrder <= TRY_OTHER_ORDER || n === 1) return inOrder;
+  if (orderOnly || inOrder <= TRY_OTHER_ORDER || n === 1) return inOrder;
   const paired = pairUp(
     a.points.map((_, i) => b.points.map((_, j) => apart(i, j)))
   );

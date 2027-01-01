@@ -476,6 +476,39 @@
       "where": "raw-data/kh-parts/shape-exceptions.json, apart",
       "note": "音 isn't 章's sound hint, but it is a kanji, so it stays one part. 章 is on #11's list of wraps to review.",
       "parts": { "章": "音 十" }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "review of the scoring (`pnpm run score`)",
+      "note": "The user picked these four of the scoring's splits. Neither split of 疎 島 鳥 烏 面 looked good to them.",
+      "parts": {
+        "頬": "夹 頁",
+        "瓦": "工 乙 丶",
+        "肉": "内 人",
+        "革": "廿 口 十"
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "#38",
+      "note": "羊 is split the same way as the right side of 様. 半 keeps its parts.",
+      "parts": { "羊": "丷 三 丨", "半": "丷 二 丨" }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "review of the scoring (`pnpm run score`)",
+      "note": "Both to revisit later. The first stroke of 疎 is フ, as in 丞; 乛 stays in 皮 and 慶, where it is a long flat line with a tiny hook. 鳥 and 島 keep their parts.",
+      "parts": {
+        "疎": "フ 止 束",
+        "鳥": "白 一 ㇆ 灬",
+        "島": "白 一 ㇆ 山"
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "review of the scoring (`pnpm run score`)",
+      "note": "For now: no split of these two looked good to the user yet, so both keep the parts they had until they are revisited.",
+      "parts": { "烏": "ノ 口 一 ㇆ 灬", "面": "一 ノ 囗 丨 丨 二" }
     }
   ]
 }

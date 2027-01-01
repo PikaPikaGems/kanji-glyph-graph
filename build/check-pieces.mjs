@@ -1,11 +1,13 @@
 /**
  * Checks that every piece earns its place (#36; user, 2027-01-01). A KH part
  * that is a kanji the app ships is free, and a sound hint helps with reading.
- * Any other piece is one more thing to learn, so it must
+ * Any other piece is one more thing to learn, so one of these must hold:
  *
- * - be a KH part of MIN_KANJI or more kanji, and
- * - bring one of them from FEW_PARTS or more parts to fewer: 帚 makes 帰
- *   刂 帚, not 刂 ヨ 冖 巾.
+ * - MIN_KANJI or more kanji have it as a KH part, and it brings one of them
+ *   from FEW_PARTS or more parts to fewer: 帚 makes 帰 刂 帚, not 刂 ヨ 冖 巾;
+ * - MANY_KANJI or more kanji have it (歹);
+ * - MIN_KANJI_SIMPLE or more kanji have it, and its shape is very simple, at
+ *   most SIMPLE_STROKES strokes (丂 丩).
  *
  * A single stroke can't be split, so it only has to be in 2 or more kanji.
  *
@@ -20,6 +22,9 @@
 const MIN_KANJI = 3;
 const MIN_KANJI_STROKE = 2;
 const FEW_PARTS = 4;
+const MANY_KANJI = 6;
+const MIN_KANJI_SIMPLE = 4;
+const SIMPLE_STROKES = 3;
 
 /**
  * @param {object} input
@@ -30,6 +35,7 @@ const FEW_PARTS = 4;
  *        KH parts as nodes: what is inside a piece
  * @param {(name: string) => string} input.shownAs  a name or stroke type as a
  *        parts list shows it
+ * @param {(part: string) => number} input.strokesOf  a part's stroke count
  * @param {Record<string, [kanji: string, why: string]>} input.exceptions
  * @returns {string[]} problems, empty when every piece earns its place
  */
@@ -39,6 +45,7 @@ export const checkPieces = ({
   soundPartOf,
   graphs,
   shownAs,
+  strokesOf,
   exceptions,
 }) => {
   const free = new Set([...kanjiList, ...Object.values(soundPartOf)]);
@@ -75,7 +82,13 @@ export const checkPieces = ({
     if (kanji.length < min) {
       return `is a part of only ${kanji.join(" ")}, not of ${min} or more kanji`;
     }
-    if (split == null) return null;
+    if (split == null || kanji.length >= MANY_KANJI) return null;
+    if (
+      kanji.length >= MIN_KANJI_SIMPLE &&
+      strokesOf(piece) <= SIMPLE_STROKES
+    ) {
+      return null;
+    }
     const saves = kanji.some((k) => {
       const now = khParts[k].length;
       const copies = khParts[k].filter((part) => part === piece).length;

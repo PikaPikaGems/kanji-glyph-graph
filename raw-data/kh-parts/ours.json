@@ -351,9 +351,11 @@
     }
   },
   "splitPieces": {
-    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 兪's 巜 is く twice, because 巜 would be in only one kanji (user, 2026-12-26, #82). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14). 尤 is no longer split (user, 2026-12-29): only 就 and 稽 have it, and both had 尢 with the dot. 粦 and 㐱 (user, 2026-12-26, #84) were parts as sound parts (#3, #70), but the app gives neither a sound hint now, and both split into parts learners know. 埶 is 坴 丸 (user, 2026-12-26, #84): 坴 is a part of 熱 勢 陸 睦. 夋 臤 甬 (user, 2026-12-26, #84) were parts as sound parts (#70), but give no sound hint now; revisit in #86. 屰 冘 咸 爻 (user, 2026-12-29): each is in only 2 kanji, gives no sound hint, and splits into parts learners know. 逆 is 䒑 屮 ⻌, 沈 is 氵 冖 儿 like 深 and 探, 感 is 戌 口 心. 戠 is no longer split (user, 2026-12-21, #70): it is the sound part of 職 識 織, which now show it whole.",
+    "why": "Round 1 review (user, 2026-12-14): these pieces show as parts learners know. The app's font draws 䍃 and 爰 in their old form, which doesn't look like the piece in 揺 or 援. Round 2 (user, 2026-12-14): pieces used in only 1-2 kanji that split into at most 4 parts learners know, from 尹 on; the user's Round 2 calls, from 劵 on. 雍 廌 睿 兪 (user, 2026-12-14): each is in only one kanji, so it is split even though 薦 and 叡 then have 7 parts and 喩 5 (Round 3 looks at kanji with 5+ parts). 兪's 巜 is く twice, because 巜 would be in only one kanji (user, 2026-12-26, #82). 夅 (user, 2026-12-14): 降 = ⻖ 夂 㐄. The middle of 鹿 慶 薦 is written 𠃍, 丨, 丨, 一 (a corner, two verticals, then the bottom line), so コ, whose two strokes are not written in a row, shows as 𠃍 丨 一 (user, 2026-12-14). 尤 is no longer split (user, 2026-12-29): only 就 and 稽 have it, and both had 尢 with the dot. 粦 and 㐱 (user, 2026-12-26, #84) were parts as sound parts (#3, #70), but the app gives neither a sound hint now, and both split into parts learners know. 埶 is 坴 丸 (user, 2026-12-26, #84): 坴 is a part of 熱 勢 陸 睦. 夋 臤 甬 (user, 2026-12-26, #84) were parts as sound parts (#70), but give no sound hint now; revisit in #86. 耂 and 釆 (user, 2027-01-01): 耂 was kept as a sound part (#78), but gives no sound hint now, and its 4 kanji have 3 parts without it; 釆 is in only 2 kanji. 屰 冘 咸 爻 (user, 2026-12-29): each is in only 2 kanji, gives no sound hint, and splits into parts learners know. 逆 is 䒑 屮 ⻌, 沈 is 氵 冖 儿 like 深 and 探, 感 is 戌 口 心. 戠 is no longer split (user, 2026-12-21, #70): it is the sound part of 職 識 織, which now show it whole.",
     "pieces": {
       "亼": ["𠆢", "一"],
+      "耂": ["土", "丿"],
+      "釆": ["丿", "米"],
       "屰": ["䒑", "屮"],
       "冘": ["冖", "儿"],
       "咸": ["戌", "口"],
@@ -450,7 +452,7 @@
     "pairs": { "㇔㇒": "丷" }
   },
   "joinParts": {
-    "why": "Neighbours in the picked list that show as the part they make together, wherever they meet (user, 2026-12-31): each replaces the same fix written out per kanji in overrides. The runs apply in this order, so 一 一 一 is 三 before 一 一 is 二, and 亅 ノ 丶 is 小 (赤 亦) before ノ 丶 is 冫*. 一 一 一 gives 言 丶 三 口 (user, 2026-12-31; it was 亠 二 口), and 日 丨 一 一 gives 里 日 土 (user, 2026-12-31; it was 日 丨 二: 土's vertical runs up through 日, like 木's in 果). A run must hold for every kanji it meets: an override keeps the exceptions (立 is 亠 丷 一, 堅 is 臣 又 土). Tried and left out: 一 ノ is not always ナ (石), and 丨 一 一 without 日 is not 土 (印). 一 丨 丨 一 and 廾 一 are 龷, ノ レ 卩 is 卬, and 冂 口 is 冋, because they are drawn the same wherever they meet (散 昂 向; found by build/check-shapes.mjs, 2027-01-01). The runs apply again after repeated single strokes are added (散 一 丨 丨 一 月 攵).",
+    "why": "Neighbours in the picked list that show as the part they make together, wherever they meet (user, 2026-12-31): each replaces the same fix written out per kanji in overrides. The runs apply in this order, so 一 一 一 is 三 before 一 一 is 二, and 亅 ノ 丶 is 小 (赤 亦) and 土 ノ 丶 日 is 者 丶 (賭 箸) before ノ 丶 is 冫*. 一 一 一 gives 言 丶 三 口 (user, 2026-12-31; it was 亠 二 口), and 日 丨 一 一 gives 里 日 土 (user, 2026-12-31; it was 日 丨 二: 土's vertical runs up through 日, like 木's in 果). A run must hold for every kanji it meets: an override keeps the exceptions (立 is 亠 丷 一, 堅 is 臣 又 土). Tried and left out: 一 ノ is not always ナ (石), and 丨 一 一 without 日 is not 土 (印). 一 丨 丨 一 and 廾 一 are 龷, ノ レ 卩 is 卬, and 冂 口 is 冋, because they are drawn the same wherever they meet (散 昂 向; found by build/check-shapes.mjs, 2027-01-01). The runs apply again after repeated single strokes are added (散 一 丨 丨 一 月 攵).",
     "runs": [
       ["一 一 一", "三"],
       ["日 丨 一 一", "日 土"],
@@ -465,6 +467,7 @@
       ["人 一", "𠆢 一"],
       ["丷 一", "䒑"],
       ["亅 ノ 丶", "小"],
+      ["土 ノ 丶 日", "者 丶"],
       ["ノ 丶", "冫*"],
       ["尸 口 辛", "辟"],
       ["𠂉 日 夂", "复"],
@@ -485,8 +488,7 @@
       ["土 八 夂", "夌"],
       ["土 儿 夂", "夌"],
       ["十 戈", "𢦏"],
-      ["艹 口 夫", "𦰩"],
-      ["耂 丶 日", "者 丶"]
+      ["艹 口 夫", "𦰩"]
     ]
   },
   "overrideStrokeExceptions": {
@@ -600,7 +602,7 @@
     "chars": "𠂉𦰩𠦝𠆢𠂢𧘇𢦏𦥑"
   },
   "pieceExceptions": {
-    "why": "A piece that is not a shipped kanji or a sound hint has to earn its place: it is a KH part of 3 or more kanji and brings one of them from 4 or more parts to fewer; a single stroke is in 2 or more (user, 2027-01-01; before, 2 or more kanji was enough for any piece, #48). These are kept for now, each with its kanji and the reason (PikaPikaGems/kanji-heatmap#535 and #84 track revisiting them). The build fails on any other, and on an entry that no longer holds (build/check-pieces.mjs).",
+    "why": "A piece that is not a shipped kanji or a sound hint has to earn its place: it is a KH part of 3 or more kanji and brings one of them from 4 or more parts to fewer, or 6 or more kanji have it (歹), or 4 or more have it and it has at most 3 strokes (丂 丩); a single stroke is in 2 or more (user, 2027-01-01; before, 2 or more kanji was enough for any piece, #48). These are kept for now, each with its kanji and the reason (PikaPikaGems/kanji-heatmap#535 and #84 track revisiting them). The build fails on any other, and on an entry that no longer holds (build/check-pieces.mjs).",
     "parts": {
       "長*": ["髪", "長 with 7 strokes; learners know 長, unlike 髟, which only 髪 has (user, 2026-12-26, #82)"],
       "ユ": ["侯", "3 kanji have it: 候 喉 have it inside 侯, and it is a basic shape learners know from katakana (user, 2026-12-26, #82)"],
@@ -629,13 +631,7 @@
       "叚": ["暇霞", "暇 and 霞 would have 8 or more parts (#3)"],
       "尤": ["就稽", "not split, so neither shows 尢 and a loose dot (user, 2026-12-29)"],
       "乡": ["郷擁", "郷 would have 5 parts and 擁 6; not reviewed yet"],
-      "禸": ["離璃", "離 and 璃 would have 7 parts; not reviewed yet"],
-      "釆": ["番釈", "ノ 米 would do in both, still 3 parts; not reviewed yet"],
-      "廴": ["建延廻廷", "a radical learners know, and its strokes make no part"],
-      "歹": ["残死列殊殖殉", "the radical of 死; 一 夕 would do, still 3 parts in most; not reviewed yet"],
-      "耂": ["者考老孝", "the radical of 老; was a sound part (#78), but gives no sound hint now. 土 ノ would do; not reviewed yet"],
-      "丂": ["考号薦巧朽", "without it, two bare strokes ノ ㇉; not reviewed yet"],
-      "丩": ["収叫糾赳", "without it, two bare strokes 丨 レ; not reviewed yet"]
+      "禸": ["離璃", "離 and 璃 would have 7 parts; not reviewed yet"]
     }
   }
 }

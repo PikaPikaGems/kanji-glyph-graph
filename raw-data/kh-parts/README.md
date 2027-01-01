@@ -382,8 +382,8 @@ How good it is (2027-01-01), on kanji its weights never saw:
 | The user decided them           | 113 of 172, 65.7%   |
 | Written by hand, nobody decided | 78 of 136, 57.4%    |
 
-- It can find mistakes the checks miss: 頬 is `夫 丷 頁`, while 狭 挟 峡 have
-  `夹`.
+- It can find mistakes the checks miss: 頬 was `夫 丷 頁`, while 狭 挟 峡 have
+  `夹`. The user took its split for 頬 瓦 肉 革 (after the table was made).
 - It can't decide alone. Many of its other splits are no better or worse (升
   `ノ ノ 十`, 餅 with `龹`), so each one still has to be judged.
 - It doesn't replace `rulings.json`: a third of the user's decisions are

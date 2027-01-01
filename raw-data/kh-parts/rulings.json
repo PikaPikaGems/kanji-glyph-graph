@@ -476,6 +476,17 @@
       "where": "raw-data/kh-parts/shape-exceptions.json, apart",
       "note": "音 isn't 章's sound hint, but it is a kanji, so it stays one part. 章 is on #11's list of wraps to review.",
       "parts": { "章": "音 十" }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "review of the scoring (`pnpm run score`)",
+      "note": "The user picked these four of the scoring's splits. Neither split of 疎 島 鳥 烏 面 looked good to them.",
+      "parts": {
+        "頬": "夹 頁",
+        "瓦": "工 乙 丶",
+        "肉": "内 人",
+        "革": "廿 口 十"
+      }
     }
   ]
 }

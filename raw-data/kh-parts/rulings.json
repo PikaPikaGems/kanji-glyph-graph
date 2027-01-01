@@ -470,6 +470,12 @@
       "date": "2027-01-01",
       "where": "raw-data/kh-parts/README.md, rule 7",
       "parts": { "準": "氵 隹 十", "黙": "里 犬 灬" }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "raw-data/kh-parts/shape-exceptions.json, apart",
+      "note": "音 isn't 章's sound hint, but it is a kanji, so it stays one part. 章 is on #11's list of wraps to review.",
+      "parts": { "章": "音 十" }
     }
   ]
 }

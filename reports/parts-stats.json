@@ -6,8 +6,8 @@
   ],
   "partsPerKanji": {
     "1": 16,
-    "2": 1766,
-    "3": 488,
+    "2": 1764,
+    "3": 490,
     "4": 138,
     "5": 14,
     "6": 1,
@@ -16,15 +16,15 @@
   },
   "allKanjiByPartCount": {
     "1": 16,
-    "2": 1766,
-    "3": 488,
+    "2": 1764,
+    "3": 490,
     "4": 138,
     "5+": 18
   },
   "khParts": {
-    "distinct": 757,
+    "distinct": 756,
     "byKind": {
-      "shipped kanji": 562,
+      "shipped kanji": 561,
       "radical": 88,
       "shared with WaniKani": 42,
       "single stroke": 12,
@@ -35,24 +35,24 @@
       "all": {
         "0": 0,
         "1": 199,
-        "2": 143,
-        "3": 87,
+        "2": 145,
+        "3": 84,
         "4": 61,
-        "5–9": 135,
-        "10–19": 69,
-        "20–49": 46,
+        "5–9": 134,
+        "10–19": 71,
+        "20–49": 45,
         "50–99": 12,
         "100+": 5
       },
       "shipped kanji": {
         "0": 0,
         "1": 186,
-        "2": 119,
-        "3": 63,
+        "2": 121,
+        "3": 60,
         "4": 35,
-        "5–9": 89,
-        "10–19": 38,
-        "20–49": 22,
+        "5–9": 88,
+        "10–19": 40,
+        "20–49": 21,
         "50–99": 7,
         "100+": 3
       },
@@ -121,7 +121,7 @@
   "partsToLearn": {
     "traditional radicals": {
       "parts": 88,
-      "kanji": 1394,
+      "kanji": 1395,
       "usedBy1": 2,
       "usedBy2": 5,
       "list": [
@@ -158,15 +158,15 @@
           "kanji": 45
         },
         {
+          "part": "隹",
+          "kanji": 39
+        },
+        {
           "part": "亠",
           "kanji": 38
         },
         {
           "part": "冖",
-          "kanji": 38
-        },
-        {
-          "part": "隹",
           "kanji": 38
         },
         {
@@ -202,12 +202,12 @@
           "kanji": 28
         },
         {
-          "part": "广",
+          "part": "灬",
           "kanji": 26
         },
         {
-          "part": "灬",
-          "kanji": 25
+          "part": "广",
+          "kanji": 26
         },
         {
           "part": "儿",
@@ -2390,9 +2390,9 @@
     "orderByStrokeKinds": 32
   },
   "decidedBy": {
-    "KanjiVG": 2083,
-    "override": 241,
-    "KanjiVG, with small pieces": 92,
+    "KanjiVG": 2087,
+    "override": 236,
+    "KanjiVG, with small pieces": 93,
     "KanjiVG coarsest cut": 10
   }
 }

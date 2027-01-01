@@ -1,0 +1,481 @@
+{
+  "why": "The user's decisions on breakdowns, as the issues and the notes in this folder record them, oldest first. build/check-rulings.mjs fails the build when the data stops matching one. The newest ruling on a kanji or a piece is the one that counts, so a changed mind is a new ruling at the end, not an edit. \"parts\": the parts a kanji has, in any order (the writing order is proved elsewhere). \"notParts\": pieces no kanji shows. \"areParts\": pieces that stay parts. Only what the user decided belongs here: what a check or a rule gives does not.",
+  "rulings": [
+    {
+      "date": "2026-12-14",
+      "where": "#1",
+      "note": "For now.",
+      "parts": {
+        "免": "ク 中 儿"
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "where": "#2",
+      "parts": {
+        "追": "ノ 㠯 ⻌",
+        "師": "ノ 㠯 一 巾",
+        "帥": "ノ 㠯 巾",
+        "阜": "ノ 㠯 十",
+        "脈": "月 𠂢",
+        "派": "氵 𠂢",
+        "成": "ノ ㇆ 戈",
+        "缶": "午 凵",
+        "善": "羊 䒑 口",
+        "黎": "禾 勹 ノ 人 氺",
+        "獣": "⺍ 田 一 口 犬"
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "where": "#3",
+      "parts": {
+        "行": "彳 二 亅",
+        "橘": "木 矛 冏",
+        "縁": "糸 彑 豕",
+        "蔑": "艹 罒 戌",
+        "滅": "氵 戌 火",
+        "傍": "亻 立 冖 方",
+        "弟": "丷 弔 ノ",
+        "燦": "火 卜 夕 又 米",
+        "極": "木 二 ㇉ 口 又",
+        "葛": "艹 日 勹 人 𠃊",
+        "擁": "扌 亠 乡 隹",
+        "叡": "卜 冖 一 人 八 目 又",
+        "降": "⻖ 夂 㐄"
+      },
+      "notParts": "亍 矞 彖 戍 烕 旁 弚 粲 亟 曷 畄 雍 廌 睿 兪 夅",
+      "areParts": "屰 咸 丗 粦 奐 睘 叚 冏 冎"
+    },
+    {
+      "date": "2026-12-14",
+      "where": "raw-data/kh-parts/README.md, rule 5",
+      "parts": {
+        "粛": "ヨ 米 ノ 丨"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "where": "#23",
+      "parts": {
+        "果": "日 木",
+        "制": "牛 冂 刂",
+        "丞": "乛 水 一",
+        "業": "业 羊 八",
+        "毅": "亠 丷 豕 殳",
+        "甫": "十 月 丶",
+        "垂": "ノ 一 艹 土",
+        "卿": "卯 白 二",
+        "我": "手 戈*",
+        "倉": "𠆢 戸 一 口",
+        "熙": "臣* 巳 灬",
+        "兼": "䒑 ヨ 丨 丨 八",
+        "卸": "ノ 二 止 卩",
+        "巨": "匚 コ"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "where": "#9",
+      "parts": {
+        "寒": "宀 井 一 八 ⺀",
+        "塞": "宀 井 一 八 土"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "where": "#10",
+      "parts": {
+        "重": "千 日 二"
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "where": "raw-data/kh-parts/README.md, rule 5",
+      "areParts": "𧘇*"
+    },
+    {
+      "date": "2026-12-15",
+      "where": "overrideStrokeExceptions in raw-data/kh-parts/ours.json",
+      "parts": {
+        "以": "レ 丶 人"
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "where": "#27",
+      "notParts": "釒 飠 𩙿 ⻞"
+    },
+    {
+      "date": "2026-12-20",
+      "where": "#33",
+      "parts": {
+        "也": "㇆ 丨 乚",
+        "七": "一 乚",
+        "巴": "𠃍 丨 一 乚"
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "where": "#39",
+      "parts": {
+        "華": "艹 一 艹 干",
+        "奉": "二 大 干",
+        "盾": "厂 十 目",
+        "胤": "ノ 幺 月 乚",
+        "様": "木 丷 三 氺",
+        "然": "夕* 犬 灬",
+        "祭": "夕* 又 示"
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "where": "#7",
+      "parts": {
+        "鹿": "广 罒* 比",
+        "慶": "广 罒* 乛 心 夂",
+        "薦": "艹 广 罒* 丂 灬"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#42",
+      "parts": {
+        "臣": "丨 一 丨 𠃍 工",
+        "非": "丨 三 丨 三",
+        "龍": "立 月 一 ㇉ 一 乚 三",
+        "亜": "二 口 丨 丨",
+        "州": "丶 川 丶 丶",
+        "赤": "土 ノ 小",
+        "亦": "亠 ノ 小",
+        "印": "ノ 丨 二 卩",
+        "雨": "一 巾 ⺀ ⺀"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#44",
+      "parts": {
+        "羽": "㇆ 冫 ㇆ 冫"
+      },
+      "notParts": "习"
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#49",
+      "note": "The ones #61 calls agreed.",
+      "parts": {
+        "用": "月 丨",
+        "手": "ノ 二 亅",
+        "力": "㇆ ノ",
+        "女": "く ノ 一",
+        "川": "ノ 丨 丨",
+        "二": "一 一",
+        "口": "丨 𠃍 一",
+        "了": "フ 亅",
+        "十": "一 丨",
+        "毛": "ノ 二 乚",
+        "夕": "ク 丶",
+        "又": "フ ㇏",
+        "丁": "一 亅",
+        "己": "コ 乚",
+        "才": "丁 ノ",
+        "皿": "口 丨 丨",
+        "寸": "丁 丶",
+        "刀": "㇆ ノ",
+        "弓": "コ ㇉",
+        "巳": "コ 乚"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#50",
+      "parts": {
+        "卯": "ノ レ ノ 卩"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#51",
+      "parts": {
+        "収": "丩 又"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#52",
+      "parts": {
+        "候": "亻 丨 ユ 矢",
+        "侯": "亻 ユ 矢"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#53",
+      "parts": {
+        "叱": "口 七",
+        "夜": "亠 亻 夕 ㇏"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#54",
+      "parts": {
+        "人": "人",
+        "入": "入",
+        "八": "八"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#55",
+      "parts": {
+        "牛": "ノ 二 丨"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#56",
+      "parts": {
+        "寡": "宀 頁 刀"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#57",
+      "parts": {
+        "虫": "中 一 丶",
+        "身": "ノ 月 ノ ノ"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#58",
+      "parts": {
+        "捗": "扌 步"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#69",
+      "parts": {
+        "綾": "糸 夌",
+        "陵": "⻖ 夌",
+        "稜": "禾 夌",
+        "崚": "山 夌",
+        "尚": "⺌ 冋",
+        "喬": "呑 冋"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#75",
+      "areParts": "侵* 権* 冫* 戠"
+    },
+    {
+      "date": "2026-12-21",
+      "where": "overrideOrder and overrideStrokeExceptions in raw-data/kh-parts/ours.json",
+      "parts": {
+        "賭": "貝 者 丶",
+        "僅": "亻 堇"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#71",
+      "parts": {
+        "飛": "乙 冫* 升 冫*"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "where": "#62",
+      "note": "The stroke ㇇ shows as フ.",
+      "parts": {
+        "丞": "フ 水 一"
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "where": "raw-data/kh-parts/README.md, rule 8",
+      "areParts": "食* 揺*"
+    },
+    {
+      "date": "2026-12-22",
+      "where": "#77",
+      "note": "Every stroke is in exactly one part.",
+      "parts": {
+        "傍": "亻 亠 丷 冖 方",
+        "縁": "糸 コ 豕"
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "where": "#82",
+      "parts": {
+        "喩": "口 入 一 月 く く",
+        "髪": "長* 彡 友",
+        "鬱": "缶 木 木 冖 メ 丶 丶 丶 丶 凵 匕 彡",
+        "属": "尸 ノ 虫 冂",
+        "網": "糸 冂 䒑 亡",
+        "候": "侯 丨",
+        "婦": "女 帚",
+        "掃": "扌 帚"
+      },
+      "notParts": "巜 髟 鬯 禹",
+      "areParts": "ユ 㐄 旡 長*"
+    },
+    {
+      "date": "2026-12-26",
+      "where": "#84",
+      "parts": {
+        "診": "言 𠆢 彡",
+        "珍": "王 𠆢 彡",
+        "隣": "⻖ 米 舛",
+        "麟": "鹿 米 舛",
+        "旅": "方 𠂉 𠂢*",
+        "衆": "血 𠂢* ノ ノ",
+        "熱": "坴 丸 灬",
+        "勢": "坴 丸 力",
+        "陸": "⻖ 坴",
+        "睦": "目 坴"
+      },
+      "notParts": "㐱 粦 𧘇**",
+      "areParts": "𠂢* 夕* 坴"
+    },
+    {
+      "date": "2026-12-26",
+      "where": "#85",
+      "parts": {
+        "門": "冂 二 冂 二"
+      },
+      "notParts": "日*"
+    },
+    {
+      "date": "2026-12-26",
+      "where": "#86",
+      "parts": {
+        "俊": "亻 允 夂",
+        "賢": "臣 又 貝",
+        "堅": "臣 又 土",
+        "緊": "臣 又 糸",
+        "腎": "臣 又 月",
+        "通": "マ 用 ⻌"
+      },
+      "notParts": "夋 臤 甬"
+    },
+    {
+      "date": "2026-12-28",
+      "where": "#89",
+      "parts": {
+        "別": "口 力 刂",
+        "万": "一 力",
+        "春": "三 人 日",
+        "奉": "三 人 干",
+        "奏": "三 人 天",
+        "泰": "三 人 氺",
+        "実": "宀 三 人"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "where": "#91",
+      "parts": {
+        "之": "丶 フ ㇏"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "where": "#92",
+      "parts": {
+        "貫": "毋 貝"
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "where": "splitPieces, kanjivgRenames and pieceExceptions in raw-data/kh-parts/ours.json",
+      "parts": {
+        "留": "卯* 田",
+        "貿": "卯* 貝",
+        "逆": "䒑 屮 ⻌",
+        "沈": "氵 冖 儿",
+        "感": "戌 口 心"
+      },
+      "notParts": "𠔉 屰 冘 咸 爻",
+      "areParts": "龹 卯* 尤"
+    },
+    {
+      "date": "2026-12-31",
+      "where": "#94",
+      "parts": {
+        "言": "丶 三 口",
+        "里": "日 土"
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "#98",
+      "parts": {
+        "者": "土 ノ 日",
+        "考": "土 ノ 丂",
+        "老": "土 ノ 匕",
+        "孝": "土 ノ 子",
+        "番": "ノ 米 田",
+        "釈": "ノ 米 尺"
+      },
+      "notParts": "耂 釆",
+      "areParts": "歹 丂 丩"
+    },
+    {
+      "date": "2027-01-01",
+      "where": "kanjivgRenames in raw-data/kh-parts/ours.json",
+      "parts": {
+        "厄": "厂 㔾",
+        "怨": "夕 㔾 心",
+        "苑": "艹 夕 㔾",
+        "宛": "宀 夕 㔾",
+        "氾": "氵 㔾",
+        "範": "竹 車 㔾",
+        "告": "ノ 土 口"
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "#97",
+      "note": "人 drawn as a roof is 𠆢 (2026-12-14), here too.",
+      "parts": {
+        "黎": "禾 勹 ノ 𠆢 氺",
+        "叡": "卜 冖 一 八 𠆢 目 又"
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "review of the overrides that #94's check took out",
+      "note": "The user called 氵 白 放, 亻 土 放, 甫 放, 舌 息 and 虍 二 𠃊 wrong, so each kanji keeps the parts it had.",
+      "parts": {
+        "激": "氵 白 方 攵",
+        "傲": "亻 土 方 攵",
+        "敷": "甫 方 攵",
+        "憩": "舌 自 心",
+        "虐": "虍 一 匚"
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "#100",
+      "note": "Not decided: the user isn't sure about 良 and 立, so both keep the parts they had until they are revisited.",
+      "parts": { "良": "丶 艮", "立": "亠 丷 一" }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "raw-data/kh-parts/README.md, rule 7",
+      "parts": { "準": "氵 隹 十", "黙": "里 犬 灬" }
+    },
+    {
+      "date": "2027-01-01",
+      "where": "raw-data/kh-parts/shape-exceptions.json, apart",
+      "note": "音 isn't 章's sound hint, but it is a kanji, so it stays one part. 章 is on #11's list of wraps to review.",
+      "parts": { "章": "音 十" }
+    }
+  ]
+}

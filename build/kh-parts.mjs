@@ -1033,9 +1033,12 @@ export const buildKhParts = ({
       problems.push(
         `kh-parts: ${kanji} has no parts (${result.how}): add an override`
       );
-    } else if (result.parts.length === 1 && result.parts[0] !== kanji) {
+    } else if (
+      result.parts.length === 1 &&
+      (result.parts[0] !== kanji || overrides[kanji] == null)
+    ) {
       problems.push(
-        `kh-parts: ${kanji} has one part, ${result.parts[0]}: list at least two, or the kanji itself`
+        `kh-parts: ${kanji} has one part, ${result.parts[0]}: list at least two, or the kanji itself in an override`
       );
     }
     const unseen = result.parts.filter((part) => !seenOnPhones(part));

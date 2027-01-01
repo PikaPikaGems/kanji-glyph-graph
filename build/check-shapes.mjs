@@ -28,6 +28,7 @@ const SAME_SHAPE = 0.1;
 const MIN_TYPICAL = 3;
 const MAX_TYPICAL = 14;
 
+const byNumber = (strokes) => [...strokes].sort((a, b) => a - b);
 const round = (value) => Math.round(value * 100) / 100;
 
 /**
@@ -36,11 +37,28 @@ const round = (value) => Math.round(value * 100) / 100;
  * @param {Record<string, number[][]>} input.partStrokes  each part's strokes,
  *        in the same order (0 is the first)
  * @param {Record<string, string[]>} input.paths  KanjiVG's drawings
- * @param {(kanji: string) => string[]} input.typesOf  a kanji's stroke types
+ * @param {(kanji: string) => string[] | undefined} input.typesOf  a kanji's
+ *        stroke types
+ * @param {(type: string) => string} input.strokeKind  a stroke type's kind
+ *        (ours.json "strokeKinds")
  * @param {Record<string, string>} input.displayAs  ours.json "displayAs"
- * @returns {{ names: object[], splits: object[] }} what each check finds
+ * @param {Record<string, any[]>} input.kanjivg  raw-data/external/kanjivg.json
+ * @returns {(kanji: string, parts: string[], sets: number[][]) => { names: object[], splits: object[], apart: object[], strokes: object[] }}
+ *          what each check finds in a list of parts for a kanji: its own, or
+ *          one it could have. "strokes" is only for the second
+ *          (build/check-overrides.mjs): a part written with other strokes than
+ *          anywhere else, and not drawn quite like it (屯 ends in a hook, 屮
+ *          doesn't)
  */
-const findShapes = ({ khParts, partStrokes, paths, typesOf, displayAs }) => {
+export const makeShapeFinder = ({
+  khParts,
+  partStrokes,
+  paths,
+  typesOf,
+  strokeKind,
+  displayAs,
+  kanjivg,
+}) => {
   const drawingOf = makeDrawings(paths);
 
   // Where each part of 2+ strokes is drawn: part → [{ kanji, strokes }].
@@ -78,23 +96,28 @@ const findShapes = ({ khParts, partStrokes, paths, typesOf, displayAs }) => {
 
   // What each part should look like: by stroke count, part → drawings.
   const models = new Map();
+  const addModel = (part, size) => {
+    const same = (drawnIn.get(part) ?? []).filter(
+      ({ strokes }) => strokes.length === size
+    );
+    const own = ownDrawings(part)
+      .filter((char) => paths[char].length === size)
+      .map((char) => ({ kanji: char, d: drawingOf(char) }));
+    if (same.length >= MIN_TYPICAL || (own.length === 0 && same.length > 0)) {
+      own.push(...typical(same));
+    }
+    if (!models.has(size)) models.set(size, new Map());
+    models.get(size).set(part, own);
+  };
   for (const [part, drawn] of drawnIn) {
     for (const size of new Set(drawn.map(({ strokes }) => strokes.length))) {
-      const same = drawn.filter(({ strokes }) => strokes.length === size);
-      const own = ownDrawings(part)
-        .filter((char) => paths[char].length === size)
-        .map((char) => ({ kanji: char, d: drawingOf(char) }));
-      if (same.length >= MIN_TYPICAL || own.length === 0) {
-        own.push(...typical(same));
-      }
-      if (!models.has(size)) models.set(size, new Map());
-      models.get(size).set(part, own);
+      addModel(part, size);
     }
   }
 
   /** How far strokes of a kanji are from a part, its drawing there aside. */
   const differenceFrom = (part, kanji, drawing) => {
-    const others = (models.get(drawing.points.length).get(part) ?? []).filter(
+    const others = (models.get(drawing.points.length)?.get(part) ?? []).filter(
       (model) => model.kanji !== kanji
     );
     return others.length === 0
@@ -102,28 +125,37 @@ const findShapes = ({ khParts, partStrokes, paths, typesOf, displayAs }) => {
       : Math.min(...others.map(({ d }) => difference(drawing, d)));
   };
 
-  const names = [];
-  for (const { kanji, part, strokes } of [...drawnIn.values()].flat()) {
-    const drawing = drawingOf(kanji, strokes);
-    const own = differenceFrom(part, kanji, drawing);
-    // Nothing else draws it, or nothing can be clearly closer.
-    if (own == null || own <= CLEARLY_CLOSER) continue;
-    let closest = [part, own];
-    for (const other of models.get(strokes.length).keys()) {
-      const d = differenceFrom(other, kanji, drawing);
-      if (d != null && d < closest[1]) closest = [other, d];
-    }
-    if (own <= MAX_DIFFERENCE && own - closest[1] <= CLEARLY_CLOSER) continue;
-    names.push({
-      kanji,
-      shape: part,
-      found: `${part} is drawn unlike ${part} (${round(own)})${
-        closest[0] === part
-          ? ""
-          : `, more like ${closest[0]} (${round(closest[1])})`
-      }`,
+  const namesIn = (kanji, parts, sets) => {
+    const names = [];
+    sets.forEach((strokes, i) => {
+      if (strokes.length < 2) return;
+      const part = parts[i];
+      // A part no kanji has yet, in a list the kanji could have.
+      if (!models.get(strokes.length)?.has(part)) {
+        addModel(part, strokes.length);
+      }
+      const drawing = drawingOf(kanji, strokes);
+      const own = differenceFrom(part, kanji, drawing);
+      // Nothing else draws it, or nothing can be clearly closer.
+      if (own == null || own <= CLEARLY_CLOSER) return;
+      let closest = [part, own];
+      for (const other of models.get(strokes.length).keys()) {
+        const d = differenceFrom(other, kanji, drawing);
+        if (d != null && d < closest[1]) closest = [other, d];
+      }
+      if (own <= MAX_DIFFERENCE && own - closest[1] <= CLEARLY_CLOSER) return;
+      names.push({
+        kanji,
+        shape: part,
+        found: `${part} is drawn unlike ${part} (${round(own)})${
+          closest[0] === part
+            ? ""
+            : `, more like ${closest[0]} (${round(closest[1])})`
+        }`,
+      });
     });
-  }
+    return names;
+  };
 
   // Parts of 3+ strokes by the strokes they are drawn with.
   const typesIn = (kanji, strokes) => {
@@ -137,8 +169,8 @@ const findShapes = ({ khParts, partStrokes, paths, typesOf, displayAs }) => {
     if (!byTypes.has(types)) byTypes.set(types, new Set());
     byTypes.get(types).add(part);
   }
-  const splits = [];
-  for (const [kanji, sets] of Object.entries(partStrokes)) {
+  const splitsIn = (kanji, parts, sets) => {
+    const splits = [];
     for (let from = 0; from < sets.length; from++) {
       for (let to = from + 2; to <= sets.length; to++) {
         if (to - from === sets.length) continue;
@@ -146,11 +178,11 @@ const findShapes = ({ khParts, partStrokes, paths, typesOf, displayAs }) => {
           .slice(from, to)
           .flat()
           .sort((a, b) => a - b);
-        const parts = byTypes.get(typesIn(kanji, strokes));
-        if (parts == null) continue;
+        const whole = byTypes.get(typesIn(kanji, strokes));
+        if (whole == null) continue;
         const drawing = drawingOf(kanji, strokes);
-        const pieces = khParts[kanji].slice(from, to).join(" ");
-        for (const part of parts) {
+        const pieces = parts.slice(from, to).join(" ");
+        for (const part of whole) {
           const d = differenceFrom(part, kanji, drawing);
           if (d == null || d > SAME_SHAPE) continue;
           splits.push({
@@ -165,25 +197,109 @@ const findShapes = ({ khParts, partStrokes, paths, typesOf, displayAs }) => {
         }
       }
     }
-  }
-  return { names, splits };
+    return splits;
+  };
+
+  const kindsIn = (kanji, strokes) => {
+    const types = typesOf(kanji);
+    return strokes.map((i) => strokeKind(types[i])).join(" ");
+  };
+  const strokesIn = (kanji, parts, sets) =>
+    parts.flatMap((part, i) => {
+      const strokes = sets[i];
+      if (strokes.length < 2) return [];
+      const others = [
+        ...ownDrawings(part)
+          .filter((char) => typesOf(char) != null)
+          .map((char) => ({
+            kanji: char,
+            strokes: paths[char].map((_, stroke) => stroke),
+          })),
+        ...(drawnIn.get(part) ?? []).filter((drawn) => drawn.kanji !== kanji),
+      ].filter((drawn) => drawn.strokes.length === strokes.length);
+      const drawing = drawingOf(kanji, strokes);
+      const same = others.some(
+        (drawn) =>
+          kindsIn(drawn.kanji, drawn.strokes) === kindsIn(kanji, strokes) ||
+          difference(drawing, drawingOf(drawn.kanji, drawn.strokes)) <=
+            CLEARLY_CLOSER
+      );
+      return others.length === 0 || same
+        ? []
+        : [
+            {
+              kanji,
+              shape: part,
+              found: `${part} is written with other strokes`,
+            },
+          ];
+    });
+
+  /**
+   * The strokes of each part KanjiVG draws in pieces that are in different
+   * groups: 激 has the 方 of 放 in a group with 白, and its 攵 outside it.
+   */
+  const scattered = (kanji) => {
+    const pieces = new Map();
+    let at = 0;
+    const walk = (node, group) => {
+      if (!Array.isArray(node)) return [at++];
+      const strokes = node.slice(3).flatMap((kid) => walk(kid, node));
+      const [name, isPiece] = node;
+      if (name && isPiece) {
+        if (!pieces.has(name)) pieces.set(name, []);
+        pieces.get(name).push({ group, strokes });
+      }
+      return strokes;
+    };
+    if (kanjivg[kanji] != null) walk(kanjivg[kanji], null);
+    return [...pieces.values()]
+      .filter((list) => new Set(list.map(({ group }) => group)).size > 1)
+      .map((list) => byNumber(list.flatMap(({ strokes }) => strokes)).join());
+  };
+  const apartIn = (kanji, parts, sets) => {
+    const found = scattered(kanji);
+    return parts
+      .filter(
+        (_, i) => sets[i].length > 1 && found.includes(byNumber(sets[i]).join())
+      )
+      .map((part) => ({
+        kanji,
+        shape: part,
+        found: `${part} joins pieces that KanjiVG draws in different groups`,
+      }));
+  };
+
+  return (kanji, parts, sets) => ({
+    names: namesIn(kanji, parts, sets),
+    splits: splitsIn(kanji, parts, sets),
+    apart: apartIn(kanji, parts, sets),
+    strokes: strokesIn(kanji, parts, sets),
+  });
 };
 
 /**
- * @param {object} input  what findShapes takes, and:
- * @param {Record<"names" | "splits", Record<string, { kanji: string, why: string }>>}
+ * @param {object} input
+ * @param {Record<string, string[]>} input.khParts  each kanji's KH parts
+ * @param {Record<string, number[][]>} input.partStrokes  each part's strokes
+ * @param {ReturnType<typeof makeShapeFinder>} input.shapesIn
+ * @param {Record<"names" | "splits" | "apart", Record<string, { kanji: string, why: string }>>}
  *        input.exceptions  raw-data/kh-parts/shape-exceptions.json
  * @returns {string[]} problems, empty when every shape fits or is an exception
  */
-export const checkShapes = ({ exceptions, ...input }) => {
+export const checkShapes = ({ khParts, partStrokes, shapesIn, exceptions }) => {
   const where = "raw-data/kh-parts/shape-exceptions.json";
   const problems = [];
-  for (const [check, found] of Object.entries(findShapes(input))) {
+  const all = Object.entries(partStrokes).map(([kanji, sets]) =>
+    shapesIn(kanji, khParts[kanji], sets)
+  );
+  for (const check of ["names", "splits", "apart"]) {
+    const found = all.flatMap((shapes) => shapes[check]);
     const listed = exceptions[check];
     for (const { kanji, shape, found: text } of found) {
       if (listed[shape]?.kanji.includes(kanji)) continue;
       problems.push(
-        `kh-parts: ${kanji} (${input.khParts[kanji].join(" ")}): ${text}. Fix the parts, or add ${kanji} under "${shape}" in "${check}" in ${where} with the reason`
+        `kh-parts: ${kanji} (${khParts[kanji].join(" ")}): ${text}. Fix the parts, or add ${kanji} under "${shape}" in "${check}" in ${where} with the reason`
       );
     }
     for (const [shape, { kanji, why }] of Object.entries(listed)) {

@@ -28,6 +28,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
 | `known-parts.json`                | The parts Kanji Heatmap names, besides the kanji (below)             |
 | `aliases.json`                    | The same part at another code point (below)                          |
 | `ours.json`                       | Our choices (below)                                                  |
+| `rulings.json`                    | What the user decided, by kanji and piece (below)                    |
 | `shape-exceptions.json`           | Parts drawn unlike their name that we keep, with the reason (rule 7) |
 | `../external/sound-parts.json`    | The sound hints, which are free as pieces (rule 6)                   |
 
@@ -38,6 +39,16 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    it. It must pass the stroke check (rule 3), or say why not in
    `overrideStrokeExceptions` (巨: its 匚 is written in 3 strokes); else
    the build fails.
+   - **No override is trusted as it is** (#94). One stays only if the user
+     decided it (`rulings.json`), or if the rules do worse without it: they
+     find no parts, or parts that don't have the kanji's strokes, are drawn
+     or written unlike their name, join far pieces (rule 7), leave a piece
+     that doesn't earn its place (rule 6), are more parts or more single
+     strokes, or use a single stroke that isn't a kanji for one that is
+     (𠃊 for 一 in 虐). On a tie, the rules win. `build/check-overrides.mjs` fails the build on any other, and the
+     report's `overridesKept` lists the reason for each.
+   - "The rules find no parts" only says that the kanji needs an override,
+     not that this one is the best.
 2. **Candidates: every depth of KanjiVG's tree** (場: `土 昜`, `土 旦 勿`,
    `土 日 一 勿`). A KanjiVG piece only counts if it has as many strokes as
    the character it is named after (研's two "干" halves have 2 strokes
@@ -162,7 +173,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      together, in every kanji where they meet: 一 一 一 is 三 (言 `丶 三 口`),
      日 丨 一 一 is 日 土 (里), ノ 一 丨 一 is ノ 土 (先 告), 一 一 is 二, 尸 口 辛 is 辟 (user, 2026-12-31). The runs apply in the
      order written. It doesn't apply to an override, so an override keeps
-     an exception (立 `亠 丷 一`, 堅 `臣 又 土`). Use a run, not an override
+     an exception (堅 `臣 又 土`). Use a run, not an override
      per kanji, when 2 or more kanji need the same fix.
    - **Same shape, same split** (2027-01-01): `build/check-shapes.mjs`
      fails the build when a part is drawn unlike its name (厄 said 卩, but it
@@ -172,6 +183,12 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
      is in `shape-exceptions.json`, with its kanji and the reason: that file
      changes no parts. Two characters that look nearly the same can slip
      through: 人 for 𠆢 is caught in 漆, but not in 膝 or 黎.
+   - **Far pieces are not one part** (user, 2027-01-01): 激 is `氵 白 方 攵`,
+     not `氵 白 放`, because its 方 sits under 白 and its 攵 beside both. In
+     the same way 憩 is `舌 自 心`, 準 `氵 隹 十` and 黙 `里 犬 灬`, not `舌 息`, `氵 隼` and `黒 犬`. KanjiVG shows it: it draws the
+     pieces in different groups. The same check fails the build on a part
+     joined like that, unless `apart` in `shape-exceptions.json` lists it: a
+     part may still wrap around another (裏 `衣 里`).
 8. **Writing order, proved on the glyph graph** (user, 2026-12-14). Parts
    show in the order they are first written (週 `周 ⻌`, 米 `丷 木`). The
    graph has every stroke's number, so `build/kh-order.mjs` finds each
@@ -191,7 +208,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
    order too, except those in `overrideOrder`, which keep the order they
    are written in: the search can't see a part drawn around another (倉
    `𠆢 戸 一 口`: 戸 is drawn around the extra bar). The report lists:
-   - `orderByStrokeKinds`: placed only by stroke kinds (良 `丶 艮`).
+   - `orderByStrokeKinds`: placed only by stroke kinds (方 `丶 万`).
    - `orderNotProved`: the strokes can't be given to the parts. Must be
      empty, or the build fails.
 9. **Type I follows KH parts, not strictly** (user, 2026-12-20, #30), in
@@ -316,6 +333,26 @@ may wrap around another (制 `牛 冂 刂`: 牛 around 冂, like 千 around 日 
 The keywords for these shapes (メ "katakana me", 丶 "drop", ⻌ "movement wrap
 I", 辶 "movement wrap II") are in jp-misc-data's
 `kanji-heatmap-build-2/raw-data/components/ours.json`.
+
+## `rulings.json`
+
+What the user decided, oldest first, each with its date and where it was
+decided. `build/check-rulings.mjs` fails the build when the data stops matching
+one, so no rule, override or KanjiVG update can undo a decision unnoticed.
+
+```jsonc
+{
+  "date": "2026-12-26",
+  "where": "#82",
+  "parts": { "髪": "長* 彡 友" }, // this kanji has these parts (in any order)
+  "notParts": "巜 髟 鬯 禹", // no kanji shows these
+  "areParts": "ユ 㐄 旡 長*", // these stay parts
+}
+```
+
+- The newest ruling on a kanji or a piece counts. When the user changes their
+  mind, add a ruling at the end; don't edit the old one.
+- Only what the user decided goes in. What a rule or a check gives doesn't.
 
 ## `known-parts.json` and `aliases.json`
 

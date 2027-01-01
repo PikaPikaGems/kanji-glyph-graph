@@ -34,7 +34,10 @@
  *
  * The build fails when a check finds a problem: the strokes of every kanji
  * are each in one part, every part is drawn like its name
- * (build/check-shapes.mjs), and the gold set (raw-data/glyph-graph/ours.json
+ * (build/check-shapes.mjs), every piece earns its place
+ * (build/check-pieces.mjs), what the user decided holds
+ * (build/check-rulings.mjs), every override is needed
+ * (build/check-overrides.mjs), and the gold set (raw-data/glyph-graph/ours.json
  * "gold", kanji whose top parts we picked by hand) is right.
  */
 
@@ -49,8 +52,10 @@ import { makeWritingOrder } from "./kh-order.mjs";
 import { fitTypeI, fitTypeII } from "./kh-type-i.mjs";
 import { namePartsInside } from "./name-parts-inside.mjs";
 import { nameByStrokes } from "./name-by-strokes.mjs";
-import { checkShapes } from "./check-shapes.mjs";
-import { checkPieces } from "./check-pieces.mjs";
+import { checkShapes, makeShapeFinder } from "./check-shapes.mjs";
+import { checkPieces, makePieceJudge } from "./check-pieces.mjs";
+import { checkOverrides } from "./check-overrides.mjs";
+import { checkRulings } from "./check-rulings.mjs";
 import { unnameSingleUseGroups } from "./unname-groups.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -148,13 +153,15 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
 // ---------------------------------------------------------------------------
 
 {
-  const writingOrder = makeWritingOrder({
-    graphs: dataFiles,
-    kanjivg: khSources.kanjivg,
-    ours: khSources.ours,
-    canon: khParts.helpers.canon,
-    strokes: khParts.helpers.strokes,
-  });
+  const writingOrderWith = (ours) =>
+    makeWritingOrder({
+      graphs: dataFiles,
+      kanjivg: khSources.kanjivg,
+      ours,
+      canon: khParts.helpers.canon,
+      strokes: khParts.helpers.strokes,
+    });
+  const writingOrder = writingOrderWith(khSources.ours);
   const notProved = [];
   const byStrokeKinds = [];
   const wrongStrokes = [];
@@ -166,16 +173,24 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   const typeIIOpened = [];
   const copiesAdded = [];
   const partStrokes = {};
+  /** The parts the rules give, with each copy KanjiVG's names don't show. */
+  const withCopies = (order, kanji, parts) => {
+    const copies = order.withCopies(kanji, parts);
+    // 散's top is 一 丨 丨 一 only now, and that run is 龷.
+    return copies == null ? parts : khParts.helpers.joinNeighbours(copies);
+  };
+  /** The parts that have another number of strokes here (立 is 5, never 4). */
+  const wrongCounts = (found) =>
+    found.parts.filter(
+      (part, i) => found.strokes[i].length !== khParts.helpers.strokes(part)
+    );
   for (const [kanji, entry] of Object.entries(khParts.report.kanji)) {
     if (entry.parts.length < 2) continue;
     // An override lists its copies itself.
     if (entry.how !== "override") {
-      const copies = writingOrder.withCopies(kanji, entry.parts);
-      if (copies != null) {
-        copiesAdded.push(`${kanji} ${copies.join(" ")}`);
-        // 散's top is 一 丨 丨 一 only now, and that run is 龷.
-        entry.parts = khParts.helpers.joinNeighbours(copies);
-      }
+      const parts = withCopies(writingOrder, kanji, entry.parts);
+      if (parts !== entry.parts) copiesAdded.push(kanji);
+      entry.parts = parts;
     }
     const found = writingOrder(kanji, entry.parts);
     if (found == null) {
@@ -186,11 +201,9 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
       if (found.sure === "kinds") byStrokeKinds.push(kanji);
       entry.parts = found.parts;
     }
-    // Each part has its own number of strokes (立 is 5 strokes, never 4),
-    // unless overrideStrokeExceptions says why not.
-    const wrong = found.parts.filter(
-      (part, i) => found.strokes[i].length !== khParts.helpers.strokes(part)
-    );
+    // Each part has its own number of strokes, unless
+    // overrideStrokeExceptions says why not.
+    const wrong = wrongCounts(found);
     if (wrong.length > 0 && exceptions[kanji] == null) {
       wrongStrokes.push([kanji, wrong]);
     }
@@ -254,27 +267,85 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     forms: khSources.ours.unnamedGroupForms.forms,
     part: null,
   });
+  const shapesIn = makeShapeFinder({
+    khParts: partsOfKanji,
+    partStrokes,
+    paths: graphSources.paths,
+    typesOf: (kanji) => dataFiles[kanji] && [...dataFiles[kanji].t],
+    strokeKind: khParts.helpers.strokeKind,
+    displayAs: khSources.ours.displayAs,
+    kanjivg: khSources.kanjivg,
+  });
+  const judgePieces = makePieceJudge({
+    kanjiList,
+    soundPartOf: readRaw("external", "sound-parts.json").soundPartOf,
+    graphs: glyphGraph.graphs,
+    shownAs: khParts.helpers.shownAs,
+    strokesOf: khParts.helpers.strokes,
+  });
+  const shapeExceptions = readRaw("kh-parts", "shape-exceptions.json");
   problems.push(
     ...checkShapes({
       khParts: partsOfKanji,
       partStrokes,
-      paths: graphSources.paths,
-      typesOf: (kanji) => [...dataFiles[kanji].t],
-      displayAs: khSources.ours.displayAs,
-      exceptions: readRaw("kh-parts", "shape-exceptions.json"),
-    })
-  );
-  problems.push(
+      shapesIn,
+      exceptions: shapeExceptions,
+    }),
     ...checkPieces({
-      kanjiList,
       khParts: partsOfKanji,
-      soundPartOf: readRaw("external", "sound-parts.json").soundPartOf,
-      graphs: glyphGraph.graphs,
-      shownAs: khParts.helpers.shownAs,
-      strokesOf: khParts.helpers.strokes,
+      judgePieces,
       exceptions: khSources.ours.pieceExceptions.parts,
     })
   );
+  const { rulings } = readRaw("kh-parts", "rulings.json");
+  const ruled = checkRulings({ rulings, khParts: partsOfKanji });
+  problems.push(...ruled.problems);
+  console.log(
+    `rulings: ${rulings.length}, on ${ruled.ruled.size} kanji, checked`
+  );
+  const { ours } = khSources;
+  const isRule = ([kanji]) => ours.overrides[kanji] == null;
+  const rulesOnly = {
+    ...ours,
+    overrides: {},
+    overrideOrder: {},
+    partStrokes: {
+      kanji: Object.fromEntries(
+        Object.entries(ours.partStrokes.kanji).filter(isRule)
+      ),
+    },
+  };
+  const withoutOverrides = buildKhParts({
+    kanjiList,
+    strokesOfKanji,
+    ...khSources,
+    ours: rulesOnly,
+  });
+  const orderByRules = writingOrderWith(rulesOnly);
+  const overridden = checkOverrides({
+    kanjiList: Object.keys(ours.overrides),
+    ruled: ruled.ruled,
+    khParts: partsOfKanji,
+    partStrokes,
+    rulesGive: (kanji) => {
+      const parts = withCopies(
+        orderByRules,
+        kanji,
+        withoutOverrides.partsOf[kanji]
+      );
+      const found = parts.length < 2 ? null : orderByRules(kanji, parts);
+      return found == null || wrongCounts(found).length > 0
+        ? { parts, strokes: null }
+        : found;
+    },
+    shapesIn,
+    shapeExceptions,
+    judgePieces,
+  });
+  problems.push(...overridden.problems);
+  for (const [why, kanji] of Object.entries(overridden.reasons)) {
+    console.log(`overrides kept, ${why}: ${[...kanji].length} ${kanji}`);
+  }
   // A group only one kanji has keeps its place, not its name.
   const unnamedGroups = unnameSingleUseGroups({
     graphs: glyphGraph.graphs,
@@ -287,9 +358,10 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
     orderByStrokeKinds: byStrokeKinds,
     typeIOpenedGroups: typeIOpened,
     typeIIOpenedGroups: typeIIOpened,
+    overridesKept: overridden.reasons,
     unnamedGroups,
   });
-  console.log(`Copies added: ${copiesAdded.join(", ")}`);
+  console.log(`Copies added: ${copiesAdded.join(" ")}`);
   console.log(`Type I: ${typeIOpened.length} kanji with a graph group opened`);
   console.log(
     `Merged wherever they are drawn: ${Object.entries(mergedInside)

@@ -1,5 +1,5 @@
 {
-  "why": "What build/check-shapes.mjs finds and we keep, with the reason. \"names\": a part drawn unlike itself. \"splits\": parts drawn like one part of another kanji. This changes no parts, it only says that someone looked. A new finding fails the build until the parts are fixed or it is listed here, and so does an entry that finds nothing any more.",
+  "why": "What build/check-shapes.mjs finds and we keep, with the reason. \"names\": a part drawn unlike itself. \"splits\": parts drawn like one part of another kanji. \"apart\": a part joined from pieces that KanjiVG draws in different groups. This changes no parts, it only says that someone looked. A new finding fails the build until the parts are fixed or it is listed here, and so does an entry that finds nothing any more.",
   "names": {
     "口": {
       "kanji": "烏",
@@ -57,6 +57,10 @@
       "kanji": "呼才寸",
       "why": "The hooked line starts above the bar. 十 has no hook, and no other known part is a cross with one."
     },
+    "匚": {
+      "kanji": "虐",
+      "why": "Lower and open at the top right: the bottom of 虐 is ヨ turned around."
+    },
     "七": {
       "kanji": "叱",
       "why": "Drawn like 匕. Kept as the user ruled it (#53), but that ruling looks wrong: 叱 is the 匕 form and 𠮟 the 七 form. Revisit."
@@ -77,10 +81,6 @@
       "kanji": "栃盾后逓",
       "why": "The first stroke is a sweep, not a level line."
     },
-    "匚": {
-      "kanji": "虐",
-      "why": "Lower and open at the top right: the bottom of 虐 is ヨ turned around."
-    },
     "勹": {
       "kanji": "為",
       "why": "Its first stroke is a long sweep across the kanji."
@@ -95,10 +95,6 @@
     }
   },
   "splits": {
-    "䒑 = 丷 一": {
-      "kanji": "立",
-      "why": "立 is 亠 丷 一 by override, and a run doesn't apply to an override."
-    },
     "罒 = 囗 丨 丨": {
       "kanji": "面",
       "why": "The box of 面 closes below its two lines, and has lines of its own inside (#2)."
@@ -114,6 +110,10 @@
     "内 = 冂 人": {
       "kanji": "肉",
       "why": "肉 has the same 人 twice, so it is 冂 人 人."
+    },
+    "䒑 = 丷 一": {
+      "kanji": "立",
+      "why": "立 is 亠 丷 一 by override, and a run doesn't apply to an override."
     },
     "林 = 木 木": {
       "kanji": "森",
@@ -138,6 +138,84 @@
     "土 = 丨 二": {
       "kanji": "丑",
       "why": "The vertical belongs to the corner above it, and is written first."
+    }
+  },
+  "apart": {
+    "行": {
+      "kanji": "術",
+      "why": "行 wraps around 木 丶."
+    },
+    "衣": {
+      "kanji": "裏哀",
+      "why": "衣 wraps around the part in its middle."
+    },
+    "弋": {
+      "kanji": "武",
+      "why": "弋 reaches over 止."
+    },
+    "戈": {
+      "kanji": "戚",
+      "why": "戈 reaches over the parts inside."
+    },
+    "广": {
+      "kanji": "鷹",
+      "why": "广 covers the parts under it."
+    },
+    "千": {
+      "kanji": "重",
+      "why": "The vertical of 千 runs through 日 (#10)."
+    },
+    "牛": {
+      "kanji": "制",
+      "why": "The vertical of 牛 runs through 冂."
+    },
+    "十": {
+      "kanji": "単",
+      "why": "The vertical of 十 starts inside 日."
+    },
+    "尸": {
+      "kanji": "局",
+      "why": "Its strokes touch."
+    },
+    "虫": {
+      "kanji": "属",
+      "why": "Only its vertical crosses 冂."
+    },
+    "羊": {
+      "kanji": "業",
+      "why": "Its strokes cross."
+    },
+    "二": {
+      "kanji": "半",
+      "why": "Two lines with nothing between them."
+    },
+    "豆": {
+      "kanji": "樹膨鼓",
+      "why": "Its strokes are in one place."
+    },
+    "豕": {
+      "kanji": "縁毅",
+      "why": "Its strokes are in one place."
+    },
+    "犬": {
+      "kanji": "嗅",
+      "why": "Its strokes cross."
+    },
+    "允": {
+      "kanji": "充",
+      "why": "ム on top of 儿, as in 允."
+    },
+    "儿": {
+      "kanji": "兆",
+      "why": "Two legs, with a 冫 on either side."
+    },
+    "林": {
+      "kanji": "彬",
+      "why": "Two 木 side by side, as in 林."
+    },
+    "音": {
+      "kanji": "章",
+      "why": "立 on top of 日, as in 音."
     }
   }
 }

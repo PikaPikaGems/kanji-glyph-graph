@@ -29,6 +29,7 @@ while they still took part (Rounds 1–3, 2026-12) were audited one by one in
 | `aliases.json`                    | The same part at another code point (below)                          |
 | `ours.json`                       | Our choices (below)                                                  |
 | `rulings.json`                    | What the user decided, by kanji and piece (below)                    |
+| `score-weights.json`              | How much each reason counts in the scoring (below); changes no kanji |
 | `shape-exceptions.json`           | Parts drawn unlike their name that we keep, with the reason (rule 7) |
 | `../external/sound-parts.json`    | The sound hints, which are free as pieces (rule 6)                   |
 
@@ -353,6 +354,42 @@ one, so no rule, override or KanjiVG update can undo a decision unnoticed.
 - The newest ruling on a kanji or a piece counts. When the user changes their
   mind, add a ruling at the end; don't edit the old one.
 - Only what the user decided goes in. What a rule or a check gives doesn't.
+
+## Parts by score (`score-weights.json`)
+
+`pnpm run score` splits every kanji a second way, beside the rules (#94). It
+**changes no kanji and can't fail the build**: it shows where the two
+disagree, in `output/score.json` and, drawn, in `output/score-review.html`
+(neither is committed).
+
+- `build/score-candidates.mjs` finds every part a kanji's strokes could be, by
+  comparing them with the drawings of all parts. A kanji's own parts of today
+  are left out, so it can't just repeat them.
+- `build/score-parts.mjs` picks the cheapest split. Each part costs 1, and more
+  when it is a loose stroke, a piece, drawn unlike its name, or not a group in
+  KanjiVG (`COSTS` lists all the reasons). Two things are never allowed: far
+  pieces as one part (rule 7) and a piece that doesn't earn its place (rule 6).
+- `score-weights.json` says how much each reason counts.
+  `pnpm run score:learn` learns it from the kanji the rules decide and the
+  user's decisions; never set it by hand. No kanji or part has a weight of its
+  own.
+
+How good it is (2027-01-01), on kanji its weights never saw:
+
+| Kanji                           | Same parts as today |
+| ------------------------------- | ------------------- |
+| The rules decide them           | 2081 of 2118, 98.3% |
+| The user decided them           | 113 of 172, 65.7%   |
+| Written by hand, nobody decided | 78 of 136, 57.4%    |
+
+- It can find mistakes the checks miss: 頬 is `夫 丷 頁`, while 狭 挟 峡 have
+  `夹`.
+- It can't decide alone. Many of its other splits are no better or worse (升
+  `ノ ノ 十`, 餅 with `龹`), so each one still has to be judged.
+- It doesn't replace `rulings.json`: a third of the user's decisions are
+  choices that no general cost gives.
+- The costs were chosen while looking at the kanji it got wrong, so expect a
+  little less than 98.3% on new kanji.
 
 ## `known-parts.json` and `aliases.json`
 

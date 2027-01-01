@@ -111,6 +111,9 @@ draw();
   files; it never reads Kanji Heatmap's names. `build/import-kanjivg.mjs` and
   `build/import-unihan-strokes.mjs` refresh the outside data (see
   `raw-data/external/README.md`).
+- `pnpm run score` splits every kanji a second way and shows where that differs
+  from today's parts. It changes nothing (see `raw-data/kh-parts/README.md`,
+  "Parts by score").
 - The demo page's English names, radical and component lists and sound parts
   are an example in `demo-data/` (see its README).
 

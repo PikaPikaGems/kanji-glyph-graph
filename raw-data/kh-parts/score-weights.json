@@ -1,0 +1,20 @@
+{
+  "why": "How much each reason counts in build/score-parts.mjs (COSTS says what each one is). Learned by `pnpm run score:learn`, never set by hand.",
+  "weights": {
+    "strokeKanji": 0.811,
+    "strokeOther": 0.772,
+    "strokeAlias": 1.03,
+    "pieceMany": 0.638,
+    "pieceFew": 0.506,
+    "pieceSplits": 0.822,
+    "shape": 4.665,
+    "closer": 5.502,
+    "oddTypes": 0.895,
+    "misnamed": 2.04,
+    "ungrouped": 2.786,
+    "ungroupedSure": 1.283,
+    "ungroupedPiece": 1.498,
+    "wraps": 2.116,
+    "overThree": 0.32
+  }
+}

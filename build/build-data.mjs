@@ -39,6 +39,9 @@
  * (build/check-rulings.mjs), every override is needed
  * (build/check-overrides.mjs), and the gold set (raw-data/glyph-graph/ours.json
  * "gold", kanji whose top parts we picked by hand) is right.
+ *
+ * With --score it also compares the parts with the ones a scoring would pick
+ * (build/score-report.mjs). That changes no file above.
  */
 
 import fs from "node:fs";
@@ -56,6 +59,7 @@ import { checkShapes, makeShapeFinder } from "./check-shapes.mjs";
 import { checkPieces, makePieceJudge } from "./check-pieces.mjs";
 import { checkOverrides } from "./check-overrides.mjs";
 import { checkRulings } from "./check-rulings.mjs";
+import { scoreReport } from "./score-report.mjs";
 import { unnameSingleUseGroups } from "./unname-groups.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -345,6 +349,29 @@ for (const [kanji, graph] of Object.entries(glyphGraph.graphs)) {
   problems.push(...overridden.problems);
   for (const [why, kanji] of Object.entries(overridden.reasons)) {
     console.log(`overrides kept, ${why}: ${[...kanji].length} ${kanji}`);
+  }
+  // Beside the rules, and only when asked: it changes no kanji.
+  if (process.argv.includes("--score")) {
+    scoreReport({
+      root: ROOT,
+      learn: process.argv.includes("--learn"),
+      khParts: partsOfKanji,
+      partStrokes,
+      how: Object.fromEntries(
+        Object.entries(khParts.report.kanji).map(([k, { how }]) => [k, how])
+      ),
+      ruled: ruled.ruled,
+      rulings,
+      types: Object.fromEntries(
+        Object.entries(dataFiles).map(([kanji, { t }]) => [kanji, t])
+      ),
+      paths: graphSources.paths,
+      kanjivg: khSources.kanjivg,
+      helpers: khParts.helpers,
+      ours,
+      keptApart: shapeExceptions.apart,
+      soundPartOf: readRaw("external", "sound-parts.json").soundPartOf,
+    });
   }
   // A group only one kanji has keeps its place, not its name.
   const unnamedGroups = unnameSingleUseGroups({

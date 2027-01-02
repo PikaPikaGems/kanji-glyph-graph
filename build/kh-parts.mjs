@@ -1111,7 +1111,6 @@ export const buildKhParts = ({
     strokes,
     canon,
     rendersEverywhere,
-    knownPart,
     strokeKind,
     displayAs,
     isNamed,

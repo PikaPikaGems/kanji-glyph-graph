@@ -121,7 +121,7 @@ export const checkPieces = ({ khParts, judgePieces, exceptions }) => {
   for (const [piece, { problem }] of pieces) {
     if (problem == null || piece in exceptions) continue;
     problems.push(
-      `kh-parts: ${piece} ${problem}. Use parts other kanji reuse, or add it to ${where} with the reason`
+      `kh-parts: ${piece} ${problem}. Ask the user: use parts other kanji reuse, or keep it in ${where} with the reason`
     );
   }
   for (const [piece, [listed, why]] of Object.entries(exceptions)) {

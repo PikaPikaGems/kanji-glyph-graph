@@ -37,8 +37,6 @@
     "build:data": "node build/build-data.mjs && node build/parts-stats.mjs",
     "stats:parts": "node build/parts-stats.mjs",
     "stats:review": "node build/parts-stats.mjs --review",
-    "score": "node build/build-data.mjs --score",
-    "score:learn": "node build/build-data.mjs --score --learn",
     "build:site": "node build/build-site.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
